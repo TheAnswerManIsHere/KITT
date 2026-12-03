@@ -746,8 +746,10 @@ body carries `Review class: trivial`, quotes this declaration, and lists
 each change — old → new for text, what moved or was restyled otherwise —
 with the UAT step that found it, if one did, and `Refs #N` for that run's
 workstream, and `Oracle source: no plan`; it merges under the Trivial rule above, P1 read included; and David looks at it once the merge is
-synced. No regression test and no blast-radius note are owed: lines 2 and 3
-are the blast radius. A feature in prototype phase never needs this, since
+synced. No regression test, no blast-radius note and no harvest-notes comment
+are owed: lines 2 and 3 are the blast radius. Anything the builder would
+flag about it goes on the run's workstream issue, or in chat alone when he
+asked in chat. A feature in prototype phase never needs this, since
 nothing of it is reviewed.
 
 **Documentation — one Astra and Fable pass, with Codex's automatic pass as

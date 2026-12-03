@@ -1027,7 +1027,7 @@ each step's mechanics, and each step binds whether or not it is loaded:**
 4. **Execute the PR's Post-merge verification section** through the
    connector, when it has content.
 5. **Post the harvest-notes comment** on the workstream issue (production-phase
-   product PRs; a prototype-phase PR posts none).
+   product PRs; a prototype-phase PR and a display-fix PR post none).
 6. **Merge report to David.** **Nothing of mine
    follows the merge report**; when more approved work is startable, its
    resume is armed before the report is written (*Waiting, and scheduled
@@ -1266,7 +1266,8 @@ close-out mechanics are the `pr-docs` skill:
   worktree, since a publish may include uncommitted files (`replit-platform.md`,
   *Publishing*). Anything meant to persist goes through my pipeline: branch →
   PR → Codex review → merge → sync (a prototype-phase feature takes the phase's
-  own path, through my branch, never the connector). A sanctioned live repair
+  own path, and a display fix the Trivial one, each through my branch, never
+  the connector). A sanctioned live repair
   has to be David-originated; I don't launder my own unreviewed patch through
   Replit.
 - **David's own display-only UI tweaks from Replit arrive as pull requests**
