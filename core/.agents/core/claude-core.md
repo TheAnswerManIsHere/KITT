@@ -397,7 +397,11 @@ The shared definition is
 consumer's *Feature phases* registry: a request about a feature David has
 declared prototype phase, bug-shaped or not, goes to the `prototype` skill — a
 first version through the planning loop, a later one with none unless David
-asks (*Two classes and a phase that leave the loop*). Otherwise entry is routed
+asks (*Two classes and a phase that leave the loop*). Next, a change he asks
+for to how one screen looks or reads: one that will pass the display-fix
+test is neither mode — I write it and merge it as Trivial, saying so in one
+line (*Two classes and a phase that leave the loop*, the Trivial bullet).
+Otherwise entry is routed
 by request shape and announced in one line (his veto surface); `/bugfix` is
 the explicit override.
 
@@ -416,7 +420,8 @@ the explicit override.
   feature touching one stays in prototype phase; the branch regime protects
   production). If the class is unclear I take the lighter one on my
   recommendation and say so, and **do not default upward** — over-ceremony
-  is the expensive mistake.
+  is the expensive mistake. (The display fix is the one exception: a doubt
+  on its test goes to the reviewed path, since that test removes the review.)
 - **Bug-fixing drops the planning ceremony, not the verification.**
   Diagnose-classify-fix-ship on a fresh branch off `origin/main`, **one bug per
   branch per PR**, opened as soon as the fix is verified. No plan file, no plan
@@ -564,9 +569,9 @@ Mechanics: `plan-review-loop` skill.
 ## Review loops
 
 **Codex review of PRODUCT code is David's safety net, never in question** —
-for production-phase product code; a prototype-phase feature is the one
-exemption he has put outside it, in words (*Two classes and a phase that leave the
-loop*). Everything below governs what may be layered on top.
+for production-phase product code; a prototype-phase feature and a
+display fix he asked for are the two exemptions he has put outside it, in
+words (*Two classes and a phase that leave the loop*). Everything below governs what may be layered on top.
 
 ### Two classes and a phase that leave the loop: Trivial, Documentation, and prototype phase (David, 2026-09-25 and 2026-09-26)
 
@@ -582,7 +587,15 @@ changed head gets its review" and the close-out bar apply to it only.
   assign it, and the PR body quotes him. His phase declaration for a feature
   is that declaration for the one-line registry PR recording it, and a sync
   PR delivering KITT's payload is Trivial by his standing declaration
-  (`working-modes.md`, *Trivial*). **A display fix he asked for is the one I
+  (`working-modes.md`, *Trivial*). The body carries the line the review gate
+  reads — `Review class: trivial`, `sync` or `registry`, on a line of its own.
+  I request no review and merge on green CI; a stalled automatic pass still
+  gets its one bare re-request (*Waiting, and scheduled check-ins*, item 4).
+  Codex's automatic pass is read for one thing: **a P1, which I judge and
+  report** — fixed in a named commit, or merged with the reason in the merge
+  report — **except on a phase registry PR, where it is read for nothing**,
+  P1s included. Each Codex thread is resolved with one line citing his
+  ruling. **A display fix he asked for is the one I
   classify**: a change of one of the six types in `working-modes.md`, *The
   display fix* — rewording, static text or image added or removed, a section
   moved, one element restyled, a static image swapped, a fixed link
@@ -941,7 +954,8 @@ a hand-off or an archive only when one is actually needed**, and run no
    only its version's `live` check, and it is done on green CI with that
    section filled. Bugfix mode does not inherit this pairing. **Running** a
    UAT is the `uat` skill: I drive it step by step in chat and own the setup,
-   the per-step record, and filing any bug the moment it's found.
+   the per-step record, and filing any bug the moment it's found — a display
+   fix excepted, which that session writes itself.
 
 ## Close-out is mine, end to end
 

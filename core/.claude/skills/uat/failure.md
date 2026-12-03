@@ -5,7 +5,7 @@
 Part of the `uat` skill ([`SKILL.md`](SKILL.md)), its section 4, moved here whole.
 Read it the moment a step is not a clean pass.
 
-## 4. When a step fails — file it now, then ask
+## 4. When a step fails — a display fix, or file it now, then ask
 
 **First: is the whole complaint how the screen looks or reads?** When what
 David reports is that the words should be different, a section should sit
@@ -19,8 +19,8 @@ do not qualify), and nothing below runs for it yet:
 - **Record the step** as Fail with `display fix: <what he asked for>` — for
   text, `"<old>" → "<new>"` — and carry on with the run; no issue, no
   `Blocked by:`, no new session.
-- **At the run's end, or at a pause, write every recorded display fix on one
-  branch** off current `origin/main` and read the five lines against the
+- **When the other steps are done, before the verdict is rolled up, or at
+  a pause, write every recorded display fix on one branch** off current `origin/main` and read the five lines against the
   finished diff. Finding the element is not diagnosis; anything more than
   finding it is, and means the test has already failed.
 - **A move or a restyle is opened in a browser at phone and desktop width**
@@ -28,7 +28,8 @@ do not qualify), and nothing below runs for it yet:
 - **Each change that passes ships in the run's one display-fix PR**
   (`Review class: trivial`, his declaration quoted, each change listed with
   its step ID), merged and synced under the Trivial rule. Then I ask him to
-  look at those steps again, and the record takes the new verdicts.
+  look at those steps again, and the record takes the new verdicts
+  ([`run-record.md`](run-record.md), the roll-up).
 - **A change that fails any line, or that I am unsure of, comes out of the
   branch** and goes through intake below as the bug it is, with the line it
   failed in the report.

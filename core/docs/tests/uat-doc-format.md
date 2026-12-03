@@ -406,7 +406,8 @@ the same non-issue twice.
 ## What the format deliberately does not have
 
 - **No bug-report template.** `/uat` files the bug during the run, with the
-  evidence in front of it. A template was for reading the script alone.
+  evidence in front of it (or writes the fix itself, when it is a display
+  fix: `working-modes.md`, *The display fix*). A template was for reading the script alone.
 - **No "if something's wrong" section.** Same reason.
 - **No timings, no "~4 min" annotations.** They were always guesses and they
   age badly.
