@@ -649,7 +649,7 @@ until the #89 cut removed it; nothing dispatched now decides anything.)
 loop, which is a phase of a feature rather than a class of change.
 
 **Trivial — "just do it."** **Only David declares it**, in words, for a
-specific change; no agent assigns it — save the copy fix, which the builder
+specific change; no agent assigns it — save the display fix, which the builder
 classifies against a test he approved — and the PR body quotes his words.
 Three standing declarations exist: a feature's phase declaration is the Trivial
 declaration for the one-line registry PR that records it (*The prototype
@@ -657,7 +657,7 @@ phase, per feature*, below; David, 2026-09-28); and a **sync PR** — one
 that delivers KITT's payload to a consumer and carries nothing else but the
 memory-index lines the delivery needs — is Trivial, since its content was
 reviewed in KITT where it was written (David, 2026-11-04, KITT's
-`sync-fleet` skill); and a **copy fix found in a UAT run** (*The copy fix*,
+`sync-fleet` skill); and a **display fix he asked for** (*The display fix*,
 below; David, 2026-12-03). A consumer-owned change the sync needs, an overlay
 answer or a settings entry, is its own PR under its own class. Each such PR
 says which declaration it rides on, on a line of its own in its body —
@@ -679,41 +679,70 @@ resolved with one line citing his ruling, because the `main` ruleset will not
 merge with a thread open. His reason: *"I might be wrong but I need that lever
 to pull when I want quick changes."*
 
-**The copy fix — the one Trivial change the builder classifies** (David,
+**The display fix — the one Trivial change the builder classifies** (David,
 2026-12-03; nicknamed **Turbo Boost**, the jump that clears an obstacle
-without stopping). David, on the rewordings his UAT runs keep finding: *"I
-think you should be able to understand when a code review loop is required
-or not and when you can simply make the small fix and get it done as
-efficiently as possible"*, and of the test below, *"approved"*. A failed or
-passed-with-a-remark UAT step whose whole fix is a change of wording is
-Trivial by this standing declaration when **all four** hold, **read off the
-finished diff, never off the symptom**:
+without stopping). David, on what his UAT runs keep finding: *"I think you
+should be able to understand when a code review loop is required or not and
+when you can simply make the small fix and get it done as efficiently as
+possible"*; he chose the six types below, and that they apply whenever he
+asks, in a UAT run or in chat ("q1 1. q2 1."). The principle: a review
+protects what he cannot see, so a change needs none when **his eyes are a
+complete test** (its whole effect is on the screen) **and what he looks at
+is everything it touched** (the edit is local to that screen).
 
-1. **Only displayed text changes.** The diff replaces words a user reads and
-   nothing else: no identifier, condition, data value, key, or markup
-   structure. Styling is not text.
-2. **Nothing reads the string.** No code branches on it, parses it or
-   matches it, and it is not sent to an AI model — a prompt is behaviour. A
-   test that asserted the old words is updated in the same diff and does not
+**Six types qualify:** rewording existing text (labels, placeholders, error
+messages and alt text included); adding or removing static text or a static
+image; moving a section up or down on one screen; restyling one element on
+one screen (spacing, size, colour, weight, alignment); swapping a static
+image or icon; and changing where a fixed link points.
+
+A change of one of those types is Trivial by this standing declaration when
+**all five lines** hold, **read off the finished diff, never off the
+request**:
+
+1. **Presentation only.** The diff changes words, the order of whole blocks,
+   one element's styling, a static asset, or a fixed link's destination, and
+   nothing else: no identifier, condition, data value, key or handler, and
+   no control added or removed.
+2. **Local.** The edit is in that screen's own code — not a shared
+   component, a shared class, a theme or a design token — and a moved block
+   moves whole, its conditions and props untouched.
+3. **Nothing reads it.** No code branches on the text, parses it or matches
+   it, and it is not sent to an AI model — a prompt is behaviour. A test
+   that asserted the old state is updated in the same diff and does not
    disqualify it.
-3. **It is not legal, pricing, consent or email-template text**, where a
+4. **It is not legal, pricing, consent or email-template content**, where a
    wrong word costs more than looks.
-4. **The words are David's**: he gave them, or approved the builder's in the
-   walkthrough.
+5. **David asked for it**, and the change is the one he described: words he
+   gave, or the builder's that he approved.
 
-**Anything that fails a line, or leaves the builder unsure of one, is a bug
-and takes bugfix mode unchanged** — the one place a doubt resolves to the
-heavier path, because the lighter one here removes the review rather than
-the planning. What a qualifying fix gets: it is written by the session
-running the UAT, with no issue and no bugfix session; **all of one run's copy
-fixes ship in one PR** (one-bug-per-PR guards a fix built on an unreviewed
-fix, and independent strings build on nothing); the body carries
-`Review class: trivial`, quotes this declaration, and lists each string as
-old → new with the UAT step that found it; it merges under the Trivial rule
-above, P1 read included; and David re-checks the step once the merge is
-synced. No regression test and no blast-radius note are owed: line 2 is the
-blast radius. A feature in prototype phase never needs this, since nothing
-of it is reviewed.
+**A move or a restyle carries one check of the builder's own**: the screen
+is opened in a browser at phone and desktop width before the merge, since he
+usually sees one size. The PR body says what was looked at.
+
+**Five neighbours are named as not qualifying**, because each fails the
+principle and looks as though it passes: adding or removing a button, input
+or other control (function, not appearance); restyling a shared component,
+theme or token (it reaches screens he did not look at); changing how a value
+is formatted (empty, odd and foreign values never show in one look);
+changing a sort order, a default or how many items show (behaviour); and
+restructuring a layout — grid, breakpoints, what collapses on a phone (too
+many states for one look).
+
+**Anything that fails a line, or leaves the builder unsure of one, takes the
+mode it would have taken** — bugfix or feature, unchanged — the one place a
+doubt resolves to the heavier path, because the lighter one here removes the
+review rather than the planning. What a qualifying fix gets: the session he
+asked writes it, with no issue and no bugfix session; **the fixes of one UAT
+run, or of one request, ship in one PR** (one-bug-per-PR guards a fix built
+on an unreviewed fix, and independent display edits build on nothing); the
+body carries `Review class: trivial`, quotes this declaration, and lists
+each change — old → new for text, what moved or was restyled otherwise —
+with the UAT step that found it, if one did; it merges under the Trivial
+rule above, P1 read included; and David looks at it once the merge is
+synced. No regression test and no blast-radius note are owed: lines 2 and 3
+are the blast radius. A feature in prototype phase never needs this, since
+nothing of it is reviewed.
 
 **Documentation — one Astra and Fable pass, with Codex's automatic pass as
 one input.** For a change whose substance is prose: contracts, skills, memory
@@ -1563,8 +1592,8 @@ of the **fix** — what it touches, how many callers share it, whether it crosse
 persisted state — and none of that is knowable until the cause is found.
 "Simple-seeming" describes a bug report; it never described a blast radius.
 
-**One thing is settled before the tiers: a copy fix found in a UAT run is
-not a bug fix** and never enters this mode (*The copy fix*, above). Its test
+**One thing is settled before the tiers: a display fix David asked for is
+not a bug fix** and never enters this mode (*The display fix*, above). Its test
 is read off the finished diff for the same reason the tier is.
 
 So: **diagnose first, then classify, then fix.** **Check Tier C first** (below)

@@ -582,19 +582,15 @@ changed head gets its review" and the close-out bar apply to it only.
   assign it, and the PR body quotes him. His phase declaration for a feature
   is that declaration for the one-line registry PR recording it, and a sync
   PR delivering KITT's payload is Trivial by his standing declaration
-  (`working-modes.md`, *Trivial*). **A copy fix found in a UAT run is the one
-  I classify**: a wording-only change that passes all four lines of
-  `working-modes.md`, *The copy fix*, read off the finished diff, is Trivial
-  by his standing declaration, fixed in the UAT session and batched one PR
-  per run; a doubt on any line makes it a bug. The body carries the line the review gate
-  reads — `Review class: trivial`, `sync` or `registry`, on a line of its own.
-  I request no review and merge on green CI; a stalled automatic pass still
-  gets its one bare re-request (*Waiting, and scheduled check-ins*, item 4).
-  Codex's automatic pass is read for one thing: **a P1, which I judge and
-  report** — fixed in a named commit, or merged with the reason in the merge
-  report — **except on a phase registry PR, where it is read for nothing**,
-  P1s included. Each Codex thread is resolved with one line citing his
-  ruling.
+  (`working-modes.md`, *Trivial*). **A display fix he asked for is the one I
+  classify**: a change of one of the six types in `working-modes.md`, *The
+  display fix* — rewording, static text or image added or removed, a section
+  moved, one element restyled, a static image swapped, a fixed link
+  repointed — that passes all five lines there, read off the finished diff,
+  is Trivial by his standing declaration, whether he asked in a UAT run or
+  in chat. I write it in the session he asked, one PR per run or request; a
+  move or a restyle I open at phone and desktop width first; a doubt on any
+  line sends it to the mode it would have taken.
 - **Documentation: one Astra and Fable pass, with Codex's automatic pass as
   one input.** For prose: contracts, skills, memory notes, docs sweeps,
   harvests, Manual chapters. `review-proxy.mjs --documentation`, the oracle
