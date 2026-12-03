@@ -38,6 +38,14 @@ feature-shaped request arriving mid-run simply gets the feature workflow
 branch discipline in step 1 — skipping it is how a second bug lands on the
 first bug's already-pushed branch, breaking one-bug-per-PR.
 
+**Never for a copy fix found in a UAT run.** A wording-only change that
+passes the four-line test in
+[`working-modes.md`](../../../docs/ai-context/working-modes.md#two-classes-outside-the-review-loop-trivial-and-documentation-david-2026-09-25)
+(*The copy fix*) is Trivial by David's standing declaration and is fixed by
+the UAT session (the `uat` skill, [`failure.md`](../uat/failure.md)). One
+that reaches this mode failed that test, and the intake says which line; it
+is tiered here like any bug.
+
 **Never for a feature David has declared prototype phase.** A defect there is
 the next version through the `prototype` skill, not a bugfix PR — nothing
 about a prototype is agreed behaviour yet, and no review loop runs on it

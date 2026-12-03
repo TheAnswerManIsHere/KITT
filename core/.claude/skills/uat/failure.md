@@ -7,6 +7,28 @@ Read it the moment a step is not a clean pass.
 
 ## 4. When a step fails — file it now, then ask
 
+**First: is the whole complaint the wording?** When what David reports is
+that the words on the screen should be different words — and he has given
+them, or approves mine — this is a candidate **copy fix** (Turbo Boost:
+[`working-modes.md`](../../../docs/ai-context/working-modes.md#two-classes-outside-the-review-loop-trivial-and-documentation-david-2026-09-25),
+*The copy fix*), and nothing below runs for it yet:
+
+- **Record the step** as Fail with `copy fix: "<old>" → "<new>"` and carry
+  on with the run; no issue, no `Blocked by:`, no new session.
+- **At the run's end, or at a pause, write every recorded copy fix on one
+  branch** off current `origin/main` and read the four lines of the test
+  against the finished diff. Finding the string is not diagnosis; anything
+  more than finding it is, and means the test has already failed.
+- **Each string that passes ships in the run's one copy-fix PR**
+  (`Review class: trivial`, his declaration quoted, each string old → new
+  with its step ID), merged and synced under the Trivial rule. Then I ask
+  him to look at those steps again, and the record takes the new verdicts.
+- **A string that fails any line, or that I am unsure of, comes out of the
+  branch** and goes through intake below as the bug it is, with the line it
+  failed in the report.
+
+Everything else is a bug:
+
 A bugfix session starts immediately — I start it (item 6 below). My job is
 to make sure the report that session inherits is a real one and that the
 way back to *this* run survives.
@@ -68,7 +90,7 @@ work it out. **A pause is a stop: tear the setup down first** (section 2),
 and record what's owed on resume.
 
 **Never diagnose the bug inside the UAT session.** Not even when the cause
-looks obvious. Diagnosis belongs to the bugfix session with a real branch
+looks obvious. (A copy fix is not an exception: it has no cause to find.) Diagnosis belongs to the bugfix session with a real branch
 and a real review; guessing at it here spends his testing time and produces
 a root cause nobody reviewed.
 

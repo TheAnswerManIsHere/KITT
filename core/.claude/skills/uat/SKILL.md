@@ -279,7 +279,9 @@ in both directions:
 
 ## 4. When a step fails — file it now, then ask
 
-A bugfix session starts immediately, and I start it. Evidence first, a
+A step whose whole complaint is the wording is a copy fix, recorded and
+fixed by this session in one Trivial PR per run, with no review loop. For
+anything else a bugfix session starts immediately, and I start it. Evidence first, a
 one-word severity, the disclosure check, the bug filed, the way back recorded
 in the same edit, a fresh session for the fix, and the private path for a
 sensitive one: [`failure.md`](failure.md). **Read it the moment a step is not

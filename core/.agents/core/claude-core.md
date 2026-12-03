@@ -582,7 +582,11 @@ changed head gets its review" and the close-out bar apply to it only.
   assign it, and the PR body quotes him. His phase declaration for a feature
   is that declaration for the one-line registry PR recording it, and a sync
   PR delivering KITT's payload is Trivial by his standing declaration
-  (`working-modes.md`, *Trivial*). The body carries the line the review gate
+  (`working-modes.md`, *Trivial*). **A copy fix found in a UAT run is the one
+  I classify**: a wording-only change that passes all four lines of
+  `working-modes.md`, *The copy fix*, read off the finished diff, is Trivial
+  by his standing declaration, fixed in the UAT session and batched one PR
+  per run; a doubt on any line makes it a bug. The body carries the line the review gate
   reads — `Review class: trivial`, `sync` or `registry`, on a line of its own.
   I request no review and merge on green CI; a stalled automatic pass still
   gets its one bare re-request (*Waiting, and scheduled check-ins*, item 4).

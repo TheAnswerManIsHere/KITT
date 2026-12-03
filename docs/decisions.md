@@ -467,3 +467,30 @@ A URL is written in the text, clickable; a code block still carries every
 other value he copies (a sign-in code, a setting's name, a value). Home:
 `core/docs/ai-context/agent-working-rules.md`, *Directions to David name the
 place in full*.
+
+## The copy fix: one Trivial change the builder classifies (2026-12-03)
+
+David, on what his UAT runs keep finding: *"There are a lot of 'bugs' that I
+find during UAT that are simply re-wording on the site... I don't want to
+waste a lot of time and tokens on reviews of trivial changes"* and *"I think
+you should be able to understand when a code review loop is required or not
+and when you can simply make the small fix and get it done as efficiently as
+possible."* He approved the four-line test as proposed (*"approved"*).
+
+**What it replaced.** Every UAT failure was filed, linked and handed to a
+fresh bugfix session, whose lightest tier still owed a regression test, a
+blast-radius note and a Codex review; and Trivial was his to declare per
+change, so a one-word fix cost a full round.
+
+**Why the test is read off the diff.** The same reason the bugfix tier is
+chosen after diagnosis: risk is a property of the fix. "Just a rewording"
+describes a report; a string a test, a parser or a model reads is behaviour.
+
+**Why a doubt goes to the heavier path here**, against the usual lighter-mode
+default: the lighter path removes the review itself, not planning ceremony.
+
+**Left out on purpose.** Styling (a shared class reaches other pages), any
+checker (the Trivial P1 read is the backstop), and wording changes asked for
+outside a UAT run, which still need his per-change declaration. Each is a
+one-line widening if the narrow form proves itself. The rule's home is
+`working-modes.md`, *The copy fix*.
