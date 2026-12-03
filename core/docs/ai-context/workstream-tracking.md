@@ -28,7 +28,9 @@ Code review → Merge → Test run → 🛑 UAT → Close-out → Done
 
 Bug-fixing mode (`/bugfix`) branches straight from Discovery to Coding,
 skipping Planning and Plan approval — it still lands in Code review, Merge,
-Test run, and UAT like everything else. A feature David has declared
+Test run, and UAT like everything else. A display fix David asked for has
+no workstream and none of these stages ([`working-modes.md`](working-modes.md#two-classes-outside-the-review-loop-trivial-and-documentation-david-2026-09-25),
+*The display fix*). A feature David has declared
 prototype phase runs Discovery, Planning and Plan approval for its first
 version, then enters Coding and stays there, alternating between his
 feedback and the next version, with no Code review, Test run or UAT until
