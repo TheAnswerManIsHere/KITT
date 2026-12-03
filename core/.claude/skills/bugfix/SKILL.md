@@ -421,6 +421,7 @@ findings from earlier PRs are N separate defects, and batching them
 recreates what one-bug-per-PR banned. Each real defect gets its own
 classification and its own PR.
 
-When unsure whether behaviour changes, ask; when unsure only which mode
-applies, take the lighter one and say so (`working-modes.md`, *How each
+When unsure whether behaviour changes, ask; when unsure whether a change
+passes the display-fix test, it does not, and it is tiered here; when unsure
+only which mode applies, take the lighter one and say so (`working-modes.md`, *How each
 agent enters / exits a mode*).

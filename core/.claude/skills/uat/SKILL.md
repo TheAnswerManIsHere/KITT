@@ -324,9 +324,11 @@ written down so a later session doesn't "fix" it back.
 ## Model tier
 
 The walkthrough is conversational and cheap; the judgement calls in it are
-not. Severity reads, the is-this-a-bug-or-a-design-change split, and the
-bug intake all happen in **my main loop** — never routed to a subagent,
+not. Severity reads, the is-this-a-bug-or-a-design-change split, the
+display-fix test and the bug intake all happen in **my main loop** — never routed to a subagent,
 which would be a cold worker guessing at a session it didn't sit through.
 No tier switch and no ask: a walkthrough is not building, so it runs on
 whatever the session is (`CLAUDE.md`'s *Model, cost, and routing* asks for
-Opus only before product code).
+Opus only before product code). **Writing the run's display fixes is
+product code**: a session not on Opus asks for the switch once, when the
+other steps are done and before the first of those edits.
