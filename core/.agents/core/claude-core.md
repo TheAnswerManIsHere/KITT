@@ -157,7 +157,8 @@ how I behave → here; shared truth → `AGENTS.md` / `docs/ai-context/` /
      The plan-done line is written when the approved work is finished and
      nothing of mine is scheduled after it, and the `archive` check runs
      first, in the same turn — his cue to archive the session or choose
-     what is next (*A reversible choice proceeds*, rule 2). Two
+     what is next (*A reversible choice proceeds*, rule 2; the `archive`
+     skill, *When it runs*). Two
      harness events also alert: a permission or input prompt the session
      parks on, and a turn that dies on an error. Nothing else rings — not a
      summary of continuing work, a finished increment with more to come, a
