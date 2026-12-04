@@ -69,7 +69,11 @@ do not stop at the first hit, since David wants the whole list once.
 3. **Armed scheduled wakes bound to this session.** `list_triggers`, kept to
    enabled entries whose `persistent_session_id` is this session's id
    (`get_session` with no id returns it). A `send_later` into an archived
-   session is a wake into nothing.
+   session is a wake into nothing. A one-shot whose only condition has
+   already resolved — a Codex check-in on a head that has since merged — is
+   not a hit: it fires once, no-ops and disables itself (`claude-core.md`,
+   *Waiting, and scheduled check-ins*, item 3), so the line names it as
+   obsolete.
 4. **Running work.** A background task, a dispatched agent not yet returned,
    or a review round requested and not yet landed.
 5. **Close-out this session owes and has not paid** (`claude-core.md`,
@@ -133,7 +137,11 @@ before the walkthrough's first step (its section 1, item 0). Before a
 plan-done line, the line is not written: the approved work is not finished
 until the run is accepted, and the run's end-of-run hand-back carries it
 (the `uat` skill's `run-record.md`, section 6), after this check runs
-again.
+again. **The turn that opens that run ends on a 🛑 banner with a push**
+(`claude-core.md`, interaction rule 6), naming the run and its first step:
+it stands where the plan-done line would have rung, and he may have walked
+away, so the `uat` skill's no-banner carve-out for an active run starts with
+his first reply, not before it.
 
 A *continue* whose every hit I can clear myself is not a verdict to stop on:
 clear them (push, post the comment, persist the note), say so, and re-run
@@ -176,6 +184,8 @@ Close-out paid; no UAT owed; nothing held only in chat.
 ```
 NOT READY TO ARCHIVE — a UAT is owed here.
   PR #233 — Logging viewer, Phase 1 merged here and its UAT has not been run. Starting /uat now.
+
+🛑 **NEED YOU** — the UAT for PR #233 — Logging viewer, Phase 1 is ready for its first step
 ```
 
 ```

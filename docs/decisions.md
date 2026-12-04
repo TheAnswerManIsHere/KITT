@@ -521,12 +521,17 @@ measured to work. The plan-done line was his cue to type `/archive`.
 types `/archive`. A clean verdict is the level-one heading `# 📦 READY TO
 ARCHIVE` with one line per group of checks under it; anything else is a
 plain `NOT READY TO ARCHIVE —` line with each hit. The session is never
-archived by me; he archives it from the app. A UAT owed starts `/uat`, and
-the plan-done line moves to that run's end.
+archived by me; he archives it from the app. A UAT owed starts `/uat`.
+
 
 **Choices taken on my recommendation.** 📦 rather than 🗄️ or 🏁: it renders
 large and distinct on a phone, and no other marker in the fleet uses it. A
 *hand off* verdict at plan done is reported, not run: starting a new
 session for work not yet approved would be starting a plan he has not seen;
-under an explicit `/archive` it still runs the `handoff` skill. The alert
+under an explicit `/archive` it still runs the `handoff` skill. A UAT owed
+holds the plan-done line until that run's end, since the work is not
+finished until the run is accepted — and the turn that opens the run rings
+him with a 🛑 banner in the line's place (Fable assessor, round 1). A
+one-shot wake made obsolete by a merge is not a reason the session is not
+ready. The alert
 hook is unchanged — the plan-done line still rings; the marker rings nothing.
