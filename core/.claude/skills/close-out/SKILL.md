@@ -77,8 +77,9 @@ skill is the mechanics of each step. The contract governs on any conflict.
    last, its plain-English summary (*A reversible choice proceeds*, rule 2) —
    ending on the `✅ **PLAN DONE** —` line when this merge finished the
    approved work and nothing of mine is scheduled after it, with the
-   `archive` skill's check run first and its result above that line (a UAT
-   owed starts `/uat` instead, and the line waits for the run); a merge that waits
+   `archive` skill's check run first and its result above that line (that
+   skill, *When it runs*; a UAT owed starts `/uat` instead, and the line
+   waits for the run); a merge that waits
    on him ends on a 🛑 banner, with a push notification beside the hook's
    alert (interaction rule 6). **Nothing of mine
    follows the merge report**; when more approved work is startable, its
