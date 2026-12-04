@@ -500,3 +500,38 @@ default: the lighter path removes the review itself, not planning ceremony.
 **No checker was built**; the builder's look at two widths and the Trivial
 P1 read are the backstops. The rule's home is `working-modes.md`, *The
 display fix*.
+
+## The archive check runs at plan done, and never archives (2026-12-04)
+
+David: *"when a plan is done and you're going to give me the 'Plan Done'
+report, I want you to then run the /archive skill. However, I want to modify
+the /archive skill so that it does not attempt to archive the session. I want
+a big, clear icon that I can immediately identify as 'this session is ready
+to be archived' along with a message letting me know the result of the check.
+If it turns out that there is still a UAT owed, be sure to kick off the UAT
+skill as well."*
+
+**What it replaced.** `/archive` ran only when he typed it, and on an
+*archive* verdict armed a one-minute `send_later` that called
+`archive_session` on its own id — a self-archive that had never been
+measured to work. The plan-done line was his cue to type `/archive`.
+
+**What it is now.** The check runs before every plan-done line (after
+`sync-fleet` in KITT, so it reads the session as it will be left) and when he
+types `/archive`. A clean verdict is the level-one heading `# 📦 READY TO
+ARCHIVE` with one line per group of checks under it; anything else is a
+plain `NOT READY TO ARCHIVE —` line with each hit. The session is never
+archived by me; he archives it from the app. A UAT owed starts `/uat`.
+
+
+**Choices taken on my recommendation.** 📦 rather than 🗄️ or 🏁: it renders
+large and distinct on a phone, and no other marker in the fleet uses it. A
+*hand off* verdict at plan done is reported, not run: starting a new
+session for work not yet approved would be starting a plan he has not seen;
+under an explicit `/archive` it still runs the `handoff` skill. A UAT owed
+holds the plan-done line until that run's end, since the work is not
+finished until the run is accepted — and the turn that opens the run rings
+him with a 🛑 banner in the line's place (Fable assessor, round 1). A
+one-shot wake made obsolete by a merge is not a reason the session is not
+ready. The alert
+hook is unchanged — the plan-done line still rings; the marker rings nothing.
