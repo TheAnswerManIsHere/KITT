@@ -25,7 +25,8 @@ message letting me know the result of the check."*).
   after the merge report's work and, in KITT, after `sync-fleet`, so its
   check reads the session as it will be left (`claude-core.md`, *A
   reversible choice proceeds, and every hand-back says what it did*,
-  rule 2).
+  rule 2). A UAT run owed starts the `uat` skill instead, and the
+  plan-done line waits for that run's end (Step 2).
 - **When David types `/archive`** or asks in words whether the session can
   be archived.
 
