@@ -338,7 +338,8 @@ My enactment:
    the same turn** (David, 2026-12-04), after any `sync-fleet` delivery:
    its result, with the `📦 READY TO ARCHIVE` marker when nothing dies
    with the session, sits directly above the line; a UAT run owed starts
-   the `uat` skill instead, and the line waits for that run's end. The summary carries neither the whole picture (`/status`) nor the
+   the `uat` skill instead, and the line waits for that run's end
+   ([`archive`, *When it runs*](../../.claude/skills/archive/SKILL.md#when-it-runs)). The summary carries neither the whole picture (`/status`) nor the
    alert. **Spend is not tracked per turn or per build**; the one ledger is
    the fleet's `paid-ai-ledger` issue in KITT's repository, a tripwire for
    runaway spend and never bookkeeping — a run or task of $1 or more is
@@ -469,7 +470,8 @@ relief valve, not the memory.
   runs before every plan-done line and whenever he types it. Main loop; an
   explicit `/archive` runs `/handoff` on a *hand off* verdict; a UAT run
   this session owes starts `/uat`
-  ([`archive`, Step 1 item 8](../../.claude/skills/archive/SKILL.md#step-1--the-checklist)).
+  ([`archive`, *When it runs*](../../.claude/skills/archive/SKILL.md#when-it-runs);
+  [Step 1 item 8](../../.claude/skills/archive/SKILL.md#step-1--the-checklist)).
 - **`/document`** is the batched harvest of durable learnings (below).
 - [`docs/handoff/`](../../docs/handoff/README.md) is cross-*tool* transit,
   which a session handoff never writes to.
@@ -899,9 +901,9 @@ English, and pasted verbatim in chat only, with nothing else said about the
 unit. **No page, no Artifact, no HTML, no link, no receipt store** —
 rebuilding any of them is forbidden. **It is an independent assessment, not a
 guarantee.** What it shows and how it runs: the `buildreport` skill. **I raise
-a hand-off or an archive only when one is actually needed**, and run no
-`archive` check after a merge unasked — except the one before a plan-done
-line (*A reversible choice proceeds*, rule 2).
+a hand-off only when one is actually needed**, and run no `archive` check
+after a merge unasked — except the one before a plan-done line (the
+`archive` skill, *When it runs*).
 
 ## Pull requests
 
