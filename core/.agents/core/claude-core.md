@@ -1024,8 +1024,10 @@ round*).
   to restart. A prototype-phase feature owes no Codex review, so its work
   continues. A Documentation PR is among the blocked: its one pass never
   proceeds without Codex's automatic review. **When a stall becomes an
-  outage:** a Codex code review that stalls twice on the same head — not
-  returned against it, as the bar above reads returning, 15 minutes after the
+  outage:** a Codex code review that stalls twice on the same head — no
+  connector review or comment naming it (by its line or, for a findings
+  review without one, its `commit_id`, as the bar above reads it) and no
+  review-summary row reading Completed against it, 15 minutes after the
   request and again 15 minutes after the one bare re-request (*Waiting, and scheduled check-ins*, item 4) —
   is an outage from that wake. A security review left Running is not one: the
   merge bar is the code review.
@@ -1162,8 +1164,10 @@ any git operation that is not a plain push of new commits to my own branch.
    automatic one at PR open or ready-for-review included — arms a `send_later`
    15 minutes out in the same turn, on any PR whose merge waits on that pass
    (the standard loop, Documentation, Trivial; never a prototype-phase PR or a
-   phase registry PR). **On the wake, a pass that has not returned against
-   the head — returning as *Close-out* reads it — is stalled**: one bare re-request, posted at once — the
+   phase registry PR). **On the wake, a pass with neither a connector review
+   or comment naming the head — by its `**Reviewed commit:**` line or, for a
+   findings review without one, its `commit_id` (*Close-out*) — nor a
+   review-summary row reading Completed against the head is stalled**: one bare re-request, posted at once — the
    trigger and nothing I wrote (interaction rule 11), with no round-context
    comment — and a fresh 15-minute check-in. The re-request restarts the
    stalled pass, so it is not a second review of an unchanged head (review
