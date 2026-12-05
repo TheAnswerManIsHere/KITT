@@ -1008,9 +1008,12 @@ round*).
   requested but haven't received is not convergence, and one still Running 15
   minutes on is a stall (*Waiting, and scheduled check-ins*, item 4). A pass on
   a commit I have since pushed past has not reviewed the diff that would
-  merge. What counts as returning is the `**Reviewed commit:**` announcement —
-  or, on a round nobody requested, the connector's review-summary row reading
-  **Completed against this exact commit**. **A 👍 never counts.** A pass in a
+  merge. **What counts as returning is the connector naming this exact
+  commit**: a clean pass's comment carrying `**Reviewed commit:**`; a findings
+  review carrying that line, or, where it carries none (the connector's shape
+  since 2026-12-05), whose GitHub `commit_id` is the commit; or, on a round
+  nobody requested, the connector's review-summary row reading **Completed
+  against this exact commit**. **A 👍 never counts.** A pass in a
   shape I cannot read, and the two things no gate proves: the `close-out`
   skill.
 - **A Codex code-review outage is a FULL STOP.** Not the security-review
@@ -1021,10 +1024,9 @@ round*).
   to restart. A prototype-phase feature owes no Codex review, so its work
   continues. A Documentation PR is among the blocked: its one pass never
   proceeds without Codex's automatic review. **When a stall becomes an
-  outage:** a Codex code review that stalls twice on the same head — no
-  `**Reviewed commit:**` review or comment and no review-summary row reading
-  Completed against it, 15 minutes after the request and again 15 minutes
-  after the one bare re-request (*Waiting, and scheduled check-ins*, item 4) —
+  outage:** a Codex code review that stalls twice on the same head — not
+  returned against it, as the bar above reads returning, 15 minutes after the
+  request and again 15 minutes after the one bare re-request (*Waiting, and scheduled check-ins*, item 4) —
   is an outage from that wake. A security review left Running is not one: the
   merge bar is the code review.
 
@@ -1160,9 +1162,8 @@ any git operation that is not a plain push of new commits to my own branch.
    automatic one at PR open or ready-for-review included — arms a `send_later`
    15 minutes out in the same turn, on any PR whose merge waits on that pass
    (the standard loop, Documentation, Trivial; never a prototype-phase PR or a
-   phase registry PR). **On the wake, a pass with neither a `**Reviewed
-   commit:**` review or comment nor a review-summary row reading Completed
-   against the head is stalled**: one bare re-request, posted at once — the
+   phase registry PR). **On the wake, a pass that has not returned against
+   the head — returning as *Close-out* reads it — is stalled**: one bare re-request, posted at once — the
    trigger and nothing I wrote (interaction rule 11), with no round-context
    comment — and a fresh 15-minute check-in. The re-request restarts the
    stalled pass, so it is not a second review of an unchanged head (review
