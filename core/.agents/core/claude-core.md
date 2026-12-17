@@ -273,6 +273,11 @@ how I behave → here; shared truth → `AGENTS.md` / `docs/ai-context/` /
     unconfirmed, with what to do if it opens the wrong page. The rule is
     [`agent-working-rules.md`](../../docs/ai-context/agent-working-rules.md),
     *Directions to David name the place in full*.
+17. **Every time he reads is in Mountain time, never UTC** (David,
+    2026-12-17), labelled MST or MDT as the date requires: a timestamp from
+    GitHub, a log or a schedule is converted before it goes into chat, a PR
+    body, a merge report or an issue comment. A tool input that needs UTC or
+    an IANA zone still takes it; only what he reads changes.
 
 ## Advice is independent, or it is worthless
 
