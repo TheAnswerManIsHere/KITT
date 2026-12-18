@@ -10,7 +10,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
-  routeOf, payloadFiles, sync, isInside, assertNoSymlinkOnPath, materializePayload, topUpKeys, topUpSeed, TOPPED_UP_SEEDS, withheldEntries,
+  routeOf, payloadFiles, sync, isInside, assertNoSymlinkOnPath, materializePayload, topUpKeys, topUpSeed, TOPPED_UP_SEEDS, withheldEntries, withheldDenies,
   carriesBanner, carriesCurrentBanner, staleFiles, uncommittedPaths,
 } from "../sync.mjs";
 import { missingBanners } from "../check-payload-banners.mjs";
@@ -312,6 +312,19 @@ test("withheldEntries names only the template entries the consumer lacks", () =>
   assert.deepEqual(withheldEntries(template, target, null), []);
   writeFileSync(target, JSON.stringify({ env: {} }));
   assert.deepEqual(withheldEntries(template, target, ["hooks"]), [], "an absent key is the top-up's job, not a note");
+});
+
+test("withheldDenies names the template deny rules a consumer's settings lack", () => {
+  const dir = mkdtempSync(join(tmpdir(), "denies-"));
+  const template = join(dir, "t.json");
+  const target = join(dir, "c.json");
+  writeFileSync(template, JSON.stringify({ permissions: { deny: ["mcp__*__create_trigger", "Read(**/.env*)"] } }));
+  writeFileSync(target, JSON.stringify({ permissions: { deny: ["Read(**/.env*)", "Bash(other*)"] } }));
+  assert.deepEqual(withheldDenies(template, target), ["mcp__*__create_trigger"]);
+  writeFileSync(target, JSON.stringify({ permissions: {} }));
+  assert.deepEqual(withheldDenies(template, target), ["mcp__*__create_trigger", "Read(**/.env*)"], "no deny list is the widest gap");
+  writeFileSync(target, JSON.stringify({ permissions: { deny: ["mcp__*__create_trigger", "Read(**/.env*)"] } }));
+  assert.deepEqual(withheldDenies(template, target), []);
 });
 
 test("a consumer's own `hooks` key, even empty, is the opt-out", () => {

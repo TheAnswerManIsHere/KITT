@@ -277,6 +277,30 @@ export function withheldEntries(templatePath, targetPath, only) {
   return out;
 }
 
+/**
+ * The template's `permissions.deny` entries a consumer's own settings lack.
+ *
+ * WHY. `permissions` is a key the consumer holds, so the sync never edits it
+ * -- and a rule the template moves from prose into a deny entry (KITT #370:
+ * the scheduled-task tools) would otherwise reach no existing consumer and
+ * say nothing. The sync still writes nothing here; it names the gap, the
+ * same way `withheldEntries` names a missing hook. A consumer with no
+ * settings file, or no `deny` list, is reported too: that is the widest gap.
+ */
+export function withheldDenies(templatePath, targetPath) {
+  let want;
+  let current;
+  try {
+    want = JSON.parse(readFileSync(templatePath, "utf8"))?.permissions?.deny;
+    current = JSON.parse(readFileSync(targetPath, "utf8"));
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(want)) return [];
+  const have = new Set(Array.isArray(current?.permissions?.deny) ? current.permissions.deny : []);
+  return want.filter((rule) => !have.has(rule));
+}
+
 /** Apply `topUpKeys`, preserving every value the consumer already declared. */
 export function topUpSeed(templatePath, targetPath, only = null) {
   const added = topUpKeys(templatePath, targetPath, only);
@@ -603,6 +627,13 @@ export function sync(dest, { dryRun = false, log = console.log, payloadRoot = nu
           log(
             `  NOTE   ${to}  has its own "${key}" without ${missing.join(", ")} -- the sync does not edit it, ` +
               `so merge those entries by hand (docs/consuming-repos.md step 4), or keep them out on purpose`,
+          );
+        }
+        const denies = to === ".claude/settings.json" ? withheldDenies(join(root, rel), target) : [];
+        if (denies.length) {
+          log(
+            `  NOTE   ${to}  does not deny ${denies.join(", ")} -- the sync does not edit permissions, ` +
+              `so add them by hand (docs/consuming-repos.md step 4), or keep them out on purpose`,
           );
         }
         continue;
