@@ -45,7 +45,13 @@ thread is still resolved, because the ruleset requires it.
   the review gate fails it (`claude-core.md`, *Shared judgement on a review
   round*). Resolve each thread with one line citing his ruling — for a
   display fix, the standing declaration — then merge on green CI, once that
-  automatic pass has returned (a registry PR does not wait for it).
+  automatic pass has returned (a registry PR does not wait for it). **A
+  display fix does not wait for it either**: GitHub's auto-merge (squash) is
+  enabled when its PR opens, or I merge on the CI wake where the repository does
+  not allow auto-merge; the pass is read when it lands and a P1 is fixed
+  forward in a new PR (`working-modes.md`, *The display fix*); the
+  subscription stays on until that pass is read. It arms no 15-minute
+  check-in.
 - **Documentation**: one pass, `review-proxy.mjs --documentation --round 1`,
   with the Fable assessor dispatched on the same package (`--prompt-only
   --source fable`). Wait for Codex's automatic pass first — its review-summary

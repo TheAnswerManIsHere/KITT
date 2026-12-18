@@ -27,7 +27,8 @@ do not qualify), and nothing below runs for it yet:
   before it ships ([`lanes.md`](lanes.md), *Where the browser automation lives*).
 - **Each change that passes ships in the run's one display-fix PR**
   (`Review class: trivial`, his declaration quoted, each change listed with
-  its step ID), merged and synced under the Trivial rule. Then I ask him to
+  its step ID), auto-merged on green CI without waiting for Codex's automatic
+  pass, and synced (`working-modes.md`, *The display fix*). Then I ask him to
   look at those steps again, and the record takes the new verdicts
   ([`run-record.md`](run-record.md), the roll-up).
 - **A change that fails any line, or that I am unsure of, comes out of the
