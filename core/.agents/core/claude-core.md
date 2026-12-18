@@ -641,7 +641,9 @@ binds whether or not it is loaded:
 
 1. **Re-verify live PR state immediately before merging.**
 2. **Squash-merge** — for a display fix, GitHub's auto-merge does it once CI
-   is green, and the merge event starts step 3.
+   is green (or I merge on the CI wake where the repository does not allow
+   it), step 1 is read when the merge event arrives, and that event starts
+   step 3 (`working-modes.md`, *The display fix*).
 3. **Trigger a fast-forward-only sync of the Repl, then verify** the SHA **and**
    a clean worktree, **and read whether the Repl holds commits of its own** —
    every merge, no exception.

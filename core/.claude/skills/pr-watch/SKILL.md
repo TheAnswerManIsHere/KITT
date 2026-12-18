@@ -298,8 +298,9 @@ thread is still resolved, because the ruleset requires it.
    make sure its output is recorded on the PR at this head, running and
    posting any that is missing in the shape `pr-docs` gives (a proof that
    fails here is a defect found before the merge, handled like any other),
-   then squash-merge (a display fix's PR is auto-merged on green CI instead,
-   and its merge event starts what follows), sync the Repl and execute the Post-merge verification
+   then squash-merge (a display fix's PR is auto-merged on green CI instead, or
+   merged on the CI wake where the repository does not allow auto-merge, and
+   its merge event starts what follows: `working-modes.md`, *The display fix*), sync the Repl and execute the Post-merge verification
    section in one request and verify both in one read (close-out steps 3 and 4;
    a step that would start a paid AI run
    under David's paid-run rule — a ceiling set before it starts, a 🛑 stop for a run whose worst case is $10 or more or a task past $10, and asking first past $100 a calendar month across every product (`uat-doc-format.md`, *Lanes*)), post the harvest-notes comment, and send
