@@ -322,8 +322,8 @@ not the memory.
   gotcha is persisted the moment it is learned, riding the current PR or a
   small internal one. **Type 2 — how the system works — is batched** into one
   pass at `/maintenance`; at close-out of a production-phase product feature
-  I post a **harvest-notes comment on the workstream issue** for it. Process
-  PRs and prototype-phase PRs post none.
+  I post a **harvest-notes comment on the workstream issue** for it. Process,
+  prototype-phase and display-fix PRs post none.
 - [`docs/handoff/`](../../docs/handoff/README.md) is cross-*tool* transit.
 
 ## Planning
@@ -616,13 +616,15 @@ binds whether or not it is loaded:
    every merge, no exception.
 4. **Execute the Post-merge verification section** through the connector, in
    the same request.
-5. **Post the harvest-notes comment** (production-phase product PRs only).
+5. **Post the harvest-notes comment** (production-phase product PRs; a
+   prototype-phase PR and a display-fix PR post none).
 6. **Merge report to David.** **Nothing of mine follows it**; when more
    approved work is startable, its resume is armed first.
 
 **No PR waits for David's click** except: the irreversible list; a corrected
 head whose shortfall is a product decision he has not made; and a review gate
-failing because the assessors cannot run. **What replaces the gate is
+failing because the assessors cannot run. A push made before a round's
+assessments makes no merge wait on him: the gate notes it. **What replaces the gate is
 visibility**: the PR body and merge report each carry one line naming the
 latitude the change grants me, and the reversible choices I proceeded on.
 A settings permission, a CI check that constrains me, or a contract line
@@ -676,13 +678,13 @@ any git operation beyond a plain push of new commits to my own branch.
    wakes / 24 hours**, then disarm and report on a 🛑. A no-change wake is
    silent.
 3. **`send_later` one-shots only** — never `create_trigger`, `update_trigger`
-   or `delete_trigger`. An obsolete one-shot is left alone: it fires once, no-ops and
-   self-disables.
+   or `delete_trigger`. An obsolete one-shot is left alone: it fires once,
+   no-ops and self-disables.
 4. **Every Codex review request arms a 15-minute `send_later`** on a PR whose
    merge waits on that pass (standard, Documentation, Trivial; never a
-   prototype-phase or phase registry PR). On the wake a
-   pass with no connector review naming the head and no Completed summary row
-   is **stalled**: one bare re-request (the trigger alone) and a fresh
+   prototype-phase or phase registry PR). On the wake a pass with no connector
+   review or comment naming the head and no Completed summary row is
+   **stalled**: one bare re-request (the trigger alone) and a fresh
    check-in; **a second stall on the same head is an outage**. A returned
    pass or a head pushed past makes the wake a silent no-op. At most two such
    wakes per head, outside rule 2's caps. Mechanics: `pr-watch`.
