@@ -579,18 +579,19 @@ skill loaded, move procedure to the skills that already hold it, and compress
 interaction preferences without changing the hook-parsed formats, question
 numbering or decision rights.
 
-**Measured:** `claude-core.md` 92,467 → 50,829 bytes (−45.0%). The pre-trim
+**Measured:** `claude-core.md` 92,467 → 51,231 bytes (−44.6%). The pre-trim
 text is `git show 76f3c99:core/.agents/core/claude-core.md`.
 
 **What was done.** The largest saving was repetition, the option the
 2026-11-25 diet named and left to David: the exempt kinds' bars (Trivial,
 display fix, Documentation, prototype phase) were restated in five sections
 and are now one table in *Review loops*. The second was detail whose home
-already existed: review-loop mechanics, the Codex-return shapes, outage
-specifics and the Astra sign-in steps. Where the destination did not already
-carry a passage, it moved verbatim into a *Detail moved from the core
-contract (KITT #363)* section of `pr-watch` or `close-out`, taken by line
-range from `76f3c99`, so nothing was paraphrased on the way. Every numbered
+already existed: review-loop mechanics, the Codex-return shapes and outage
+specifics (the Astra sign-in steps were compressed and kept). Where the
+destination did not already carry a passage, it moved verbatim into a
+*Detail moved from the core contract (KITT #363)* section of `pr-watch` or
+`close-out`, taken by line range from `76f3c99`, so nothing was paraphrased
+on the way. Every numbered
 rule kept its number, since other files cite them (interaction rule 14,
 Planning rule 3, review rule 4, *Waiting* item 4), and every cited section
 name kept its heading.

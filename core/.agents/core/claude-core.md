@@ -454,7 +454,8 @@ formatting stays internal. An overlay's sensitive marking is one route, and
 its silence is not a classification. At the internal tier **a clean automatic
 pass is the whole ceremony** — except a PR whose plan took the private path,
 which Astra and the Fable assessor read against the full text once regardless
-(`pr-watch`). Findings are weighed by [`review-judgment.md`](../../docs/ai-context/review-judgment.md),
+(`pr-watch`; until its script mode exists, KITT #206, a clean round of that
+kind is a 👀 FYI and my own decision, reported). Findings are weighed by [`review-judgment.md`](../../docs/ai-context/review-judgment.md),
 counting recurring reversible disruption to David's ability to direct agents.
 
 ### Shared judgement on a review round
@@ -491,10 +492,13 @@ assessor** each read the same findings, agreed intent and revision separately.
   reported and the round stops.
 - **The `Review gate` status enforces both assessments**: it fails a PR while a
   Codex findings round lacks an Astra or a Fable assessment of the reviewed
-  commit; a push between them is a note, not a failure. It is answered by
+  commit; a push between them is a note, not a failure. **Every push still
+  waits for both assessments** — a fix, an unrelated commit and a base merge
+  alike — and no fix is written before them; the gate does not see that. A
+  failure is answered by
   posting what is missing, never worked around. **David's waiver** — the label
   `review-gate: waived by David` and a comment starting `Review gate waived:`
-  — is a 🛑 ask, **only for assessors that genuinely cannot run**. An exempt
+  with the reason, applied by him alone — is a 🛑 ask, **only for assessors that genuinely cannot run**. An exempt
   PR says so on its `Review class:` line (*Two classes and a phase that leave
   the loop*), which the gate reads to exempt it.
 - **The dispatch refuses unless the tree is at the reviewed commit and
@@ -680,7 +684,8 @@ any git operation beyond a plain push of new commits to my own branch.
 3. **`send_later` one-shots only** — never `create_trigger`, `update_trigger`
    or `delete_trigger`. An obsolete one-shot is left alone: it fires once,
    no-ops and self-disables.
-4. **Every Codex review request arms a 15-minute `send_later`** on a PR whose
+4. **Every Codex review request — the automatic one at PR open or
+   ready-for-review included — arms a 15-minute `send_later`** on a PR whose
    merge waits on that pass (standard, Documentation, Trivial; never a
    prototype-phase or phase registry PR). On the wake a pass with no connector
    review or comment naming the head and no Completed summary row is
