@@ -579,7 +579,7 @@ skill loaded, move procedure to the skills that already hold it, and compress
 interaction preferences without changing the hook-parsed formats, question
 numbering or decision rights.
 
-**Measured:** `claude-core.md` 92,467 → 50,820 bytes (−45.0%). The pre-trim
+**Measured:** `claude-core.md` 92,467 → 50,829 bytes (−45.0%). The pre-trim
 text is `git show 76f3c99:core/.agents/core/claude-core.md`.
 
 **What was done.** The largest saving was repetition, the option the
