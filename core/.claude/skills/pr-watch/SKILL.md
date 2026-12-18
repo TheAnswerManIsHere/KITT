@@ -44,7 +44,8 @@ thread is still resolved, because the ruleset requires it.
   `Review class: trivial` or `Review class: sync` on a line of its own, or
   the review gate fails it (`claude-core.md`, *Shared judgement on a review
   round*). Resolve each thread with one line citing his ruling — for a
-  display fix, the standing declaration — then merge on green CI.
+  display fix, the standing declaration — then merge on green CI, once that
+  automatic pass has returned (a registry PR does not wait for it).
 - **Documentation**: one pass, `review-proxy.mjs --documentation --round 1`,
   with the Fable assessor dispatched on the same package (`--prompt-only
   --source fable`). Wait for Codex's automatic pass first — its review-summary
@@ -325,7 +326,8 @@ round starting or returning, the close-out bar met, the merge.**
 `claude-core.md` states each review-loop rule and points here; these are
 the passages it no longer carries, verbatim from `git show 76f3c99:core/.agents/core/claude-core.md`
 (section names in *italics* are that file's). Where this text and the
-core disagree, the core wins.
+core disagree, the core wins (and, for the exempt classes, `working-modes.md`,
+which the core defers to).
 
 ### The exempt classes, enacted
 

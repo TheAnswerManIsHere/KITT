@@ -676,7 +676,9 @@ KITT #293; the gate's rule is `claude-core.md`, *Shared judgement on a
 review round*). No
 review of any kind is requested: no Codex round and no assessment — a stalled automatic pass gets one bare
 re-request, which restarts it rather than requesting a round (`claude-core.md`,
-*Waiting, and scheduled check-ins*, item 4). The change merges on green CI. Codex's automatic pass on PR-open
+*Waiting, and scheduled check-ins*, item 4). The change merges on green CI,
+once that automatic pass has returned to be read (a phase registry PR does
+not wait even for that). Codex's automatic pass on PR-open
 still runs; it is read for one thing, **a P1, which the builder judges and reports** —
 fixed in a named commit, or merged with the reason in the merge report
 (David, 2026-10-21; until then it held the merge for him) — and nothing else

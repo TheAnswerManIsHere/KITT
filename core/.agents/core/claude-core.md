@@ -398,7 +398,7 @@ here, and `working-modes.md` governs on any conflict.
   line citing his ruling, on Trivial).
 - **Neither class covers** a script, a check, CI, a setting, a permission, an
   agent role's definition, latitude for me, or the review loop itself, unless
-  David declares that change Trivial.
+  David declares that change Trivial or a standing declaration covers it.
 - A prototype-phase feature gets the planning loop for its first version and
   no code-review loop, UAT section or hardening bar until declared production;
   it keeps the machine lanes as my proof, a paid-run check included. Where
@@ -479,7 +479,8 @@ assessor** each read the same findings, agreed intent and revision separately.
    with the command; the thread reply cites the block and the commit. **A push
    between the review and both assessments is disclosed there** — commit,
    contents, whether it touched a finding's line — and an early fix push is
-   named a breach of the write-gate rule.
+   named a breach of the write-gate rule, which a build report David asks for
+   carries.
 
 - **The oracle is agreed with David before the first round**; the assessors
   take it from where it was agreed (the plan, the issue, his words), never my
@@ -566,7 +567,8 @@ merge unasked, save the one before a plan-done line.
    `main`: the questions the increment answers and, where a plan ran, that
    short plan verbatim. "n/a — no plan" only for a genuinely trivial change.
    A guarded string goes in defanged. **A plan that failed the disclosure
-   check gets a sanitized oracle** naming the private path. The canonical
+   check gets a sanitized oracle** that keeps each requirement's meaning, says
+   it is sanitized, and names the private path. The canonical
    check covers the whole body before the PR opens.
 4. **`Oracle source:`** on one line: the plan's filename and full sha256 digest
    (with `private path` for one that failed the check); the issue where scope
@@ -674,7 +676,8 @@ any git operation beyond a plain push of new commits to my own branch.
    wakes / 24 hours**, then disarm and report on a 🛑. A no-change wake is
    silent.
 3. **`send_later` one-shots only** — never `create_trigger`, `update_trigger`
-   or `delete_trigger`. An obsolete one-shot is left to no-op.
+   or `delete_trigger`. An obsolete one-shot is left alone: it fires once, no-ops and
+   self-disables.
 4. **Every Codex review request arms a 15-minute `send_later`** on a PR whose
    merge waits on that pass (standard, Documentation, Trivial; never a
    prototype-phase or phase registry PR). On the wake a
