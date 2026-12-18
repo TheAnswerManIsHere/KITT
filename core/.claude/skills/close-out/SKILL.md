@@ -15,7 +15,7 @@ skill is the mechanics of each step. The contract governs on any conflict.
 
 - **Every PR in the standard loop gets a Codex review and none merges before
   it returns** (Trivial waits only for the automatic pass, to read it for a P1
-  — a phase registry PR not even for that; Documentation waits only for the
+  — a phase registry PR and a display fix not even for that; Documentation waits only for the
   automatic pass, as an input; a prototype-phase PR waits for none; the one summary is `claude-core.md`'s
   table in *Review loops*). A round I
   requested but haven't received is not convergence, and one still Running 15
@@ -41,7 +41,10 @@ skill is the mechanics of each step. The contract governs on any conflict.
 
 1. **Re-verify live PR state immediately before merging** — a fresh
    `pull_request_read`, not cached green. If anything moved, re-work the bar.
-2. **Squash-merge.** Every merge in this repo, whoever clicks it.
+2. **Squash-merge.** Every merge in this repo, whoever clicks it. A display
+   fix's PR is auto-merged when CI is green, or merged on the CI wake where
+   the repository does not allow auto-merge (`working-modes.md`, *The display
+   fix*); its merge event wakes me for step 3, and step 1 is read then.
 3. **Sync the Repl and run the verification in one request, then read the
    result in one question** (David, 2026-12-03; the two-call sequence below).
    The request is a fast-forward-only sync, which cannot overwrite a commit

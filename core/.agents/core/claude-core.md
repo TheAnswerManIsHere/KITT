@@ -410,7 +410,7 @@ here, and `working-modes.md` governs on any conflict.
 | Kind | Who declares | Codex | Merges on |
 |---|---|---|---|
 | **Trivial** (incl. `sync`, `registry`) | David, in words, per change — or a standing declaration (a KITT sync PR; a phase registry PR) | no review requested; the automatic pass is read for a P1, which I judge and report (a registry PR reads it for nothing) | that pass returned (a registry PR: not even that), green CI, resolved threads |
-| **Display fix** | I classify it, by `working-modes.md`, *The display fix* (six types, five lines, read off the finished diff) | as Trivial | as Trivial |
+| **Display fix** | I classify it, by `working-modes.md`, *The display fix* (six types, five lines, read off the finished diff) | not waited for: the automatic pass is read when it lands, a P1 fixed forward in a new PR and reported | green CI, auto-merge enabled at open; resolved threads |
 | **Documentation** (prose) | the class | the automatic pass, as one input, once Completed | green CI, resolved threads, one Astra+Fable batch (`review-proxy.mjs --documentation`) |
 | **Prototype phase** | David, per feature, in the consumer's `overlay-declarations.md` | automatic pass read only for a defect that stops the feature working | green CI (on `main`, where nothing is downstream) |
 
@@ -630,7 +630,8 @@ where required, the review gate.
 
 **A Codex code-review outage is a FULL STOP** for production-phase code
 (Documentation PRs included): a 🛑 with a push notification naming the blocked
-PRs, and noticing recovery is not permission to restart. **A code review that stalls twice on the
+PRs (a display fix is not held), and noticing recovery is not permission to
+restart. **A code review that stalls twice on the
 same head** (*Waiting*, item 4) **is an outage**; the security-review
 usage-limit bounce is not one (it means "ask for the code review"), nor is a
 security review left Running. A prototype-phase feature's work continues.
@@ -639,7 +640,10 @@ security review left Running. A prototype-phase feature's work continues.
 binds whether or not it is loaded:
 
 1. **Re-verify live PR state immediately before merging.**
-2. **Squash-merge.**
+2. **Squash-merge** — for a display fix, GitHub's auto-merge does it once CI
+   is green (or I merge on the CI wake where the repository does not allow
+   it), step 1 is read when the merge event arrives, and that event starts
+   step 3 (`working-modes.md`, *The display fix*).
 3. **Trigger a fast-forward-only sync of the Repl, then verify** the SHA **and**
    a clean worktree, **and read whether the Repl holds commits of its own** —
    every merge, no exception.
@@ -713,7 +717,7 @@ any git operation beyond a plain push of new commits to my own branch.
 4. **Every Codex review request — the automatic one at PR open or
    ready-for-review included — arms a 15-minute `send_later`** on a PR whose
    merge waits on that pass (standard, Documentation, Trivial; never a
-   prototype-phase or phase registry PR). On the wake a pass with no connector
+   prototype-phase PR, a phase registry PR or a display fix). On the wake a pass with no connector
    review or comment naming the head and no Completed summary row is
    **stalled**: one bare re-request (the trigger alone) and a fresh
    check-in; **a second stall on the same head is an outage**. A returned
@@ -725,7 +729,8 @@ any git operation beyond a plain push of new commits to my own branch.
 - **Fable to explore, Opus to build.** Fable for thinking work is deliberate.
   **At the transition to building I say so and ask for
   `/model claude-opus-5-5`** — the switch is David's — and write no product
-  code (prototype included) on Fable meanwhile; staying needs a real reason,
+  code (prototype included) on Fable meanwhile — a display fix excepted, which
+  any model writes (`working-modes.md`, *The display fix*); staying needs a real reason,
   and his saying so is one. Opus builds everything, Tier B included, and is
   the ceiling, not the floor. The `opus` pin is not proof of the running tier:
   **verify the active tier before Opus-reserved execution** — a migration, a Tier B fix, a

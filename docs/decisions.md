@@ -635,3 +635,33 @@ Until this date every plan stopped for David's explicit approval (2026-10-10, re
 **Latitude this grants me.** I may start building a plan he has not approved in words, and answer product questions inside an agreed scope myself, when the two tests say so.
 
 **How to undo it.** Revert this entry's commit; every plan then stops for his approval again.
+
+## Display fixes merge without waiting for Codex (2026-12-18, KITT #367)
+
+David: *"It's incredibly annoying that it takes 20 minutes to rename a button."*
+Since 2026-12-03 a display fix had no review round, so what remained was
+waiting. I proposed four cuts, and he chose all four (Q1: 1):
+
+1. **No wait for Codex's automatic pass.** A display fix merges on green CI.
+   The pass is read when it lands, and a P1 is fixed forward in a new PR.
+   The reasoning: lines 1–3 of the test already keep identifiers, handlers,
+   shared code and anything that reads the text out of the diff, so a P1 on
+   such a diff is rare. And merging reaches only the Repl, never production,
+   since publishing is David's separate step.
+2. **No model switch.** "Opus before product code" exempts a display fix.
+   Changing a word does not need the strongest tier, and the switch cost a
+   round trip with David.
+3. **Auto-merge.** GitHub's auto-merge is enabled when the PR opens, so the
+   merge follows CI without waiting for a turn of the builder's. Where a
+   repository does not allow it, the builder merges on the CI wake.
+4. **Single-element moves.** Moving one element within its section, whole,
+   joins moving a section. Restructuring a layout stays out.
+
+**Kept:** the five lines, the PR itself (the `main` ruleset requires one), and
+the browser check for a move or restyle, which now runs before the PR opens
+because auto-merge leaves no later moment.
+
+**Risk accepted:** a P1 the automatic pass finds reaches the Repl before it is
+read, and is fixed forward. The cost of waiting was paid on every display
+fix; this risk is paid only in the rare case of a P1 on a presentation-only
+diff.
