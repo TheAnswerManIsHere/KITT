@@ -463,12 +463,13 @@ How to run it:
 
 1. **Pick one rule** that asks me to *notice*, *remember*, *judge*, or *stay
    vigilant* — as opposed to one that fires on an event or is enforced by a
-   guard, a hook, or CI. Prefer rules that have been broken, restated, or
+   guard, a hook, CI, or a settings deny or ask rule. Prefer rules that have been broken, restated, or
    tightened more than once: the tightening count is the strongest available
    signal that judgment isn't carrying it.
 2. **Decide which of the two happens.** *Convert* when there is a real action
-   path to hang a check on (a CI step, a server-side ruleset, a schema field
-   the answer must fill) — a ruleset is the strongest form, because it cannot
+   path to hang a check on (a CI step, a server-side ruleset, a settings
+   `permissions.deny` or `permissions.ask` rule, a schema field the answer
+   must fill) — a ruleset is the strongest form, because it cannot
    fail open. *Delete* when there isn't one, or
    when the rule turns out to be advice rather than a contract. **Deleting is
    a legitimate outcome, not a failure to find a check** — an unenforceable

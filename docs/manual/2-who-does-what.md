@@ -191,7 +191,9 @@ connector, and the rules for using it are narrow:
 
 - **Syncing the Repl after a merge is Claude's job; publishing to production
   is not.** Publishing is production-facing and happens only when David
-  explicitly asks.
+  explicitly asks; where the repository's settings are read, an ask rule also
+  holds each publish for his approval in the app (`claude-core.md`,
+  *Connectors → Replit*).
 - **The connector is for operations, diagnostics and verification, never for
   building features.** Anything meant to last goes through Claude's normal
   path of branch, pull request, review, merge and sync. Replit's own agent

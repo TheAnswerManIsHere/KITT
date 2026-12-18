@@ -280,7 +280,9 @@ to worry about strange links."*)
    asserting a protection its repository does not have. The seeded
    `.claude/settings.json` sets
    `defaultMode: bypassPermissions`, and with the local shell guard removed by
-   the #89 cut **this ruleset is the whole of the mechanical protection**: a
+   the #89 cut **this ruleset is the whole of the protection over what a
+   session pushes** (the settings' own deny and ask lists, step 4, refuse or
+   hold tool calls, not pushes): a
    consumer running `bypassPermissions` without it has nothing server-side
    constraining what a session can push. Settings are a repo-level thing the
    sync cannot write, so this is a human step and it gates the ones below.
@@ -513,8 +515,8 @@ them that fails quietly rather than loudly; **step 3 prevents the security
 equivalent**, where a repo holds `bypassPermissions` with nothing server-side
 constraining it; steps 4 and 5 keep a consumer's settings and configuration honest.
 
-**Step 3 is now the whole of the mechanical protection, and it is a human
-step.** Three of the steps that stood here are gone with the #89 cut: merging
+**Step 3 is now the whole of the mechanical protection over what reaches
+GitHub, and it is a human step.** Three of the steps that stood here are gone with the #89 cut: merging
 the template's `PreToolUse` hooks into an existing settings file, the 🛑 hold
 on syncing to a `bypassPermissions` repo until #16 closed, and setting
 `HANDBOOK_ATTACHED_ROOTS` for a session holding more than one enrolled

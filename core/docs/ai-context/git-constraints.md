@@ -33,7 +33,9 @@ line to David
 
 **There is no local shell guard.** Force pushes are blocked by the rulesets,
 `drizzle-kit push` and the scheduled-task tools by `permissions.deny`, each
-`publish_app` call by a `permissions.ask` held for David, `curl`/`wget` by the
+`publish_app` call by a `permissions.ask` held for David (both only in a
+session that reads the repository's settings: `claude-core.md`, *Waiting*
+item 3 and *Connectors → Replit*), `curl`/`wget` by the
 agent proxy, a root `rm -rf` by the ephemeral container.
 
 **I never force-push, and no flow of mine needs to.** That is a rule about me,

@@ -192,7 +192,8 @@ tools, a **deny list** that refuses the command which can push a database
 schema straight at a live database, refuses reading environment secret files
 and refuses the tools that create, change or delete a scheduled task, an
 **ask list** that holds every publish to production for David's approval in
-the app (KITT #370), and the **hooks block** that runs the needs-you alert
+the app (KITT #370; `claude-core.md`, *Waiting* item 3 and *Connectors →
+Replit*), and the **hooks block** that runs the needs-you alert
 (`scripts/needs-you-alert.mjs`) at every turn's end,
 on a permission prompt and on an error stop (chapter 8). This repository's own copy drops what does not apply here (no
 database, no Drizzle) and keeps the rest.
