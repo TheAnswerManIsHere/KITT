@@ -36,7 +36,8 @@ thread is still resolved, because the ruleset requires it.
   which I classify against the test in `working-modes.md`, *The display fix*,
   and which is Trivial by his standing declaration: no review requested of anyone. Read
   Codex's automatic pass for a P1 only; a P1 I judge and report — fixed in a
-  named commit, or merged with the reason in the merge report — except on a
+  named commit, or merged with the reason in the merge report, or on a display
+  fix fixed forward in a new PR — except on a
   phase registry PR, where the pass is read for nothing, P1s included
   (`working-modes.md`, *The prototype phase, per feature*). A sync PR
   delivering KITT's payload is Trivial by his standing declaration
@@ -263,7 +264,8 @@ thread is still resolved, because the ruleset requires it.
      an outage** (the rule is `claude-core.md`, *Waiting, and scheduled
      check-ins* item 4). In the turn a review is requested — the trigger
      posted, or the PR opened or marked ready, which requests the automatic
-     pass — arm `send_later` with `delay_minutes: 15`, naming the PR, the head
+     pass (never on a display fix, which does not wait for it) — arm `send_later`
+     with `delay_minutes: 15`, naming the PR, the head
      SHA and "Codex code review pending". On the wake, a named SHA that is no
      longer the head is a silent no-op — the push's request armed the head's
      own wake. Otherwise one `get_comments` and one `get_reviews`: the pass has
@@ -296,7 +298,8 @@ thread is still resolved, because the ruleset requires it.
    make sure its output is recorded on the PR at this head, running and
    posting any that is missing in the shape `pr-docs` gives (a proof that
    fails here is a defect found before the merge, handled like any other),
-   then squash-merge, sync the Repl and execute the Post-merge verification
+   then squash-merge (a display fix's PR is auto-merged on green CI instead,
+   and its merge event starts what follows), sync the Repl and execute the Post-merge verification
    section in one request and verify both in one read (close-out steps 3 and 4;
    a step that would start a paid AI run
    under David's paid-run rule — a ceiling set before it starts, a 🛑 stop for a run whose worst case is $10 or more or a task past $10, and asking first past $100 a calendar month across every product (`uat-doc-format.md`, *Lanes*)), post the harvest-notes comment, and send
@@ -318,8 +321,9 @@ usage-limit bounce. A pass that stalls twice on the same head is one (step
 6, *A stalled pass*). Stop building, tell David as a 🛑 with a push
 notification, say which PRs are blocked and in what state, and wait. A
 Documentation-class PR still waiting on Codex's automatic pass is one of
-them; a prototype-phase PR owes Codex nothing and is not (`claude-core.md`,
-*Close-out*).
+them; a prototype-phase PR owes Codex nothing and is not, and neither is a
+display fix, which never waited for the pass (`claude-core.md`, *Close-out*;
+`working-modes.md`, *The display fix*).
 
 ## Keeping the workstream issue's labels current
 

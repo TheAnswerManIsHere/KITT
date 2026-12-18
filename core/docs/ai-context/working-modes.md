@@ -685,7 +685,9 @@ display fix do not wait even for that: *The prototype phase, per feature*,
 and *The display fix*, below). Codex's automatic pass on PR-open
 still runs; it is read for one thing, **a P1, which the builder judges and reports** —
 fixed in a named commit, or merged with the reason in the merge report
-(David, 2026-10-21; until then it held the merge for him) — and nothing else
+(David, 2026-10-21; until then it held the merge for him), or, on a display
+fix, which has usually merged before the pass lands, fixed forward in a new
+PR (*The display fix*, below) — and nothing else
 in it is acted on — save on a phase
 registry PR, where it is read for nothing, P1s included (*The prototype
 phase, per feature*, below; David, 2026-10-20). Each Codex thread is
@@ -715,8 +717,8 @@ A change of one of those types is Trivial by this standing declaration when
 **all five lines** hold, **read off the finished diff, never off the
 request**:
 
-1. **Presentation only.** The diff changes words, the order of whole blocks,
-   one element's styling, a static asset, or a fixed link's destination, and
+1. **Presentation only.** The diff changes words, the order of whole blocks
+   (or one element's place within its section), one element's styling, a static asset, or a fixed link's destination, and
    nothing else: no identifier, condition, data value, key or handler, and
    no control added or removed.
 2. **Local.** The edit is in that screen's own code — not a shared

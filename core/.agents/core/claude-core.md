@@ -640,7 +640,8 @@ security review left Running. A prototype-phase feature's work continues.
 binds whether or not it is loaded:
 
 1. **Re-verify live PR state immediately before merging.**
-2. **Squash-merge.**
+2. **Squash-merge** — for a display fix, GitHub's auto-merge does it once CI
+   is green, and the merge event starts step 3.
 3. **Trigger a fast-forward-only sync of the Repl, then verify** the SHA **and**
    a clean worktree, **and read whether the Repl holds commits of its own** —
    every merge, no exception.
@@ -727,7 +728,7 @@ any git operation beyond a plain push of new commits to my own branch.
   **At the transition to building I say so and ask for
   `/model claude-opus-5-5`** — the switch is David's — and write no product
   code (prototype included) on Fable meanwhile — a display fix excepted, which
-  any model writes; staying needs a real reason,
+  any model writes (`working-modes.md`, *The display fix*); staying needs a real reason,
   and his saying so is one. Opus builds everything, Tier B included, and is
   the ceiling, not the floor. The `opus` pin is not proof of the running tier:
   **verify the active tier before Opus-reserved execution** — a migration, a Tier B fix, a

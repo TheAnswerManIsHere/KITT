@@ -9,7 +9,8 @@ Read it the moment a step is not a clean pass.
 
 **First: is the whole complaint how the screen looks or reads?** When what
 David reports is that the words should be different, a section should sit
-higher or lower, one element should look different, a static image should be
+higher or lower, one element should sit elsewhere in its section, one element
+should look different, a static image should be
 another one or gone, or a fixed link should go somewhere else, this is a
 candidate **display fix** (Turbo Boost:
 [`working-modes.md`](../../../docs/ai-context/working-modes.md#two-classes-outside-the-review-loop-trivial-and-documentation-david-2026-09-25),
@@ -24,7 +25,8 @@ do not qualify), and nothing below runs for it yet:
   finished diff. Finding the element is not diagnosis; anything more than
   finding it is, and means the test has already failed.
 - **A move or a restyle is opened in a browser at phone and desktop width**
-  before it ships ([`lanes.md`](lanes.md), *Where the browser automation lives*).
+  before its PR opens, since auto-merge leaves no later moment ([`lanes.md`](lanes.md),
+  *Where the browser automation lives*).
 - **Each change that passes ships in the run's one display-fix PR**
   (`Review class: trivial`, his declaration quoted, each change listed with
   its step ID), auto-merged on green CI without waiting for Codex's automatic
