@@ -35,6 +35,11 @@ choice is put to David. Phase 2 did **not** meet its size target.
   then the rule read "numbered questions, never lettered (1, 2, 3)"; one
   session showed him four separate 1-2-3 lists and his "1. No" fitted more
   than one. UAT steps took the same shape on 2026-11-23 (`T1`, `R1`, …).
+  Numbering restarts at `Q1` in every new session, a hand-off's child
+  included (2026-12-17): *"When a new session begins, even if it's the child
+  of another session, you can restart the number for questions because
+  there's no way for me to mistake numbering between sessions."* It had
+  continued from the parent's highest ID.
 - **Rule 5, sparse chat** (2026-11-25): *"Everything that shows up in chat,
   all the descriptions of what you're doing on every step, they're all quite
   wordy."*
