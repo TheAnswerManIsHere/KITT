@@ -63,7 +63,10 @@ makes to an existing seed are additive: it tops up `.agents/machinery.json`
 with any top-level key the template newly carries, and `.claude/settings.json`
 with the `hooks` key alone (the needs-you alert) when it has none, never
 changing a value the consumer already holds — a key nested inside an existing block is not
-added, so a script that needs one must not rely on the top-up.
+added, so a script that needs one must not rely on the top-up. A template
+`permissions.deny` or `permissions.ask` rule a consumer's own settings lack is
+never written: the sync prints a `NOTE` naming it, merged by hand
+([`docs/consuming-repos.md`](docs/consuming-repos.md), step 4).
 
 **What the payload stops shipping, the sync takes back.** A file a consumer's
 git index tracks, whose own text carries the `SYNCED FROM KITT` header,

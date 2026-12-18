@@ -124,7 +124,9 @@ The routing has **one rule and one exception**:
   KITT's scripts have come to require; and the settings file, with its
   `hooks` key alone when it has none, which is how the needs-you alert reaches
   a product seeded before it existed — so a product seeded long ago does not have
-  its review machinery silently disabled by a newer sync.)
+  its review machinery silently disabled by a newer sync. A deny or ask rule
+  in the settings template that a product's file lacks is never written into
+  it; the sync names it instead (`docs/consuming-repos.md`, step 4).)
 
 The sync copies what is **committed**, not whatever happens to be sitting in
 KITT's working folder, and it refuses to run while the payload has
@@ -256,8 +258,10 @@ process changes no write-up at all. Both are stated in
   human step that fails quietly if skipped.
 - **A seed cannot deliver a requirement.** Because a seed is written only when
   absent, a product that already had a settings file never receives the
-  template's contents; anything genuinely required must be merged by hand. At
-  present nothing in the settings template is non-optional in that sense.
+  template's contents; anything genuinely required must be merged by hand.
+  The template's deny and ask rules are such requirements (KITT #370), so the
+  sync names each one a product's own settings lack in a `NOTE`, and whoever
+  syncs merges it by hand (`docs/consuming-repos.md`, step 4).
 - **Nothing proves the payload's references all resolve in a product.** Some
   payload files deliberately point at per-product documents KITT does
   not ship. A check that every such reference is either shipped or declared

@@ -277,6 +277,41 @@ export function withheldEntries(templatePath, targetPath, only) {
   return out;
 }
 
+/**
+ * The template's `permissions.deny` and `permissions.ask` rules a consumer's
+ * own settings lack, per list.
+ *
+ * WHY. `permissions` is a key the consumer holds, so the sync never edits it
+ * -- and a rule the template moves from prose into a deny or ask entry (KITT
+ * #370: the scheduled-task tools denied, `publish_app` asked every time)
+ * would otherwise reach no existing consumer and say nothing. The sync still
+ * writes nothing here; it names the gap, the same way `withheldEntries` names
+ * a missing hook. A consumer with no such list is reported too: that is the
+ * widest gap.
+ */
+export const REPORTED_PERMISSION_LISTS = ["deny", "ask"];
+
+export function withheldRules(templatePath, targetPath) {
+  let template;
+  let current;
+  try {
+    template = JSON.parse(readFileSync(templatePath, "utf8"));
+    current = JSON.parse(readFileSync(targetPath, "utf8"));
+  } catch {
+    return [];
+  }
+  const out = [];
+  for (const list of REPORTED_PERMISSION_LISTS) {
+    const want = template?.permissions?.[list];
+    if (!Array.isArray(want)) continue;
+    const held = current?.permissions?.[list];
+    const have = new Set(Array.isArray(held) ? held : []);
+    const missing = want.filter((rule) => !have.has(rule));
+    if (missing.length) out.push({ list, missing });
+  }
+  return out;
+}
+
 /** Apply `topUpKeys`, preserving every value the consumer already declared. */
 export function topUpSeed(templatePath, targetPath, only = null) {
   const added = topUpKeys(templatePath, targetPath, only);
@@ -603,6 +638,12 @@ export function sync(dest, { dryRun = false, log = console.log, payloadRoot = nu
           log(
             `  NOTE   ${to}  has its own "${key}" without ${missing.join(", ")} -- the sync does not edit it, ` +
               `so merge those entries by hand (docs/consuming-repos.md step 4), or keep them out on purpose`,
+          );
+        }
+        for (const { list, missing } of to === ".claude/settings.json" ? withheldRules(join(root, rel), target) : []) {
+          log(
+            `  NOTE   ${to}  has no permissions.${list} entry for ${missing.join(", ")} -- the sync does not edit ` +
+              `permissions, so add them by hand (docs/consuming-repos.md step 4), or keep them out on purpose`,
           );
         }
         continue;

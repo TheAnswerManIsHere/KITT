@@ -124,7 +124,8 @@ consumer does not already have it**. The settings template and the
 [machinery pin](#machinery-pin) are seeds. After seeding, the file is the
 consumer's to edit; two seeds have missing keys topped up — the machinery
 pin's, and the settings file's `hooks` key when absent — but nothing in them
-is ever overwritten. Seeds carry no sync banner, since the sync must never
+is ever overwritten; a deny or ask rule the settings template gains is named
+in a sync `NOTE` and merged by hand (`docs/consuming-repos.md`, step 4). Seeds carry no sync banner, since the sync must never
 take them back.
 Home: [`scripts/sync.mjs`](../../scripts/sync.mjs)
 

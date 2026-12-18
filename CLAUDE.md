@@ -219,7 +219,9 @@ Two things are deliberately NOT symlinks:
   documented themselves in a `_comment` array; the validator refuses the file
   over exactly that, and a refused file applies none of its contents —
   including `permissions.deny`, which is where the template refuses
-  `drizzle-kit push`. `node scripts/check-settings-fields.mjs` is what makes
+  `drizzle-kit push` and the scheduled-task tools, and `permissions.ask`,
+  which holds every `publish_app` (`claude-core.md`, *Waiting* item 3 and
+  *Connectors → Replit*). `node scripts/check-settings-fields.mjs` is what makes
   that loud. The prose those blocks held now lives where whoever adapts the
   file will actually read it: the adaptation record above, and
   [`docs/consuming-repos.md`](docs/consuming-repos.md) step 4 for a consumer's
@@ -247,8 +249,11 @@ status fails a PR whose findings round lacks either assessment (a push before
 both is noted, not failed; `claude-core.md`, *Shared judgement on a review round*). Neither carries a bypass actor (David, 2026-10-03), so
 they bind every pusher, this session's admin identity included — see
 `claude-core.md`, *This environment's git constraints*. Neither can fail open, neither can be disarmed by a
-`cd`, and neither is a parser. `drizzle-kit push` is still refused by
-`permissions.deny` in the template.
+`cd`, and neither is a parser. Settings are a different layer: `drizzle-kit
+push` and the scheduled-task tools are refused by `permissions.deny`, and
+`publish_app` held by `permissions.ask`, in the template and in this repo's
+own settings, but only in a session that reads them (`claude-core.md`,
+*Waiting* item 3).
 
 **Issue #16 is closed by the removal, and its lesson is not.** #16 asked for a
 sentinel on the hook's allow path, because `guard.sh` read **any** non-2 exit
@@ -265,4 +270,5 @@ for this repo's scripts and `core/scripts/__tests__/entry-point-comparison.test.
 for the payload's, since neither can see the other's directory.
 
 **Enrollment is complete: `.claude/settings.json` exists**, which now means its
-permissions apply and its one hook block, the needs-you alert, is installed.
+permissions apply in a session that reads it (`claude-core.md`, *Waiting*
+item 3) and its one hook block, the needs-you alert, is installed.
