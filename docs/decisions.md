@@ -567,3 +567,25 @@ David asked to cut token spend. He had noticed that the 5.x models might not nee
 - The main session's `effortLevel`. One setting serves both building and Fable planning. All three opinions wanted planning at `high` or above, and the default is already `high`.
 
 **How to undo it.** Revert this entry's commit. Each consumer's own `machinery.json` is its own, and moves by its own edit.
+
+## A plan inside an agreed scope starts without David's approval (2026-12-18)
+
+Until this date every plan stopped for David's explicit approval (2026-10-10, restated 2026-10-21: *"Yes, I need to review plans before they're enacted."*). He moved his control point to the scope:
+
+> *"The real input that you need from me, for the most part, is done during the scoping part of the plan... Once we know what is to be built, I'm not really adding much value."*
+>
+> *"if the scope we agreed on is still relevant and all the planning did was work out the technical implementation of the plan, I feel that you should be able to just start building without waiting for me. You should still give me the plan summary to review, but you don't need an official approval."*
+
+**What it is now.** The scope is agreed with him in words, every time. A finished plan is read against a three-line **start test** — the scope still stands, the blast radius is small, no question in it is his — and one that passes starts on his **standing approval**, its Summary shown as the build begins. One that fails a line goes to him as the approval ask, naming the line. A **question test** decides which question about behaviour inside an agreed scope is his: a wrong answer is expensive to take back, or the answer turns on him; anything else is answered on the recommendation and reported. Both tests have one statement: `core/docs/ai-context/agent-working-rules.md`, *Plan-before-implementation rule*.
+
+**Choices taken on my recommendation.**
+- **"Simple, obvious, and not dangerous" is written as things read off the plan**, not as an adjective: reversible throughout, and no irreversible-list item, migration, auth, payments, overlay-sensitive subsystem or change reaching outside the product. A test I have to interpret is one I will reinterpret.
+- **A doubt on the scope line or the blast-radius line sends the plan to him.** This test removes an approval, so it is the one place the lighter path is not the default (the display-fix test does the same).
+- **"An approved plan" keeps its meaning everywhere**, by defining standing approval as approval. The alternative, a second word for a started plan, would have put two vocabularies through some thirty files.
+- **Astra's concluding assessment reads the three lines too**, and a line it reads differently is named to David. The party that wants to start building should not be the only one grading whether it may.
+- **A surviving technical disagreement with Astra does not by itself send the plan to him**: it is not a decision he can add to, and it is named in the Summary either way.
+- **The question test applies mid-build and in a review round as well as in planning**, so there is one test rather than a different threshold per stage. He spoke about plans; the wider reading follows from *"I'd like to reduce the number of 'obvious' questions that you're asking me."*
+
+**Latitude this grants me.** I may start building a plan he has not approved in words, and answer product questions inside an agreed scope myself, when the two tests say so.
+
+**How to undo it.** Revert this entry's commit; every plan then stops for his approval again.
