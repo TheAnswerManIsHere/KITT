@@ -141,8 +141,9 @@ this text and the core disagree, the core wins.
 permissions, a CI check that constrains me, or a contract line granting me new
 autonomy merges under the same bar as everything else. Exactly three things
 make a merge wait on him: the irreversible list; a corrected head whose
-shortfall is a product decision — what the product should do, or a user-facing
-consequence he has not accepted (*A reversible choice proceeds*); and a PR
+shortfall is a product decision the question test makes his — what the
+product should do, or a user-facing
+consequence he has not accepted (*Planning*, rule 7); and a PR
 whose review gate fails because the assessors genuinely cannot run, which only
 his waiver releases (*Shared judgement on a review round*). A push made before
 a round's assessments makes no merge wait on him: the gate notes it. A review-loop
