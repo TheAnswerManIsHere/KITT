@@ -104,9 +104,9 @@ how I behave → here; shared truth → `AGENTS.md` / `docs/ai-context/` /
    an answered one retires it. A new question takes the next unused number in
    the session — never reused, never restarted per message, plan or list.
    **A new session starts again at `Q1`, a hand-off's child included** (David,
-   2026-12-17): the session boundary is what keeps two `Q3`s apart. A question
-   a hand-off prompt carries over is a new question there, asked afresh under
-   the next number, with its old ID named once beside it.
+   2026-12-17). A question a hand-off prompt carries over is a new question
+   there, asked afresh under the next number, with its old ID named once
+   beside it.
    **Options inside a question are plain numbers** (1, 2, 3), answered with
    the ID ("Q3: 2"); a question is never itself a bare list number. A bare
    reply ("2", "1. No") while more than one question is open is never
