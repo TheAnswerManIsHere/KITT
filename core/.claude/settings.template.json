@@ -17,6 +17,9 @@
       "mcp__claude-code-remote__subscribe_pr_activity",
       "mcp__claude-code-remote__unsubscribe_pr_activity"
     ],
+    "ask": [
+      "mcp__*__publish_app"
+    ],
     "deny": [
       "mcp__*__create_trigger",
       "mcp__*__update_trigger",

@@ -278,27 +278,38 @@ export function withheldEntries(templatePath, targetPath, only) {
 }
 
 /**
- * The template's `permissions.deny` entries a consumer's own settings lack.
+ * The template's `permissions.deny` and `permissions.ask` rules a consumer's
+ * own settings lack, per list.
  *
  * WHY. `permissions` is a key the consumer holds, so the sync never edits it
- * -- and a rule the template moves from prose into a deny entry (KITT #370:
- * the scheduled-task tools) would otherwise reach no existing consumer and
- * say nothing. The sync still writes nothing here; it names the gap, the
- * same way `withheldEntries` names a missing hook. A consumer with no
- * settings file, or no `deny` list, is reported too: that is the widest gap.
+ * -- and a rule the template moves from prose into a deny or ask entry (KITT
+ * #370: the scheduled-task tools denied, `publish_app` asked every time)
+ * would otherwise reach no existing consumer and say nothing. The sync still
+ * writes nothing here; it names the gap, the same way `withheldEntries` names
+ * a missing hook. A consumer with no such list is reported too: that is the
+ * widest gap.
  */
-export function withheldDenies(templatePath, targetPath) {
-  let want;
+export const REPORTED_PERMISSION_LISTS = ["deny", "ask"];
+
+export function withheldRules(templatePath, targetPath) {
+  let template;
   let current;
   try {
-    want = JSON.parse(readFileSync(templatePath, "utf8"))?.permissions?.deny;
+    template = JSON.parse(readFileSync(templatePath, "utf8"));
     current = JSON.parse(readFileSync(targetPath, "utf8"));
   } catch {
     return [];
   }
-  if (!Array.isArray(want)) return [];
-  const have = new Set(Array.isArray(current?.permissions?.deny) ? current.permissions.deny : []);
-  return want.filter((rule) => !have.has(rule));
+  const out = [];
+  for (const list of REPORTED_PERMISSION_LISTS) {
+    const want = template?.permissions?.[list];
+    if (!Array.isArray(want)) continue;
+    const held = current?.permissions?.[list];
+    const have = new Set(Array.isArray(held) ? held : []);
+    const missing = want.filter((rule) => !have.has(rule));
+    if (missing.length) out.push({ list, missing });
+  }
+  return out;
 }
 
 /** Apply `topUpKeys`, preserving every value the consumer already declared. */
@@ -629,11 +640,10 @@ export function sync(dest, { dryRun = false, log = console.log, payloadRoot = nu
               `so merge those entries by hand (docs/consuming-repos.md step 4), or keep them out on purpose`,
           );
         }
-        const denies = to === ".claude/settings.json" ? withheldDenies(join(root, rel), target) : [];
-        if (denies.length) {
+        for (const { list, missing } of to === ".claude/settings.json" ? withheldRules(join(root, rel), target) : []) {
           log(
-            `  NOTE   ${to}  does not deny ${denies.join(", ")} -- the sync does not edit permissions, ` +
-              `so add them by hand (docs/consuming-repos.md step 4), or keep them out on purpose`,
+            `  NOTE   ${to}  has no permissions.${list} entry for ${missing.join(", ")} -- the sync does not edit ` +
+              `permissions, so add them by hand (docs/consuming-repos.md step 4), or keep them out on purpose`,
           );
         }
         continue;

@@ -56,7 +56,8 @@ other payload file. Each set has its own test suite, and both suites run in CI.
   key the template has gained since the product was seeded, and the settings
   file gains its `hooks` key, the needs-you alert, when it has none — a product
   whose settings already carry `hooks` merges a later alert entry by hand,
-  named by the sync's `NOTE`.) The sync also
+  named by the sync's `NOTE`, which also names each template deny or ask rule
+  the product's own settings lack.) The sync also
   **deletes** a product's copy of a file the payload has stopped shipping — but
   only a file the product's git tracks, whose own text carries the sync banner,
   and that nothing in this run routes to. It reads committed bytes rather than
@@ -188,8 +189,10 @@ The payload's `core/.claude/settings.template.json` is a seed: it lands once
 as a product's real `.claude/settings.json`, carrying the default model, a
 test database placeholder, the permission allow-list for the remote-session
 tools, a **deny list** that refuses the command which can push a database
-schema straight at a live database and refuses reading environment secret
-files, and the **hooks block** that runs the needs-you alert
+schema straight at a live database, refuses reading environment secret files
+and refuses the tools that create, change or delete a scheduled task, an
+**ask list** that holds every publish to production for David's approval in
+the app (KITT #370), and the **hooks block** that runs the needs-you alert
 (`scripts/needs-you-alert.mjs`) at every turn's end,
 on a permission prompt and on an error stop (chapter 8). This repository's own copy drops what does not apply here (no
 database, no Drizzle) and keeps the rest.

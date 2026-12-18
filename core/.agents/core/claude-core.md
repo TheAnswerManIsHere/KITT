@@ -774,7 +774,8 @@ is [`replit-environment.md`](../../docs/ai-context/replit-environment.md).
   no Agent and are the read path.
 - **Syncing the Repl is authorized at close-out** (and a prototype environment
   after its branch moves). **Publishing is not** — `publish_app` is explicitly
-  asked, every time.
+  asked, every time, and `permissions.ask` (`mcp__*__publish_app`) holds each
+  call for his approval in the app even when he has asked.
 - **Never build product features through the connector**; it is for ops,
   diagnostics and debugging. Probes are reverted in the same session, never
   committed or left in the worktree. Anything meant to persist goes branch →

@@ -258,7 +258,15 @@ to worry about strange links."*)
    status checks — **`Review gate` among them** once the sync has delivered
    `.github/workflows/review-gate.yml` and it has posted on a pull request
    (KITT #293) — and **require conversation resolution before merging** — and
-   that **no ruleset carries a bypass actor**. A bypass for the Admin role
+   that **no ruleset carries a bypass actor**. **Every required check is pinned
+   to GitHub Actions** (KITT #370): in the ruleset, each required check's
+   source is *GitHub Actions* (`integration_id` 15368 through the API), never
+   *any source*. Anyone with write access can post a commit status under any
+   name, and this session has write access, so an unpinned `Review gate` is
+   one a builder could post green for itself. Pinned, a status counts only
+   when the workflow's own token posted it. All three repositories were
+   pinned when this was written (read 2026-12-18), and `/maintenance` step 3
+   reads it again every pass. A bypass for the Admin role
    exempts the identity a cloud session pushes as, since it pushes as the
    owner's account, so every rule below it would bind nobody who matters.
    `claude-core.md`, *This environment's git constraints*, states that every
@@ -304,7 +312,8 @@ to worry about strange links."*)
    `core/.claude/settings.template.json` and is **yours from the moment it
    lands** — the sync never rewrites a key it holds (it adds one absent key,
    `hooks`, below), and no "do not edit this vendored file" rule applies to
-   it. Four fields need a decision, and the guidance
+   it. Four fields need a decision and two permission lists are kept as
+   they arrive, and the guidance
    lives here rather than inside the file because **Claude Code refuses a
    settings file carrying an unrecognised top-level field**, so the template
    cannot document itself. (It once tried, with a `_comment` array, and that
@@ -321,8 +330,10 @@ to worry about strange links."*)
    decisions are identical either way, which is why they are one step and not
    two.
 
-   Note what an existing file no longer needs: there is nothing to merge in
-   from the template. Until the #89 cut this step also carried three
+   Note what an existing file needs merged in from the template: the
+   `permissions.deny` and `permissions.ask` entries in the table below (KITT
+   #370), which the sync names in a `NOTE` and never writes. Until the #89
+   cut this step also carried three
    `PreToolUse` hooks that an existing file would otherwise never receive, and
    whose absence was silent — the guard arrived and nothing invoked it. The
    hooks and the guard are both gone. The one hook block the template carries
@@ -339,8 +350,9 @@ to worry about strange links."*)
    |---|---|
    | `model` | The template pins `opus`. Keep it for a repo whose sessions mostly write payload or product code; a repo that is mostly prose or ops should set its own default rather than inherit this one. |
    | `env.DATABASE_URL` | Point it at the repo's own test database, or drop the key entirely until the repo has one. |
-   | `permissions.deny` | The `drizzle-kit` entries assume Drizzle. **Keep the shape** — deny the command that can push schema straight at a live database — and swap the tool. The dotenv read-deny applies everywhere; keep it. **This block is why the unrecognised-field check still exists**: a refused settings file applies none of its contents, so a stray key here silently un-denies the command that can rewrite a live schema. |
-   | `permissions.allow` | The remote server's name varies by how the session was started, and a missing spelling surfaces as a permission prompt that stalls an autonomous session. The template seeds the **two** stable spellings (`mcp__Claude_Code_Remote__` and `mcp__claude-code-remote__`); a third, the per-environment server id, differs per environment and is the one a repo adds for itself. |
+   | `permissions.ask` | **`mcp__*__publish_app` is not adapted**: it holds every publish for David's approval in the app (`claude-core.md`, *Replit*; KITT #370). An `ask` rule binds in `bypassPermissions` mode too (measured 2026-12-18), and the sync's `NOTE` names it when a repo's own file lacks it. |
+| `permissions.deny` | **The `mcp__*__…_trigger` entries are not adapted**: they are how `claude-core.md`, *Waiting* item 3, is enforced rather than asked (KITT #370), and the `*` covers every server spelling, the per-environment id included. Since the sync never edits a `permissions` key a repo holds, it prints a `NOTE` naming each template deny rule a repo's own file lacks, merged here by hand. The `drizzle-kit` entries assume Drizzle. **Keep the shape** — deny the command that can push schema straight at a live database — and swap the tool. The dotenv read-deny applies everywhere; keep it. **This block is why the unrecognised-field check still exists**: a refused settings file applies none of its contents, so a stray key here silently un-denies the command that can rewrite a live schema. |
+   | `permissions.allow` | The remote server's name varies by how the session was started, and a missing spelling surfaces as a permission prompt that stalls an autonomous session. It carries no scheduled-task tool that the deny list refuses (a deny wins over an allow, measured 2026-12-18). The template seeds the **two** stable spellings (`mcp__Claude_Code_Remote__` and `mcp__claude-code-remote__`); a third, the per-environment server id, differs per environment and is the one a repo adds for itself. |
 
    **The `hooks` block is the needs-you alert, and it is not adapted.** It runs
    `scripts/needs-you-alert.mjs` at the end of every turn (`Stop`), when the
@@ -598,17 +610,19 @@ always-on check would call a script the sync had already removed.
 - **Seeded files diverge on purpose.** A `*.template.*` file writes once and
   never again, save the absent keys `TOPPED_UP_SEEDS` names (below); a consumer's `.claude/settings.json` is meant to differ. The cost is
   that seeding is a no-op in a repo that already has the file, so anything the
-  template contributes which is *not* optional has to be merged by hand at
-  enrollment. A seed cannot deliver a requirement; it can only offer a starting
+  template contributes which is *not* optional has to be merged by hand, at
+  enrollment and again whenever the sync's `NOTE` names a new one (step 4). A seed cannot deliver a requirement; it can only offer a starting
   point.
 
   **The `PreToolUse` hooks used to be that requirement, and are not any more.**
   They were removed by the #89 cut along with the `guard.sh` they invoked, so
   hand-merging them now would reinstall three hooks pointing at a script that
   does not ship — and a hook whose script is missing exits 127, which
-  `PreToolUse` reads as *allow*. Nothing the template currently contributes is
-  non-optional in that sense; the protection moved to the ruleset in step 3.
-  The needs-you alert's `hooks` block is the one key that is, and the sync
+  `PreToolUse` reads as *allow*. The protection they gave moved to the
+  ruleset in step 3. What the template contributes that is non-optional now
+  is two things: the `permissions.deny` and `permissions.ask` rules (KITT
+  #370), which the sync never writes and names in a `NOTE` (step 4); and the
+  needs-you alert's `hooks` block, which the sync
   delivers it to a file with no `hooks` key itself (`TOPPED_UP_SEEDS` in
   `scripts/sync.mjs`); a file that already has one merges a new alert entry
   by hand, from the `NOTE` the sync prints (step 4).

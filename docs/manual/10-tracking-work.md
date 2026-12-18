@@ -275,9 +275,10 @@ for a merge to register. The rules for that are short:
   now. Each check-in states its condition, its cadence and its exit, and
   caps on consecutive no-op wakes and on wakes per day end it, with a report
   to David saying what was being waited for.
-- **Check-ins are scheduled as one-shot reminders only.** The recurring
-  scheduling tools stall an autonomous session at a permission prompt, so
-  re-arming means scheduling a fresh one-shot.
+- **Check-ins are scheduled as one-shot reminders only.** The tools that
+  create, change or delete a scheduled task are refused outright by the
+  settings' deny list (KITT #370), so re-arming means scheduling a fresh
+  one-shot, and an obsolete one is left to fire and do nothing.
 - **A turn ends only for a reason, and its footer names it** (chapter 8). A
   hand-back with startable work left is allowed only once that work's resume
   is armed and named.
