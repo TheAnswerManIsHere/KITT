@@ -384,8 +384,8 @@ to worry about strange links."*)
    {
      "repo": "OWNER/REPO",
      "models": {
-       "strongestClaude": { "id": "<full model id>", "effort": "xhigh" },
-       "strongestCodex": { "id": "<full model id>", "effort": "xhigh" }
+       "strongestClaude": { "id": "<full model id>", "effort": "medium" },
+       "strongestCodex": { "id": "<full model id>", "effort": "high" }
      }
    }
    ```

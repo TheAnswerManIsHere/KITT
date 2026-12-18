@@ -540,3 +540,30 @@ him with a 🛑 banner in the line's place (Fable assessor, round 1). A
 one-shot wake made obsolete by a merge is not a reason the session is not
 ready. The alert
 hook is unchanged — the plan-done line still rings; the marker rings nothing.
+
+## Assessor effort lowered: Claude pin to medium, Codex pin to high (2026-12-18)
+
+David asked to cut token spend. He had noticed that the 5.x models might not need `xhigh` (*"I think the native intelligence of the new models should allow us to drop from xhigh to medium"*). He then asked for a larger replay before deciding: *"run the tests you already ran against a larger data set and give all three models the expanded results … My instinct is to agree on the quick, easy win of lowering the effort."*
+
+**The evidence.** Overhype.me replayed 18 past findings rounds, 25 Codex findings, at the exact reviewed commits.
+
+| Setup | Matched the original | Cost against `xhigh` |
+|---|---|---|
+| Fable assessor at `medium` vs Fable at `xhigh` | 23 of 25 dispositions; the two differences were record against decline, so nothing different gets written | 6.6 tool calls and 65 s on average, against 23–43 calls and 5–9 min |
+| Astra at `high` vs Astra at `xhigh` | 22 of 25 dispositions, 17 of 18 gate verdicts | 15 tool calls and 67 s on average |
+
+- Opus at `medium` matched the original Fable on only 17 of 25. On two product rounds it declined findings that every other assessment fixed, so **the second assessor stays Fable**.
+- Opus 5.5, Fable 5.2 and Astra were each given the results separately. All three recommended:
+  - these two settings;
+  - keeping both assessors on every findings round.
+- **The one dissent.** Fable recommended keeping the plan reviewer at `xhigh`. It was settled at `high` because:
+  - Astra's own view was `high`;
+  - the one apparent David-facing miss at `high` (Overhype.me PR #1983) turned out, on Astra's check of what merged, not to need the ruleset change it flagged;
+  - David himself proposed the one-level drop.
+
+**What it is now.** `strongestClaude.effort` is `medium`, which also sets the two Fable role definitions, held equal by `check-agent-models.mjs`. `strongestCodex.effort` is `high`.
+
+**Not changed.**
+- The main session's `effortLevel`. One setting serves both building and Fable planning. All three opinions wanted planning at `high` or above, and the default is already `high`.
+
+**How to undo it.** Revert this entry's commit. Each consumer's own `machinery.json` is its own, and moves by its own edit.
