@@ -22,8 +22,9 @@ Budget cadence, receipt shapes, snapshot recipes, round-count recovery and
 adjudicator dispatch are gone, with the scripts they drove; none is rebuilt.
 The two assessments are step 3; neither of them binds, and what happens next
 is the action step 6 states. Every PR opens non-draft with its `## UAT`
-section in the body (`uat-doc-format.md`). The class-level sweep that
-`claude-core.md` review-loop rule 6 points at is stated here only, in step 5. A
+section in the body (`uat-doc-format.md`). The class-level sweep
+(`claude-core.md`, review rule 5 and *Shared judgement* item 6) is enacted
+here, in step 5. A
 step below that reads thin is thin on purpose.
 
 **Two classes do not run this loop** (the rule is in `claude-core.md`, *Two
@@ -175,8 +176,8 @@ thread is still resolved, because the ruleset requires it.
 
 5. **Reply to every finding and resolve its thread**, right after posting that
    reply, never in a batch, and never as a standalone summary comment in place
-   of per-thread replies. The shape is `claude-core.md` review-loop rule 6's and is not
-   restated here. What that rule points at and states nowhere else:
+   of per-thread replies. The shape is `claude-core.md` review-loop rule 6's; what follows
+   is how it is carried out:
 
    - **The sweep is class-level, always.** A fix closes the class the finding
      belongs to, not the line the reviewer happened to land on, and a decline

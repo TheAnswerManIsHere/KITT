@@ -652,7 +652,9 @@ until the #89 cut removed it; nothing dispatched now decides anything.)
 [`documentation-workflow.md`](documentation-workflow.md), in `claude-core.md`
 — applies to the standard loop and points back here for these two, and to
 *The prototype phase, per feature* below for the third thing outside the
-loop, which is a phase of a feature rather than a class of change.
+loop, which is a phase of a feature rather than a class of change. `claude-core.md`'s
+exempt-kinds table in *Review loops* summarises these bars for Claude Code
+and defers here on any conflict.
 
 **Trivial — "just do it."** **Only David declares it**, in words, for a
 specific change; no agent assigns it — save the display fix, which the builder

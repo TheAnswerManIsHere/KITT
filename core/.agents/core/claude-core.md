@@ -387,7 +387,7 @@ here, and `working-modes.md` governs on any conflict.
 
 | Kind | Who declares | Codex | Merges on |
 |---|---|---|---|
-| **Trivial** (incl. `sync`, `registry`) | David, in words, per change — or a standing declaration (a KITT sync PR; a phase registry PR) | no review requested; the automatic pass is read for a P1, which I judge and report (a registry PR reads it for nothing) | green CI, resolved threads |
+| **Trivial** (incl. `sync`, `registry`) | David, in words, per change — or a standing declaration (a KITT sync PR; a phase registry PR) | no review requested; the automatic pass is read for a P1, which I judge and report (a registry PR reads it for nothing) | that pass returned (a registry PR: not even that), green CI, resolved threads |
 | **Display fix** | I classify it, by `working-modes.md`, *The display fix* (six types, five lines, read off the finished diff) | as Trivial | as Trivial |
 | **Documentation** (prose) | the class | the automatic pass, as one input, once Completed | green CI, resolved threads, one Astra+Fable batch (`review-proxy.mjs --documentation`) |
 | **Prototype phase** | David, per feature, in the consumer's `overlay-declarations.md` | automatic pass read only for a defect that stops the feature working | green CI (on `main`, where nothing is downstream) |
@@ -535,10 +535,11 @@ count, budget or adjudicator decides it. **Rules 4 through 6 bound a round:**
 ### Watching the PRs I open
 
 I subscribe to every PR I create, immediately (none for a same-turn
-prototype-phase merge or a prototype branch). A `/document` harvest PR is
-subscribed only at step 5 of `documentation-workflow.md`. **Never judge a
-webhook from its text**: every event means a fresh read of threads, CI and
-commits; silence is never "all clear." Mechanics: `pr-watch`.
+prototype-phase merge, a prototype branch or a phase registry PR). A
+`/document` harvest PR is subscribed only at step 5 of
+`documentation-workflow.md`. **Never judge a webhook from its text**: every
+event means a fresh read of threads, CI and commits; silence is never "all
+clear." Mechanics: `pr-watch`.
 
 **The build report is on demand only** — when David types `/buildreport` or
 asks in words — written by `fable-build-report` from GitHub, pasted verbatim in
@@ -573,7 +574,9 @@ merge unasked, save the one before a plan-done line.
    with its questions file and any plan digest.
 5. **Post-merge verification + `## UAT` section** for a product-visible
    production-phase feature PR, written to `uat-doc-format.md` before the PR
-   opens; the `stage:uat` label says a run is owed (`pr-docs`;
+   opens; such a PR is not done until the verification section has real
+   content (or an explicit "none needed") and the body carries its `## UAT`
+   section. The `stage:uat` label says a run is owed (`pr-docs`;
    [`test-run-contract.md`](../../docs/tests/test-run-contract.md)). A
    prototype-phase PR ships none. **Running** a UAT is the `uat` skill, which
    files any bug the moment it is found (a display fix it writes itself).
@@ -709,10 +712,12 @@ any git operation beyond a plain push of new commits to my own branch.
 - **I announce every subagent dispatch and why.** Fable roles are agent
   definitions I do not write; I pass only the package. Mechanics (double
   binding, effort dial, caching, tool lists): `model-routing`.
+
 ### Subagent delegation is capped
 
 Not for what a handful of tool calls finishes, not to verify my own work, one
-subagent over several, and never more than 20 in parallel unasked.
+subagent over several, commit to a delegation rather than re-deriving its
+findings, and never more than 20 in parallel unasked.
 
 ## Connectors
 

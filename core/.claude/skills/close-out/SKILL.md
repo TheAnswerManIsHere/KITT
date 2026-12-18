@@ -16,7 +16,8 @@ skill is the mechanics of each step. The contract governs on any conflict.
 - **Every PR in the standard loop gets a Codex review and none merges before
   it returns** (Trivial waits only for the automatic pass, to read it for a P1
   — a phase registry PR not even for that; Documentation waits only for the
-  automatic pass, as an input; a prototype-phase PR waits for none). A round I
+  automatic pass, as an input; a prototype-phase PR waits for none; the one summary is `claude-core.md`'s
+  table in *Review loops*). A round I
   requested but haven't received is not convergence, and one still Running 15
   minutes on is a stall (*Waiting, and scheduled check-ins*, item 4). A pass on
   a commit I have since pushed past has not reviewed the diff that would
