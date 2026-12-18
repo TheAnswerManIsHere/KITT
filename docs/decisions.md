@@ -567,3 +567,47 @@ David asked to cut token spend. He had noticed that the 5.x models might not nee
 - The main session's `effortLevel`. One setting serves both building and Fable planning. All three opinions wanted planning at `high` or above, and the default is already `high`.
 
 **How to undo it.** Revert this entry's commit. Each consumer's own `machinery.json` is its own, and moves by its own edit.
+
+## The contract trimmed by half (2026-12-18, KITT #363)
+
+David, in an Overhype.me session (Q3 there): *"We've already reviewed the
+contract to try and optimize it but it seems like you have new
+recommendations on how we can do that so I'd like to pursue that as well."*
+Three models (Opus 5.5, Fable 5.2, Astra) independently recommended the same
+direction: keep in the always-loaded contract only what must bind with no
+skill loaded, move procedure to the skills that already hold it, and compress
+interaction preferences without changing the hook-parsed formats, question
+numbering or decision rights.
+
+**Measured:** `claude-core.md` 92,467 → 48,509 bytes (−47.5%). The pre-trim
+text is `git show 76f3c99:core/.agents/core/claude-core.md`.
+
+**What was done.** The largest saving was repetition, the option the
+2026-11-25 diet named and left to David: the exempt kinds' bars (Trivial,
+display fix, Documentation, prototype phase) were restated in five sections
+and are now one table in *Review loops*. The second was detail whose home
+already existed: review-loop mechanics, the Codex-return shapes, outage
+specifics and the Astra sign-in steps. Where the destination did not already
+carry a passage, it moved verbatim into a *Detail moved from the core
+contract (KITT #363)* section of `pr-watch` or `close-out`, taken by line
+range from `76f3c99`, so nothing was paraphrased on the way. Every numbered
+rule kept its number, since other files cite them (interaction rule 14,
+Planning rule 3, review rule 4, *Waiting* item 4), and every cited section
+name kept its heading.
+
+**Kept exactly:** the 🛑 banner, open-ask and plan-done formats the alert hook
+parses, `📦 READY TO ARCHIVE`, question IDs, the four blocking asks, the
+irreversible-list asks, the merge bar, the write-gate's two invariants, the
+review gate and its waiver, and the three things a merge waits on David for.
+
+**Risk accepted:** a moved mechanic applies only when its skill is loaded; the
+contract keeps each rule's statement and names that skill. Astra's sequencing
+advice, to measure the reviewer-effort change (KITT #362) for about two weeks
+first so its savings could be attributed, was weighed and not followed: the two
+changes mostly act on different costs. Effort moves an assessor's reasoning
+and output; the trim moves input context, re-read on every turn of every
+session and subagent. They overlap only in the Fable assessor's input, which
+splitting input from output tokens separates.
+
+**Not done here:** retiring or recalibrating the ship gate, which changes the
+review loop and is proposed separately.
