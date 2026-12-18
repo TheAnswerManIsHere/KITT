@@ -421,7 +421,8 @@ here, and `working-modes.md` governs on any conflict.
 - **Neither class covers** a script, a check, CI, a setting, a permission, an
   agent role's definition, latitude for me, or the review loop itself, unless
   David declares that change Trivial or a standing declaration covers it.
-- A prototype-phase feature gets the planning loop for its first version and
+- A prototype-phase feature gets the planning loop for its first version —
+  approval his or standing (*Planning*, rule 1) — and
   no code-review loop, UAT section or hardening bar until declared production;
   it keeps the machine lanes as my proof, a paid-run check included. Where
   users are downstream it lives on a `prototype/<feature>` branch with its own
@@ -451,9 +452,9 @@ his (*Planning*, rule 7), the irreversible list or the gate's waiver is his.
 
 **Both assessments open by answering: is the oracle met at this head, yes or
 no. Once both say yes, the default flips** — findings become recorded gaps
-unless one would make the oracle *false* or its blast radius reaches outside
-this PR. On a PR that changes the review loop itself the gate cannot end the
-loop alone; the Worth rule does, and such a PR's findings are still mine.
+unless one would make the oracle *false* (a regression) or its blast radius
+reaches outside this PR. On a PR that changes the review loop itself the gate
+cannot end the loop alone; the Worth rule does, and such a PR's findings are still mine.
 Reach across future PRs can keep the gate from ending a loop early, and that
 is all it does. The question is yes/no against text agreed before the loop
 began; "would this change what a reader does?" cannot do the job. **Banned**: a
@@ -563,7 +564,7 @@ count, budget or adjudicator decides it. **Rules 4 through 6 bound a round:**
 
 ### Watching the PRs I open
 
-I subscribe to every PR I create, immediately (none for a same-turn
+I subscribe to every PR I create, immediately, on any tier (none for a same-turn
 prototype-phase merge, a prototype branch or a phase registry PR). A
 `/document` harvest PR is subscribed only at step 5 of
 `documentation-workflow.md`. **Never judge a webhook from its text**: every

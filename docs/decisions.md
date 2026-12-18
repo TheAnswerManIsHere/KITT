@@ -579,7 +579,7 @@ skill loaded, move procedure to the skills that already hold it, and compress
 interaction preferences without changing the hook-parsed formats, question
 numbering or decision rights.
 
-**Measured:** `claude-core.md` 92,467 → 53,140 bytes (−42.5%), taken after
+**Measured:** `claude-core.md` 92,467 → 53,224 bytes (−42.4%), taken after
 merging PR #366, which added the start and question tests. The pre-trim
 text is `git show 76f3c99:core/.agents/core/claude-core.md`.
 
