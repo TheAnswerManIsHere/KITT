@@ -3,11 +3,11 @@
   "models": {
     "strongestClaude": {
       "id": "claude-fable-5-2",
-      "effort": "xhigh"
+      "effort": "medium"
     },
     "strongestCodex": {
       "id": "gpt-6.3-astra",
-      "effort": "xhigh"
+      "effort": "high"
     }
   }
 }
