@@ -665,3 +665,70 @@ because auto-merge leaves no later moment.
 read, and is fixed forward. The cost of waiting was paid on every display
 fix; this risk is paid only in the rare case of a P1 on a presentation-only
 diff.
+
+## Locked acceptance tests: "the Shell" (2026-12-19, KITT #370, change 1)
+
+David chose, from the article "Rethinking Claude Code best practices", to
+make agreed intent executable (Q3: 3, 2026-12-18): *"Saving time is a big
+benefit."* The problem: the oracle a builder is held to is prose it
+interprets itself, after it has built.
+
+**What it is now.** In a repository whose overlay enables it, each
+production-phase feature's approved plan items become user-driving tests.
+They merge in an acceptance PR before the build, each is assigned to an
+increment, and they are locked in the required `Review gate` status. The rule
+is `core/docs/ai-context/planning-contract.md`, section 9; the plan is
+`docs/plans/PLAN_LOCKED_ACCEPTANCE.md` (sha256
+c85828c18fce790779096087557e890911a63da3f510641ed0ff598e080b7958, approved by
+David 2026-12-19). Overhype.me is the pilot; DojoOS is unaffected until it
+opts in.
+
+**Override: who may change a locked test (Q2: 2, David, 2026-12-18).** Once
+the build has started, the builder may change a locked acceptance test when
+Astra and the Fable assessor both explicitly agree to that exact change. In
+his words: *"You need as much autonomy as we can muster."*
+
+**My dissent, for the record.** I recommended option 1: only David, by a
+label. Under option 2 the builder holds a path to edit its own pass mark,
+guarded only by the two assessors, who read the same package the builder
+composed. The mitigations built in: the agreement is bound to the head and
+to the hash of the exact locked diff, computed by the gate's own function;
+the comments count only from the repository owner's account; a change to
+what an item *means* is scope, which the brief tells both assessors to
+refuse and send to David; and no waiver or review class opens the lock.
+
+**Q4: 1 (David's rule, 2026-12-19).** "Require up-to-date branches only if
+overlaps are common." Measured: 1 of Overhype.me's last 199 merged PRs shared
+a test file with an intervening merge. So there is no ruleset change. The
+rare race is covered after the fact: on every push to `main`, the gate audits
+the merged commit's changes to its parent's locked set and opens an issue
+labelled `acceptance-lock: unauthorised change` for one without both
+agreements.
+
+**Choices taken on my recommendation.**
+- **The decision lives in its own module, `scripts/acceptance-lock.mjs`**,
+  imported by the review gate, `review-proxy.mjs` and the close-out CLI.
+  "The lock lives in `review-gate.mjs`" was settled as *which check
+  enforces it*: the required status, from the default branch. Three callers
+  that must compute one hash are one function, not three copies.
+- **The evidence names its lock per test**, as a Playwright annotation the
+  locked fixture writes (`acceptance-lock`), rather than in a side file. Every
+  test the gate reconciles carries it, so evidence missing an invocation is
+  missing tests too.
+- **The push-to-main fan-out re-evaluates each open PR by a workflow
+  dispatch** so each runs in that PR's own concurrency group, as the plan
+  requires. That needs `actions: write` on the push job, beyond the plan's
+  `actions: read`. It is scoped to the one job that runs on a push to `main`
+  from default-branch code.
+- **The PR's result tree is the base with the PR's changed paths at the
+  head's content.** Where `main` also changed one of those paths, the real
+  merge differs and the gate calls the evidence stale until `main` is merged
+  in: a false stop, never a false pass.
+
+**Latitude this grants me.** I may change a locked acceptance test when both
+assessors agree to that exact change (David's Q2), and I may answer the
+gate's stale-evidence failure by merging `main` into a branch.
+
+**How to undo it.** Remove the *Acceptance lock* section from a consumer's
+overlay and the lock is off there at once; reverting this entry's PR removes
+it everywhere.

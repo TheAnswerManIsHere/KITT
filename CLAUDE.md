@@ -40,6 +40,7 @@ cold reader a lookup. Existing names carry nicknames rather than renames:
 | **FLAG** | the `/buildreport` skill | the Foundation for Law and Government, which reviews every one of Michael's missions: an independent account, on request |
 | **Turbo Boost** | the display fix: a change to how one screen looks or reads that David asked for, auto-merged on green CI with no review loop and no wait for Codex (`working-modes.md`, *The display fix*) | KITT's jump over an obstacle without stopping |
 | **Devon** | the `close-out` skill | Devon Miles, who debriefs Michael after every mission: it holds what a merge owes afterwards |
+| **the Shell** | the acceptance lock: a production-phase plan's items as locked user-driving tests (`core/scripts/acceptance-lock.mjs`, enforced by the `Review gate`; `planning-contract.md`, section 9) | KITT's molecular bonded shell, the armour that keeps what is inside intact |
 
 The command and the contract term stay as they are: `/maintenance` is still
 typed, and "prototype phase" is still the phrase the rules use.

@@ -402,6 +402,15 @@ Home: [`core/.claude/skills/plan-review-loop/SKILL.md`](../../core/.claude/skill
 
 ---
 
+### The Shell
+
+The acceptance lock (KITT #370), named for KITT's molecular bonded shell: in
+a repository that has opted in, a production-phase plan's numbered items
+become user-driving tests that merge before the build, and the required
+`Review gate` keeps them from being weakened without both assessors'
+agreement to that exact change. Chapter 4, section 8.
+Home: [`core/docs/ai-context/planning-contract.md`](../../core/docs/ai-context/planning-contract.md), section 9
+
 ## Reviewing a change
 
 ### Review round
