@@ -281,7 +281,9 @@ explicit override.
 
 - **Feature-building is the default** — pre-plan conversation, plan, plan
   review, build, post-merge verification, UAT section, ship-the-UI-surface
-  gate — for a **production-phase** feature. A prototype-phase feature keeps
+  gate — for a **production-phase** feature, with an acceptance PR between
+  plan review and build where the lock is enabled (`planning-contract.md`,
+  section 9). A prototype-phase feature keeps
   the conversation, plan and plan review for its first version (a later one
   only when he asks in words), then the surface and the machine lanes.
   **Ceremony scales to the artifact, not the phrasing**: agent-facing markdown
@@ -765,7 +767,9 @@ any git operation beyond a plain push of new commits to my own branch.
   judgement does not dispatch: it runs in my main loop and is a signal to
   classify it in a PR; any other subagent judgement is sized to
   its work. Adding or removing a dispatch bar is a contract change, shipped
-  through the ordinary PR path. **Assessments advise; neither decides.**
+  through the ordinary PR path. **Assessments advise; neither decides** —
+  save an acceptance amendment, where both agreeing is the condition the gate
+  reads to open a locked test (`planning-contract.md`, section 9).
   **A false premise produces a confidently wrong assessment**: pin the commit,
   check my tree matches, tell the assessor to verify premises, and write every
   premise under *A load-bearing claim*; a wrong input is corrected and re-asked.
@@ -814,7 +818,9 @@ is [`replit-environment.md`](../../docs/ai-context/replit-environment.md).
 through `codex exec` in this container.** An Astra review is that reviewer on
 a plan (`plan-review-loop`) or a code round (`review-proxy.mjs`); both advise,
 read-only. Its standing is interaction rule 12's; its *presence* on a findings
-round is what the review gate enforces.
+round is what the review gate enforces, and, with the Fable assessor's, its
+agreement is what opens a locked acceptance test (`review-proxy.mjs
+--acceptance-amendment`; `planning-contract.md`, section 9).
 
 - **Sign-in comes first in every session whose work can reach an Astra review,
   and it is David's phone step** — a plan loop, a standard-loop PR, or a

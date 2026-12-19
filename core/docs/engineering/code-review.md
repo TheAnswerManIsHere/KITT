@@ -31,7 +31,11 @@ exception below), and its
 **Decisions taken on my recommendation** section lists the reversible choices
 the builder proceeded on without asking
 ([`agent-working-rules.md`](../ai-context/agent-working-rules.md#a-reversible-choice-proceeds-on-the-recommendation-david-2026-10-10))
-— read it, since each is a choice nobody else has weighed yet. Check the code
+— read it, since each is a choice nobody else has weighed yet. Under the
+acceptance lock an implementation PR also carries `Acceptance: <feature>
+increment <k>`, and an acceptance PR's code is its tests: there the check is
+that each numbered item has a test that observes it as a user would
+([`planning-contract.md`](../ai-context/planning-contract.md), section 9). Check the code
 against that, not only against internal consistency: does it implement
 everything the intent called for, does it touch anything the plan marked
 must-not-change, does it match the settled decisions rather than a plausible
@@ -334,6 +338,9 @@ instead. The full reasoning is in
 - Do tests prove the **general invariant**, not just the reported example, with
   negative cases? Run via the repo runners (never raw `node --test`)?
 - Regression fixtures added for the bug class?
+- Does the diff change, skip, unmap or weaken a **locked acceptance test**,
+  helper or fixture? That needs both assessors' amendment, whatever else the
+  round decides ([`planning-contract.md`](../ai-context/planning-contract.md), section 9).
 - If this fixes a **recurring** pattern (a second occurrence of something
   already in [`known-failure-patterns.md`](../ai-context/known-failure-patterns.md)),
   did the fix add a deterministic CI guard

@@ -136,7 +136,8 @@ every other hit I can clear is cleared, I start the `uat` skill in the same
 turn, which finishes any close-out of mine still short of `stage:uat`
 before the walkthrough's first step (its section 1, item 0). Before a
 plan-done line, the line is not written: the approved work is not finished
-until the run is accepted, and the run's end-of-run hand-back carries it
+until the run is accepted (nor, under the acceptance lock, while any item is
+`pending`: `planning-contract.md`, section 9), and the run's end-of-run hand-back carries it
 (the `uat` skill's `run-record.md`, section 6), after this check runs
 again. **The turn that opens that run ends on a 🛑 banner with a push**
 (`claude-core.md`, interaction rule 6), naming the run and its first step:

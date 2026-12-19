@@ -200,7 +200,11 @@ no PR ([`working-modes.md`](../../../docs/ai-context/working-modes.md#the-protot
 
 **Once the implementation PR merges, both matches are closed.** Tell them
 apart by `merged_at` (non-null only for the real implementation PR): among
-multiple closed matches prefer the one with a non-null `merged_at`. Most
+multiple closed matches prefer the one with a non-null `merged_at`. Under the
+acceptance lock an acceptance PR also merges under the same marker, before
+any increment (`planning-contract.md`, section 9): it is the workstream's
+PR only until an implementation PR, one carrying an `Acceptance:` line, has
+merged. Most
 recently merged/updated among ties, same as the open case.
 
 **Recency isn't proof of "no PR" for a workstream at a long-lived gate.**

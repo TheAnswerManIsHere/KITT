@@ -116,7 +116,9 @@ tests pass," and "the reviewer is satisfied" are insufficient without
 explaining what they establish. Include consequential failure behaviour,
 affected existing behaviour, and operational needs where relevant. Establish
 what must be demonstrated without prescribing every test or implementation
-step.
+step. Where the acceptance lock is enabled, every Product Intent and Must Not
+Change item is numbered, assigned an increment, and observable by a test that
+drives the product as a user would (section 9).
 
 **Manage uncertainty and changes.** Resolve technical uncertainty through
 investigation and discussion. Where uncertainty can responsibly remain until

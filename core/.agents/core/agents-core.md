@@ -127,7 +127,8 @@ When asked to **plan**:
    answered on the recommendation and listed in the plan's Summary; a consequence a
    settled decision already covers is not asked (`agent-working-rules.md`, *A reversible choice proceeds on the recommendation*). Don't guess
    intent where the test makes it his.
-4. Propose a phased plan.
+4. Propose a phased plan — under the acceptance lock, with numbered items
+   assigned to increments ([`planning-contract.md`](../../docs/ai-context/planning-contract.md), section 9).
 5. Include tests and migration/backfill handling where relevant.
 
 When asked to **implement** (an approved plan):

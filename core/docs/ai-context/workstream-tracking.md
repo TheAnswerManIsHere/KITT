@@ -138,7 +138,8 @@ next phase, which is work, not a resting state. Once every phase is
 checked off, the parent moves straight to `stage:close-out` and is closed
 out in the same pass (*Closing an issue*, below) — there is no
 separate whole-feature UAT stage to pass through first, since per-phase UAT
-already verified the feature as it shipped.
+already verified the feature as it shipped (under the acceptance lock it holds
+there while any item of the feature is `pending`: *Closing an issue*, below).
 
 **Sub-issues are never double-counted.** `/status-all` already removes
 every issue returned by `get_sub_issues` from its top-level set and
@@ -455,7 +456,7 @@ work it's already doing — not as a separate reminder to go check the board:
 | A phase's PR is under active review (each `waiting:` toggle) | `pr-watch` | Mirrors the same toggle onto the **parent's** `waiting:`, in the same edit — a phased parent's `waiting:` tracks whoever holds the *active* phase at every step, not just at close-out |
 | A phase's PR closes out | `pr-watch` | Ticks that phase's checkbox in the parent, and re-points the parent's `waiting:` at the next phase (`waiting:claude` if the next phase hasn't opened) |
 | The last phase closes out | `pr-watch` | Moves the **parent** straight to `stage:close-out` and closes it out in the same pass (*Closing an issue*) — per-phase UAT already covered verification, so there is no separate whole-feature UAT gate to enter. Under the acceptance lock it holds at close-out, naming the item, while any item of the feature is `pending` (`planning-contract.md`, section 9) |
-| **A phase that held at `stage:uat` is accepted** | **`/uat`** | The same two rows above, performed by `/uat` instead — tick the phase's checkbox, re-point the parent's `waiting:`, and, if this was the last phase, move the parent to `stage:close-out` and close it out in the same pass. `pr-watch` cannot: it finished when the PR merged, and a UAT acceptance is not a PR event, so nothing wakes it again. Without this the parent keeps a finished phase marked active and `/next` recommends it |
+| **A phase that held at `stage:uat` is accepted** | **`/uat`** | The same two rows above, performed by `/uat` instead — tick the phase's checkbox, re-point the parent's `waiting:`, and, if this was the last phase, move the parent to `stage:close-out` and close it out in the same pass (held there, naming the item, while any acceptance item is `pending`). `pr-watch` cannot: it finished when the PR merged, and a UAT acceptance is not a PR event, so nothing wakes it again. Without this the parent keeps a finished phase marked active and `/next` recommends it |
 
 A phase sub-issue is a workstream issue like any other — it carries the
 same three label prefixes and its own State of Play block, because a phase
@@ -468,7 +469,9 @@ restatement.
 ## Closing an issue
 
 **Merge is not verification, and it is not the reason an issue stays
-open either.** What keeps a merged workstream open is a UAT still owed —
+open either.** What keeps a merged workstream open is a UAT still owed, an
+item of a feature under the acceptance lock still `pending` (its manifest,
+`.agents/acceptance/<feature>.json`; `planning-contract.md`, section 9) —
 or, for a feature David has declared prototype phase, the phase itself: its
 merges have no close-out, its issue stays at `stage:coding` from its first
 version's approval through every later version (back at `stage:planning`
@@ -487,7 +490,7 @@ and so does a sync PR delivering KITT's payload, which carries no
 says `Refs #N` for the workstream whose UAT run found it and nothing when
 he asked in chat; each carries its `Review class:`
 line instead (`working-modes.md`, *Trivial*; the gate's rule is `claude-core.md`,
-*Shared judgement on a review round*). Where none is owed, nothing remains for anyone to
+*Shared judgement on a review round*). Where none is owed and no acceptance item is `pending`, nothing remains for anyone to
 verify after the close-out sync, so the issue closes then. (David, 2026-09-25. Before this,
 the only step that closed an issue was an accepted `/uat` run. Every
 workstream with no UAT — every docs, devops and Tier A bugfix PR, and in
