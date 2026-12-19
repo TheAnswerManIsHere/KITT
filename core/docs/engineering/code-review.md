@@ -64,7 +64,11 @@ David asked a loop for, the approved plan's digest — otherwise a
 prototype-phase PR has no plan and no bug behind it and is judged by its
 owner alone ([`working-modes.md`](../ai-context/working-modes.md#the-prototype-phase-per-feature-david-2026-09-26))
 ([`claude-core.md` Pull requests rule 4](../../.agents/core/claude-core.md#pull-requests)).
-Nothing parses it. In a multi-round plan review, an oracle pasted from an
+Nothing parses it, except the review gate where the acceptance lock is
+enabled: there it finds the feature's manifest by the line and checks the
+digest is one the manifest admitted
+([`planning-contract.md`](../ai-context/planning-contract.md), section 9).
+In a multi-round plan review, an oracle pasted from an
 earlier revision is a plausible failure and an invisible one: the PR looks
 correctly oracled while the code is checked against a plan David never
 approved. A source that names only a title or a mutable branch, or a
@@ -75,7 +79,8 @@ agreed there is the oracle. (Until 2026-09-25 this was a fenced
 
 **A plan's digest is checkable against the committed plan.** An approved
 plan is committed under `docs/plans/` on its feature branch and merges with
-the first increment's PR (`claude-core.md` Planning rule 3), so the file the
+the first increment's PR — under the acceptance lock, with the acceptance PR
+before it (`claude-core.md` Planning rule 3), so the file the
 line names is in the reviewed tree or on `main`: confirm it is *present and
 specific* (a real filename, a full 64-character digest — not "n/a" or
 something vague), recompute `sha256sum` on that file, and flag a mismatch.

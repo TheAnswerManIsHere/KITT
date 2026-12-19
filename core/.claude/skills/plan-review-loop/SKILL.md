@@ -507,8 +507,10 @@ Oracle source: prototype phase — <feature>, <questions file>; PLAN_<SLUG>.md, 
 it** — `sha256sum docs/plans/PLAN_<SLUG>.md` — and never by copying an
 exchange's `planSha256`. Agreed edits reach David without another assessment,
 so the last exchange's digest can predate the plan he approved, and nothing
-would catch it — nothing parses the line, and a reviewer recomputes it against
-the committed file (item 4) only if they think to. A wrong digest is worse than
+would catch it — outside the acceptance lock nothing parses the line, and a
+reviewer recomputes it against the committed file (item 4) only if they
+think to; under it, the gate checks only that the manifest admitted the
+digest, which a wrong digest at admission would pass. A wrong digest is worse than
 none, because the line claims to pin what he approved.
 
 An exchange's `planSha256` still identifies what *that exchange* assessed, which
@@ -516,8 +518,8 @@ is a different and still useful fact.
 
 **What the line does not establish: that the plan was approved, either way.** It records which
 text the PR claims was approved, so a plan-backed PR cannot silently claim an
-approval it never names. Where the acceptance lock is enabled, the review gate
-parses it to find the plan's manifest and checks the digest is one the
+approval it never names. Where the acceptance lock is enabled
+(`planning-contract.md`, section 9), the review gate parses it to find the plan's manifest and checks the digest is one the
 manifest admitted, which still says nothing about approval; elsewhere nothing
 checks it but a reviewer reading it. The real
 boundary is item 3 above — an operating instruction, with nothing mechanical

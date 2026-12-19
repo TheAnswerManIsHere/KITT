@@ -24,7 +24,8 @@
 > **Where an approved plan lives:** committed under `docs/plans/` on its
 > feature branch once the disclosure check passes, merging with the first
 > increment's PR — or, under the acceptance lock, with the acceptance PR that
-> precedes it; a draft stays in the working tree, ignored, until
+> precedes it ([`planning-contract.md`](../docs/ai-context/planning-contract.md),
+> section 9); a draft stays in the working tree, ignored, until
 > approval ([`core/claude-core.md`](core/claude-core.md) Planning rule 3).
 >
 > *(Path note: this lives under the repo's existing `.agents/` agent-facing
@@ -230,7 +231,8 @@ list of assertions. Name the runner commands (see `docs/tests/TESTING.md`).
 ## Implementation Steps
 Break into small, ordered steps — the smallest coherent change that satisfies the
 intent. Under the acceptance lock the steps start with the acceptance PR, and
-each numbered increment is one implementation PR.
+each numbered increment is one implementation PR (`planning-contract.md`,
+section 9).
 
 ## Risks and Mitigations
 Technical/product risks and how the implementation reduces them. A risk David
@@ -251,4 +253,5 @@ supporting detail the reviewer needs.
 ## Definition of Done
 A concrete pass/fail checklist — including "the intended behavior can be exercised
 in the product." It points at the Testing Plan for what the tests prove and
-restates none of it.
+restates none of it. Under the acceptance lock it includes that no item of the
+feature is still `pending`.

@@ -678,7 +678,8 @@ answer or a settings entry, is its own PR under its own class. Each such PR
 says which declaration it rides on, on a line of its own in its body —
 `Review class: trivial`, `Review class: sync` or `Review class: registry`
 (a prototype-phase PR: `Review class: prototype`) — the one thing the review
-gate reads to exempt it, so the gate infers no class (David, 2026-11-11,
+gate reads to exempt it from the rounds (no class opens the acceptance lock:
+`planning-contract.md`, section 9), so the gate infers no class (David, 2026-11-11,
 KITT #293; the gate's rule is `claude-core.md`, *Shared judgement on a
 review round*). No
 review of any kind is requested: no Codex round and no assessment — a stalled automatic pass gets one bare

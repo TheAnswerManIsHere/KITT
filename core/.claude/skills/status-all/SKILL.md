@@ -392,7 +392,9 @@ David-gate value (`waiting:david`):
   review gate's waiver, when the assessors genuinely cannot run
   (`claude-core.md`, *Shared judgement on a review round*): say "the review
   gate is failing because Astra or Fable could not run; only your waiver
-  releases it". A push that came before a round's assessments is never this
+  releases it". A gate failing on the acceptance lock is not this gate: no
+  waiver opens the lock (`planning-contract.md`, section 9), so it is never
+  put to him as one. A push that came before a round's assessments is never this
   gate: the review gate only notes it. The structural examples:
   "scope agreed in outline, waiting on your go-ahead before the plan is
   drafted" / "plan v3's summary delivered in chat, waiting on your approval because <the start-test line that failed>" /

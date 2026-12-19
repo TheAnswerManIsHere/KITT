@@ -144,7 +144,9 @@ oracle. Preserve requirements those decisions do not change, and align the plan
 and acceptance criteria. **Agent agreement cannot silently amend a requirement
 in the oracle.** How a requirement is verified may change while the property
 it proves does not; that is a technical choice, settled between you and
-recorded in the plan (the same section of `agent-working-rules.md`). The
+recorded in the plan (the same section of `agent-working-rules.md`). Once a
+locked acceptance test proves it, changing that test is an amendment, which
+both assessors must agree to (section 9). The
 finished plan must make clear what will be built, what remains
 outside scope, how success will be recognised, and any consequential
 uncertainty David is being asked to accept.
@@ -454,7 +456,7 @@ not approval; the start test's result, or David's words, is.**
 Everything in this section is **evidence, not obligation**. These are patterns
 that have actually cost this repository something, offered because they are real
 rather than because they must be checked. Where anything here appears to
-conflict with sections 1–7, **sections 1–7 govern** — they are the agreed
+conflict with sections 1–7 or section 9, **those sections govern** — they are the agreed
 redesign, and this section is material carried across from the contract that
 preceded it.
 

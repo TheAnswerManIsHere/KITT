@@ -57,7 +57,8 @@ the same day at the front of Planning (see
 The last exception — a PR that widens the agent's own guardrails or
 authority — was retired on 2026-09-14; nothing holds Merge as a David-gate
 save the review gate's waiver, when the assessors genuinely cannot run
-(`claude-core.md`, *Shared judgement on a review round*), and that waits
+(`claude-core.md`, *Shared judgement on a review round*; it never opens the
+acceptance lock, `planning-contract.md`, section 9), and that waits
 under `waiting:david` like any 🛑. A push that came before a round's
 assessments holds nothing: the gate notes it.
 **Known interim mismatch:** the Project board's verbatim Status option is
@@ -453,7 +454,7 @@ work it's already doing — not as a separate reminder to go check the board:
 | A phase starts (every phase, including the first) | the product implementation skill | Opens that phase's sub-issue with its own full label set, links it under the parent, updates the checklist line from `not yet opened` to the issue number — this is the one place phase-opening lives, so phase 1 and phase 8 work the same way |
 | A phase's PR is under active review (each `waiting:` toggle) | `pr-watch` | Mirrors the same toggle onto the **parent's** `waiting:`, in the same edit — a phased parent's `waiting:` tracks whoever holds the *active* phase at every step, not just at close-out |
 | A phase's PR closes out | `pr-watch` | Ticks that phase's checkbox in the parent, and re-points the parent's `waiting:` at the next phase (`waiting:claude` if the next phase hasn't opened) |
-| The last phase closes out | `pr-watch` | Moves the **parent** straight to `stage:close-out` and closes it out in the same pass (*Closing an issue*) — per-phase UAT already covered verification, so there is no separate whole-feature UAT gate to enter |
+| The last phase closes out | `pr-watch` | Moves the **parent** straight to `stage:close-out` and closes it out in the same pass (*Closing an issue*) — per-phase UAT already covered verification, so there is no separate whole-feature UAT gate to enter. Under the acceptance lock it holds at close-out, naming the item, while any item of the feature is `pending` (`planning-contract.md`, section 9) |
 | **A phase that held at `stage:uat` is accepted** | **`/uat`** | The same two rows above, performed by `/uat` instead — tick the phase's checkbox, re-point the parent's `waiting:`, and, if this was the last phase, move the parent to `stage:close-out` and close it out in the same pass. `pr-watch` cannot: it finished when the PR merged, and a UAT acceptance is not a PR event, so nothing wakes it again. Without this the parent keeps a finished phase marked active and `/next` recommends it |
 
 A phase sub-issue is a workstream issue like any other — it carries the

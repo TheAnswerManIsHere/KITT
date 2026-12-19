@@ -37,7 +37,8 @@ workstream whose UAT run found it, or nothing when David asked in chat
   came before a round's assessments asks him nothing.
 - **The close-out bar is met** (CLAUDE.md's *Close-out*, all three items) →
   the ready bar is met and **I merge it myself per CLAUDE.md's close-out
-  contract** — re-verify live state, squash-merge, sync the Repl,
+  contract** — re-verify live state (under the acceptance lock, the gate's
+  base lock against `main`'s: `close-out` step 1), squash-merge, sync the Repl,
   verify, report — so `stage:merge` is normally a moment, not a resting
   state. A guardrail- or authority-widening PR merges the same way, with the
   latitude it grants named in the report. The PRs that do not are the ones
@@ -127,7 +128,9 @@ checklist**, in the same edit as the phase's own transition:
   `waiting:claude` when the next phase hasn't been opened yet, since an
   unstarted next phase is work owed, not a resting state.
 - **If this was the last phase**, move the parent straight to
-  `stage:close-out` and close it out in the same pass, per
+  `stage:close-out` and close it out in the same pass (under the acceptance
+  lock, it holds there while any item is `pending`: `planning-contract.md`,
+  section 9), per
   `workstream-tracking.md`'s *Closing an issue*: finish what its State of
   Play lists, set `stage:done`, and close it as completed with a comment
   naming the phase PRs. It holds at close-out only with a named remaining
