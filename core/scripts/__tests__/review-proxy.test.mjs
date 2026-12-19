@@ -1386,3 +1386,138 @@ test("a documentation assessment that weighed Codex's findings names them in its
   assert.ok(out.includes("findings `c1`, `c2`"), out);
   assert.ok(out.includes(`documentation pass over \`${BASE}..${COMMIT}\``), out);
 });
+
+// ── The Shell: --acceptance-amendment (KITT #370) ───────────────────────────
+
+import { execFileSync } from "node:child_process";
+import { amendmentMain, amendmentPackagePath, amendmentAssessmentPath, main as proxyMain } from "../review-proxy.mjs";
+import { amendmentVerdict } from "../acceptance-lock.mjs";
+
+const OVERLAY_DECL = "## Acceptance lock\n\n- Acceptance lock: enabled\n- Product paths: `app/**`\n- Acceptance fixture: `e2e/fixture.ts`\n- Evidence workflow: `Build`\n- Evidence artifact: `acceptance-results`\n";
+const LOCKED_MANIFEST = JSON.stringify({ feature: "share", plan: "docs/plans/PLAN_SHARE.md", digests: ["a".repeat(64)], builtThrough: 0, helpers: [], items: { "PI-1": { increment: 1, state: "pending", tests: [{ file: "e2e/share.spec.ts", title: "PI-1 shares" }] } } });
+
+/** A repository whose origin/main holds a locked test, checked out on a branch that edits it. */
+function amendRepo() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "proxy-amend-"));
+  const g = (...a) => execFileSync("git", a, { cwd: dir, encoding: "utf8" }).trim();
+  g("init", "-q", "-b", "main");
+  g("config", "user.email", "t@example.com");
+  g("config", "user.name", "t");
+  const write = (p, text) => {
+    fs.mkdirSync(path.dirname(path.join(dir, p)), { recursive: true });
+    fs.writeFileSync(path.join(dir, p), text);
+  };
+  write("docs/ai-context/overlay-declarations.md", OVERLAY_DECL);
+  write(".agents/acceptance/share.json", LOCKED_MANIFEST);
+  write("e2e/share.spec.ts", "test('PI-1 shares', async () => { await step('PI-1 obligation', () => expect(card).toBeVisible()); });\n");
+  write("e2e/fixture.ts", "export const test = base;\n");
+  write(".gitignore", ".agents/reviews/\n");
+  g("add", "-A");
+  g("commit", "-q", "-m", "base");
+  g("update-ref", "refs/remotes/origin/main", "HEAD");
+  g("checkout", "-q", "-b", "feature");
+  write("e2e/share.spec.ts", "test('PI-1 shares', async () => { await step('PI-1 obligation', () => expect(card).toBeVisible({ timeout: 10000 })); });\n");
+  g("commit", "-qam", "a flaky wait");
+  const oracle = path.join(dir, "..", `${path.basename(dir)}-oracle.md`);
+  fs.writeFileSync(oracle, "- PI-1 [increment 1]: a visitor can share a fact.\n");
+  return { dir, g, write, head: g("rev-parse", "HEAD"), oracle };
+}
+
+const capture = (fn) => {
+  const out = [];
+  const orig = process.stdout.write;
+  process.stdout.write = (s) => (out.push(String(s)), true);
+  try {
+    return { code: fn(), text: out.join("") };
+  } finally {
+    process.stdout.write = orig;
+  }
+};
+
+test("amendment: the package carries the gate's locked-diff hash and the scope rule, and is recorded", () => {
+  const r = amendRepo();
+  const logs = [];
+  const { code, text } = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: (m) => logs.push(m) }));
+  assert.equal(code, 0, logs.join("\n"));
+  const pkg = JSON.parse(fs.readFileSync(amendmentPackagePath(r.dir, 7), "utf8"));
+  assert.equal(pkg.head, r.head);
+  assert.match(pkg.diffHash, /^[0-9a-f]{64}$/);
+  assert.ok(text.includes(pkg.diffHash), "the brief names the hash");
+  assert.match(text, /scope is David's/);
+  assert.match(text, /Verdict: agree` or `Verdict: refuse/);
+  assert.match(text, /e2e\/share\.spec\.ts/);
+  assert.match(text, /timeout: 10000/, "the brief carries the locked diff itself");
+});
+
+test("amendment: the rendered comment binds head and hash, and the gate accepts the pair", () => {
+  const r = amendRepo();
+  capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: () => {} }));
+  const pkg = JSON.parse(fs.readFileSync(amendmentPackagePath(r.dir, 7), "utf8"));
+  const comments = [];
+  for (const source of ["astra", "fable"]) {
+    fs.writeFileSync(amendmentAssessmentPath(r.dir, 7, source), "The wait is lengthened; the assertion is unchanged.\n\nVerdict: agree\n");
+    const { code, text } = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", source, "--render"], { root: r.dir, log: () => {} }));
+    assert.equal(code, 0);
+    assert.match(text, new RegExp(`^## ${source === "astra" ? "Astra" : "Fable"} — acceptance amendment\\n\\nAssessed at ${r.head}, locked diff ${pkg.diffHash}\\n\\nVerdict: agree`));
+    comments.push({ created_at: "2026-01-01T00:00:00Z", user: { login: "owner" }, body: text });
+  }
+  assert.ok(amendmentVerdict(comments, { owner: "owner", head: r.head, diffHash: pkg.diffHash }).ok);
+});
+
+test("amendment: a refusal, or no verdict line, renders as a refusal", () => {
+  const r = amendRepo();
+  capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: () => {} }));
+  for (const [body, want] of [["Changes meaning.\n\nVerdict: refuse\n", "refuse"], ["Looks fine to me.\n", "absent"], ["Verdict: agree earlier\n\nOn reflection, Verdict: refuse\nVerdict: refuse\n", "refuse"]]) {
+    fs.writeFileSync(amendmentAssessmentPath(r.dir, 7, "fable"), body);
+    const { text } = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--render"], { root: r.dir, log: () => {} }));
+    assert.match(text, new RegExp(`\\n\\nVerdict: ${want}\\n`));
+  }
+});
+
+test("amendment: render refuses a stale answer when the tree or the hash changed since dispatch", () => {
+  const r = amendRepo();
+  capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: () => {} }));
+  fs.writeFileSync(amendmentAssessmentPath(r.dir, 7, "fable"), "Verdict: agree\n");
+  // A new commit: the head moved.
+  r.write("e2e/share.spec.ts", "test('PI-1 shares', async () => {});\n");
+  r.g("commit", "-qam", "assertion removed");
+  const head2 = r.g("rev-parse", "HEAD");
+  const logs = [];
+  let res = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", head2, "--source", "fable", "--render"], { root: r.dir, log: (m) => logs.push(m) }));
+  assert.equal(res.code, 2);
+  assert.match(logs.join("\n"), /composed at .* checkout is at/);
+  // The same head, but origin/main moved the locked file this branch edits,
+  // so the base side of the locked diff differs. (A move of a locked file
+  // the branch does not touch leaves the diff, and its hash, unchanged.)
+  r.g("reset", "-q", "--hard", r.head);
+  r.g("checkout", "-q", "main");
+  r.write("e2e/share.spec.ts", "test('PI-1 shares', async () => { await step('PI-1 obligation', () => expect(card).toBeVisible()); }); // amended on main\n");
+  r.g("commit", "-qam", "spec amended on main");
+  r.g("update-ref", "refs/remotes/origin/main", "HEAD");
+  r.g("checkout", "-q", "feature");
+  logs.length = 0;
+  res = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--render"], { root: r.dir, log: (m) => logs.push(m) }));
+  assert.equal(res.code, 2);
+  assert.match(logs.join("\n"), /locked diff changed since dispatch/);
+  // A dirty tree is refused too.
+  r.g("checkout", "-q", "feature");
+  fs.appendFileSync(path.join(r.dir, "e2e/share.spec.ts"), "// wip\n");
+  logs.length = 0;
+  res = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--render"], { root: r.dir, log: (m) => logs.push(m) }));
+  assert.equal(res.code, 2);
+  assert.match(logs.join("\n"), /uncommitted changes/);
+});
+
+test("amendment: a missing assessment renders as a failed dispatch; a branch with no locked change needs none", () => {
+  const r = amendRepo();
+  capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: () => {} }));
+  const { code, text } = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--render"], { root: r.dir, log: () => {} }));
+  assert.equal(code, 1);
+  assert.match(text, /^## Fable — acceptance amendment: \*\*dispatch failed\*\*/);
+  assert.equal(amendmentVerdict([{ created_at: "2026-01-01T00:00:00Z", user: { login: "o" }, body: text }], { owner: "o", head: r.head, diffHash: "x" }).ok, false);
+  r.g("checkout", "-q", "main");
+  const logs = [];
+  const res = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.g("rev-parse", "HEAD"), "--source", "fable", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: (m) => logs.push(m) }));
+  assert.equal(res.code, 2);
+  assert.match(logs.join("\n"), /no amendment is needed/);
+});
