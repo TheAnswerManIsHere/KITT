@@ -100,6 +100,11 @@ export function parseOverlay(md) {
     fixture: ticks(get("Acceptance fixture") ?? "")[0] ?? null,
     workflow: ticks(get("Evidence workflow") ?? "")[0] ?? null,
     artifact: ticks(get("Evidence artifact") ?? "")[0] ?? null,
+    // Optional (PR #372 round 1, Codex 4985392762; both assessors): the
+    // paths that decide how the acceptance tests run (workflows, lane
+    // selectors, runner configuration). A PR touching one owes complete,
+    // current evidence and nothing of delivery. Absent means no such paths.
+    executionPaths: ticks(get("Execution paths") ?? ""),
   };
   const missing = ["productPaths", "fixture", "workflow", "artifact"].filter((k) => (Array.isArray(out[k]) ? !out[k].length : !out[k]));
   out.problems = missing.map((k) => `the overlay's *Acceptance lock* section declares no ${{ productPaths: "Product paths", fixture: "Acceptance fixture", workflow: "Evidence workflow", artifact: "Evidence artifact" }[k]}`);
@@ -346,7 +351,11 @@ export function amendmentVerdict(comments, { owner, head, diffHash }) {
     }
     const body = String(latest.c.body);
     const at = body.match(/Assessed at `?([0-9a-f]{7,40})`?,\s*locked diff `?([0-9a-f]{64})`?/i);
-    const verdict = body.match(/^[ \t]*\**Verdict:\**[ \t]*`?(\w+)/im)?.[1]?.toLowerCase() ?? null;
+    // The rendered header's verdict field, read whole (PR #372 round 1): the
+    // first `Verdict:` line, which the proxy renders, must be exactly
+    // `Verdict: agree`. A qualified value is not an agreement.
+    const field = body.replace(/\r/g, "").split("\n").find((l) => /^[ \t]*Verdict:/.test(l));
+    const verdict = field === undefined ? null : field.trim() === "Verdict: agree" ? "agree" : field.trim().replace(/^Verdict:\s*/, "") || "empty";
     let why = null;
     if (!at) why = "no `Assessed at <head sha>, locked diff <sha256>` line";
     else if (!sameCommit(at[1], head)) why = `assessed head ${short(at[1])}, not the current head ${short(head)}`;
@@ -558,7 +567,10 @@ export function decideAcceptance(a, { body = "", comments = [], exempt = null } 
   }
 
   // 4. Execution: the head's results reconcile with the resulting manifests.
-  const touched = product || a.changed.some((p) => p.startsWith(MANIFEST_DIR)) || changes.length > 0;
+  const execution = (ov.executionPaths ?? []).map(globToRegExp);
+  const runsChanged = a.changed.some((p) => execution.some((re) => re.test(p)));
+  if (runsChanged && !product) lines.push("- Execution paths changed: the head's evidence must still cover every locked test.");
+  const touched = product || runsChanged || a.changed.some((p) => p.startsWith(MANIFEST_DIR)) || changes.length > 0;
   let pending = false;
   if (touched) {
     const r = reconcile(resultManifests, a.evidence, { expectedHash: resultLock, workflow: ov.workflow });

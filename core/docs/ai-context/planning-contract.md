@@ -598,7 +598,15 @@ lock off:
 - Acceptance fixture: `artifacts/app/e2e/acceptance/fixture.ts`
 - Evidence workflow: `Build`
 - Evidence artifact: `acceptance-results`
+- Execution paths: `.github/workflows/**`, `artifacts/app/e2e/lanes.json`
 ```
+
+`Execution paths` is optional: the paths that decide how the acceptance tests
+run, such as workflows, lane selectors and runner configuration. A
+non-exempt PR touching one owes complete, current evidence and nothing of
+delivery, so CI maintenance cannot quietly stop running a locked test.
+Declare it only once the evidence workflow runs the acceptance job for such
+PRs. Otherwise their status waits for evidence that never comes.
 
 The fixture implements the obligation-step rule: a `pending` test is marked
 expected to fail, and must fail inside `test.step("<item id> obligation")`

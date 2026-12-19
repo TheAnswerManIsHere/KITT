@@ -1439,7 +1439,7 @@ test("amendment: the package carries the gate's locked-diff hash and the scope r
   const logs = [];
   const { code, text } = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: (m) => logs.push(m) }));
   assert.equal(code, 0, logs.join("\n"));
-  const pkg = JSON.parse(fs.readFileSync(amendmentPackagePath(r.dir, 7), "utf8"));
+  const pkg = JSON.parse(fs.readFileSync(amendmentPackagePath(r.dir, 7, "fable"), "utf8"));
   assert.equal(pkg.head, r.head);
   assert.match(pkg.diffHash, /^[0-9a-f]{64}$/);
   assert.ok(text.includes(pkg.diffHash), "the brief names the hash");
@@ -1449,10 +1449,18 @@ test("amendment: the package carries the gate's locked-diff hash and the scope r
   assert.match(text, /timeout: 10000/, "the brief carries the locked diff itself");
 });
 
+// Compose a package for each assessor (Astra's here by --prompt-only too:
+// its dispatch composes the same record before running Codex).
+const composeBoth = (r, head = r.head) => {
+  for (const source of ["astra", "fable"]) {
+    capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", head, "--source", source, "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: () => {} }));
+  }
+};
+
 test("amendment: the rendered comment binds head and hash, and the gate accepts the pair", () => {
   const r = amendRepo();
-  capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: () => {} }));
-  const pkg = JSON.parse(fs.readFileSync(amendmentPackagePath(r.dir, 7), "utf8"));
+  composeBoth(r);
+  const pkg = JSON.parse(fs.readFileSync(amendmentPackagePath(r.dir, 7, "fable"), "utf8"));
   const comments = [];
   for (const source of ["astra", "fable"]) {
     fs.writeFileSync(amendmentAssessmentPath(r.dir, 7, source), "The wait is lengthened; the assertion is unchanged.\n\nVerdict: agree\n");
@@ -1467,7 +1475,18 @@ test("amendment: the rendered comment binds head and hash, and the gate accepts 
 test("amendment: a refusal, or no verdict line, renders as a refusal", () => {
   const r = amendRepo();
   capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: () => {} }));
-  for (const [body, want] of [["Changes meaning.\n\nVerdict: refuse\n", "refuse"], ["Looks fine to me.\n", "absent"], ["Verdict: agree earlier\n\nOn reflection, Verdict: refuse\nVerdict: refuse\n", "refuse"]]) {
+  for (const [body, want] of [
+    ["Changes meaning.\n\nVerdict: refuse\n", "refuse"],
+    ["Looks fine to me.\n", "unclear"],
+    ["Verdict: agree earlier\n\nOn reflection, Verdict: refuse\nVerdict: refuse\n", "refuse"],
+    // Codex 4985392758: a conditional agreement is not one.
+    ["The wait is fine.\n\nVerdict: agree only after the assertion is restored\n", "unclear"],
+    ["Verdict: agreed\n", "unclear"],
+    // A refusal followed by a quoted example of agreement: the final line decides.
+    ["Verdict: refuse\n\nA correct answer would read:\n\n```\nVerdict: agree\n```\n", "unclear"],
+    ["Fine.\n\n**Verdict: agree**\n", "agree"],
+    ["Fine.\n\nVerdict: `agree`.\n", "agree"],
+  ]) {
     fs.writeFileSync(amendmentAssessmentPath(r.dir, 7, "fable"), body);
     const { text } = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--render"], { root: r.dir, log: () => {} }));
     assert.match(text, new RegExp(`\\n\\nVerdict: ${want}\\n`));
@@ -1520,4 +1539,40 @@ test("amendment: a missing assessment renders as a failed dispatch; a branch wit
   const res = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.g("rev-parse", "HEAD"), "--source", "fable", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: (m) => logs.push(m) }));
   assert.equal(res.code, 2);
   assert.match(logs.join("\n"), /no amendment is needed/);
+});
+
+test("amendment: composing one assessor's package never re-stamps the other's earlier answer (Codex 4985392755)", () => {
+  const r = amendRepo();
+  // Fable composed and answered for the timeout change.
+  capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: () => {} }));
+  fs.writeFileSync(amendmentAssessmentPath(r.dir, 7, "fable"), "The wait is lengthened.\n\nVerdict: agree\n");
+  // A new commit removes the assertion; Astra is composed for it.
+  r.write("e2e/share.spec.ts", "test('PI-1 shares', async () => {});\n");
+  r.g("commit", "-qam", "assertion removed");
+  const head2 = r.g("rev-parse", "HEAD");
+  capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", head2, "--source", "astra", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: () => {} }));
+  // Fable's old answer does not render under the new head.
+  const logs = [];
+  const res = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", head2, "--source", "fable", "--render"], { root: r.dir, log: (m) => logs.push(m) }));
+  assert.equal(res.code, 2);
+  assert.match(logs.join("\n"), /composed at/);
+  assert.doesNotMatch(res.text, /Verdict: agree/);
+  // Composed in either order at one head, both render.
+  const r2 = amendRepo();
+  for (const order of [["astra", "fable"], ["fable", "astra"]]) {
+    for (const source of order) capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r2.head, "--source", source, "--prompt-only", "--oracle-file", r2.oracle], { root: r2.dir, log: () => {} }));
+    for (const source of order) {
+      fs.writeFileSync(amendmentAssessmentPath(r2.dir, 7, source), "Verdict: agree\n");
+      assert.equal(capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r2.head, "--source", source, "--render"], { root: r2.dir, log: () => {} })).code, 0, `${order} ${source}`);
+    }
+  }
+});
+
+test("amendment: render refuses an assessor with no package of its own", () => {
+  const r = amendRepo();
+  capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: () => {} }));
+  fs.writeFileSync(amendmentAssessmentPath(r.dir, 7, "astra"), "Verdict: agree\n");
+  const logs = [];
+  assert.equal(capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "astra", "--render"], { root: r.dir, log: (m) => logs.push(m) })).code, 2);
+  assert.match(logs.join("\n"), /no astra package/);
 });

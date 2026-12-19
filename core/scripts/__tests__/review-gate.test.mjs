@@ -858,6 +858,29 @@ test("execution: evidence from only one of the parallel and serial invocations f
   fails(decide(accFacts({ body: "Oracle source: no plan\n", changes, evidence: evidenceFor(result, null, { reports: [parallel] }) })), /PI-2.*missing/);
 });
 
+test("execution: a workflow-only change is reconciled where Execution paths are declared (Codex 4985392762)", () => {
+  const withExec = parseOverlay(OVERLAY_MD.replace("- Evidence artifact: `acceptance-results`", "- Evidence artifact: `acceptance-results`\n- Execution paths: `.github/workflows/**`, `scripts/lanes.json`"));
+  assert.deepEqual(withExec.executionPaths, [".github/workflows/**", "scripts/lanes.json"]);
+  assert.deepEqual(withExec.problems, [], "the field is optional");
+  const changes = { ".github/workflows/build.yml": "lanes changed" };
+  const result = prFiles(baseFiles(), changes);
+  // The artifact drops PI-2's locked test.
+  const dropped = evidenceFor(result, [[CANARY, "pass", "canary"], [T["PI-1"], "pending"], [T["MNC-1"], "pass"]]);
+  const run = (overlay, evidence, body = "") => {
+    const f = accFacts({ body, changes, evidence });
+    f.acceptance.overlay = overlay;
+    return decide(f);
+  };
+  // Without the field: exactly as before, no evidence owed.
+  passes(run(OVERLAY, dropped));
+  passes(run(OVERLAY, null));
+  // With it: the missing locked test fails; complete evidence passes with no Oracle source or Acceptance line.
+  fails(run(withExec, dropped), /PI-2.*missing/);
+  passes(run(withExec, evidenceFor(result)));
+  // An exempt class is not reconciled.
+  passes(run(withExec, dropped, "Review class: trivial\n"));
+});
+
 test("execution: a manifest-only change needs evidence too", () => {
   const changes = increment1();
   delete changes["app/share.ts"];
@@ -906,6 +929,16 @@ test("amendment: an outsider, a stale hash, an agreement then a refusal, one mis
   ])), /Fable.*disagree/);
   fails(decide(amended((diff) => [amendment("Astra", { diff })])), /Fable.*missing/);
   fails(decide(amended((diff) => [amendment("Astra", { diff }), amendment("Fable", { failed: true })])), /Fable.*dispatch failed/);
+});
+
+test("amendment: a qualified verdict field is not an agreement (Codex 4985392758)", () => {
+  for (const verdict of ["agree only after the assertion is restored", "agreed", "agree, with conditions"]) {
+    fails(decide(amended((diff) => [amendment("Astra", { diff }), amendment("Fable", { diff, verdict })])), /Fable: verdict/);
+  }
+  // The first Verdict line is the header's; a later "Verdict: agree" in the prose cannot stand in for it.
+  const f = amended((diff) => [amendment("Astra", { diff }), amendment("Fable", { diff, verdict: "refuse" })]);
+  f.comments[1].body += "\nAn agreement would read:\nVerdict: agree\n";
+  fails(decide(f), /Fable: verdict refuse/);
 });
 
 test("amendment: Trivial-class and waived PRs editing a locked file still need both agreements", () => {

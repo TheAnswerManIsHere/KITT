@@ -1351,11 +1351,32 @@ export function main(
 // about, and renders the comment from that record -- so the hash on the
 // comment is the gate's own function's, never one typed by the builder.
 
-/** The package record: what was asked, at which head, of which locked diff. */
-export const amendmentPackagePath = (root, pr) => {
+/**
+ * The package record: what one assessor was asked, at which head, of which
+ * locked diff. ONE PER ASSESSOR, derived from the same coordinates as its
+ * answer (Codex 4985392755, PR #372 round 1; both assessors): a shared record
+ * let composing one assessor's package re-stamp the other's earlier answer
+ * with the new head and hash.
+ */
+export const amendmentPackagePath = (root, pr, source) => {
   assertCoordinates(pr, 1);
-  return path.join(root, REVIEWS_DIR, `pr-${pr}`, "amendment.package.json");
+  if (!SOURCES.includes(source)) throw new Error(`review-proxy: source must be one of ${SOURCES.join(", ")}, got ${JSON.stringify(source)}`);
+  return path.join(root, REVIEWS_DIR, `pr-${pr}`, `amendment.${source}.package.json`);
 };
+
+/**
+ * The assessor's verdict, read strictly (Codex 4985392758, PR #372 round 1;
+ * both assessors): the final nonblank line must be the verdict, and only the
+ * exact line `Verdict: agree` (bold or backticks tolerated, nothing else) is
+ * an agreement. A conditional, quoted or superseded agreement is not one.
+ */
+export function finalVerdict(markdown) {
+  const last = String(markdown ?? "").replace(/\r/g, "").split("\n").map((l) => l.trim()).filter(Boolean).at(-1) ?? "";
+  const bare = last.replace(/[*`]/g, "").replace(/\s+/g, " ").replace(/\.$/, "").trim().toLowerCase();
+  if (bare === "verdict: agree") return "agree";
+  if (bare === "verdict: refuse") return "refuse";
+  return "unclear";
+}
 export const amendmentAssessmentPath = (root, pr, source) => {
   assertCoordinates(pr, 1);
   if (!SOURCES.includes(source)) throw new Error(`review-proxy: source must be one of ${SOURCES.join(", ")}, got ${JSON.stringify(source)}`);
@@ -1436,8 +1457,7 @@ export function amendmentComment({ source, failed = false, reason = "", record, 
       "refusal and not an agreement, and the lock stays shut.",
     ].join("\n");
   }
-  const verdicts = [...markdown.matchAll(/^[ \t]*\**Verdict:\**[ \t]*`?(\w+)`?/gim)].map((m) => m[1].toLowerCase());
-  const verdict = verdicts.at(-1) === "agree" ? "agree" : verdicts.length ? verdicts.at(-1) : "absent";
+  const verdict = finalVerdict(markdown);
   return [
     `## ${who} — acceptance amendment`,
     "",
@@ -1474,7 +1494,12 @@ export function amendmentMain(flags, { root, run = spawnSyncDefault, git = defau
     if (!d.changes.some((c) => !c.strengthening)) throw new Error("this branch changes no locked acceptance file beyond strengthening moves; no amendment is needed");
     record = { pr: flags.pr, head: d.head, base: d.base, diffHash: d.diffHash, changes: d.changes };
     if (flags.render) {
-      const pkg = JSON.parse(fs.readFileSync(amendmentPackagePath(root, flags.pr), "utf8"));
+      let pkg;
+      try {
+        pkg = JSON.parse(fs.readFileSync(amendmentPackagePath(root, flags.pr, source), "utf8"));
+      } catch {
+        throw new Error(`no ${source} package was composed for PR #${flags.pr}; compose and dispatch ${source} first`);
+      }
       if (pkg.head !== record.head) throw new Error(`the package was composed at ${pkg.head.slice(0, 10)} and the checkout is at ${record.head.slice(0, 10)}; dispatch again for this head`);
       if (pkg.diffHash !== record.diffHash) throw new Error(`the locked diff changed since dispatch (${pkg.diffHash.slice(0, 10)} → ${record.diffHash.slice(0, 10)}): the base moved or the tree did. Dispatch again; an answer about another diff is not posted`);
       const file = amendmentAssessmentPath(root, flags.pr, source);
@@ -1511,10 +1536,9 @@ export function amendmentMain(flags, { root, run = spawnSyncDefault, git = defau
     fs.mkdirSync(path.dirname(file), { recursive: true });
     ensureReviewsIgnored(root);
     fs.rmSync(file, { force: true });
-    // One package per PR and head: Astra's dispatch and the Fable package
-    // must agree on it, so a second compose at the same head and diff keeps
-    // it, and a different one replaces it (render then refuses the stale answer).
-    const pkgFile = amendmentPackagePath(root, flags.pr);
+    // This assessor's own package: a compose replaces it and clears this
+    // assessor's answer, and never touches the other assessor's pair.
+    const pkgFile = amendmentPackagePath(root, flags.pr, source);
     fs.writeFileSync(pkgFile, `${JSON.stringify(record, null, 2)}\n`);
   } catch (err) {
     log(`review-proxy: ${err.message}`);
