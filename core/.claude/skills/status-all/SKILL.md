@@ -17,7 +17,9 @@ where "everything" is every session working in **this** repository, never
 the other repositories in the fleet.
 
 The lifecycle: Discovery → Planning → 🛑 Plan approval → Coding → Code
-review → Merge → Test run → 🛑 UAT → Close-out — or, for a feature David has declared
+review → Merge → Test run → 🛑 UAT → Close-out (under the acceptance lock an
+acceptance PR passes Coding to Merge first, and Close-out holds while an
+item is `pending`: `planning-contract.md`, section 9) — or, for a feature David has declared
 prototype phase, Discovery → Planning → 🛑 Plan approval for its first
 version, then Coding → 🛑 his feedback → Coding, with no code review and no
 UAT
@@ -171,7 +173,8 @@ closed plan-review PR is superseded evidence, not the current state).
 several open matches turn up, the most-recently-updated one is the single
 pick. Only fall back to a closed PR if it's the *sole* match — and then
 check `merged_at` before looking at stage at all: a non-null `merged_at`
-means it's the genuine implementation history (a `[PLAN REVIEW]` PR is
+means it's the genuine implementation history — or, under the acceptance
+lock, the acceptance PR before any increment, said as such (a `[PLAN REVIEW]` PR is
 never merged, per `plan-review-loop`'s own contract), so a sole *merged*
 match is accepted regardless of the issue's stage, including at
 `stage:test-run`/`stage:uat`/`stage:close-out`. A sole match with a

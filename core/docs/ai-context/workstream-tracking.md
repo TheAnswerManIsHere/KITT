@@ -101,7 +101,9 @@ what the other seven were. The design settled 2026-08-05 and is built as of
 - **A phase PR's oracle section carries a scope line** naming which of the
   parent plan's sections that phase delivers and which it defers, so a
   reviewer is never left guessing whether a missing piece is
-  out-of-scope-for-this-phase or silently dropped.
+  out-of-scope-for-this-phase or silently dropped. Under the acceptance lock
+  it also carries `Acceptance: <feature> increment <k>`
+  (`planning-contract.md`, section 9).
 - **Splitting a feature into phases is proposed to David, never declared
   silently mid-build.** (His stated revisit condition: if the asking step
   becomes friction in practice.)

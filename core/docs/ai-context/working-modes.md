@@ -583,7 +583,9 @@ itself about which sibling shipped first.
 
 **And "the plan is the oracle" is only true of the sections the PR actually
 pastes.** `.github/pull_request_template.md` carries **Direction, Product
-Intent, Must Not Change, Settled Decisions** — nothing else, and
+Intent, Must Not Change, Settled Decisions** — nothing else of the plan
+(under the acceptance lock, an implementation PR adds its `Acceptance:`
+line: `planning-contract.md`, section 9), and
 [`code-review.md`](../engineering/code-review.md#the-review-oracle-the-pr-body)
 points the reviewer at those fields rather than the whole plan. An invariant
 that this rule keeps at full depth but leaves sitting in a *Data Model*,
@@ -1240,7 +1242,9 @@ Fable assessor's to settle, and intended behaviour or an accepted user-facing
 shortfall is David's where no settled decision already covers it and the
 question test makes it his
 (`agent-working-rules.md`, *Which question is his*). Neither assessment binds, and neither substitutes for his
-answer.
+answer — save an acceptance amendment, where both assessors agreeing to the
+exact change is what opens a locked test, and no tie-break can stand in for
+either (`planning-contract.md`, section 9).
 
 On a **planning** loop (David, 2026-09-18) there is no triage to perform,
 because there are no tiers to triage into: Astra and the builder are peers

@@ -59,6 +59,10 @@ workstream whose UAT run found it, or nothing when David asked in chat
   follows this same flow, plus deleting the doc on a full pass — a tiny
   deletion PR, self-merged; the label move is likewise mine, since the
   `test-run-completion.yml` Action that once made it is retired.
+- **An acceptance PR merges** (under the acceptance lock,
+  `planning-contract.md`, section 9) → back to `stage:coding`,
+  `waiting:claude`, for the first increment: it carries no UAT and closes
+  nothing (`workstream-tracking.md`, the stage list).
 - **The PR merges with "none needed" verification** → `stage:uat` **only
   after the close-out sync checks pass, and only if the PR body carries a
   `## UAT` section ([`uat-doc-format.md`](../../../docs/tests/uat-doc-format.md);
