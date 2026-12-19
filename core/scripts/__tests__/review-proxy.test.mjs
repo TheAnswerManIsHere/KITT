@@ -1576,3 +1576,23 @@ test("amendment: render refuses an assessor with no package of its own", () => {
   assert.equal(capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "astra", "--render"], { root: r.dir, log: (m) => logs.push(m) })).code, 2);
   assert.match(logs.join("\n"), /no astra package/);
 });
+
+test("amendment: both packages carry the disclosure rule, and the sanitized wording when given (Codex 4985446031)", () => {
+  const r = amendRepo();
+  const secret = path.join(path.dirname(r.oracle), `${path.basename(r.dir)}-sanitized.md`);
+  fs.writeFileSync(r.oracle, "- PI-1 [increment 1]: a visitor shares the PRIVATE-PARTNER-NAME card.\n");
+  fs.writeFileSync(secret, "- PI-1: a visitor can share a fact (sanitized).\n");
+  for (const source of ["astra", "fable"]) {
+    // Astra's package is the one its dispatch sends; --prompt-only composes the same text.
+    const plain = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", source, "--prompt-only", "--oracle-file", r.oracle], { root: r.dir, log: () => {} }));
+    assert.equal(plain.code, 0);
+    assert.match(plain.text, /When the PR body carries a sanitized oracle/, source);
+    assert.match(plain.text, /name each item by its id alone/, source);
+    const priv = capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", source, "--prompt-only", "--oracle-file", r.oracle, "--sanitized-oracle-file", secret], { root: r.dir, log: () => {} }));
+    assert.equal(priv.code, 0);
+    assert.match(priv.text, /only wording you may publish[\s\S]*a visitor can share a fact \(sanitized\)/, source);
+  }
+  // The binding and rendering are unchanged.
+  fs.writeFileSync(amendmentAssessmentPath(r.dir, 7, "fable"), "PI-1's test still checks the card.\n\nVerdict: agree\n");
+  assert.equal(capture(() => proxyMain(["--acceptance-amendment", "--pr", "7", "--commit", r.head, "--source", "fable", "--render"], { root: r.dir, log: () => {} })).code, 0);
+});

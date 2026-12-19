@@ -913,11 +913,13 @@ export const USAGE = [
   "                  load-bearing-claim rule. There is no evidence flag, deliberately.",
   "",
   "  Acceptance amendment (a change to a locked acceptance test; both assessors must agree):",
-  `    node ${INVOCATION} --acceptance-amendment --pr <n> --commit <head> --oracle-file <path> [--note <text>]`,
+  `    node ${INVOCATION} --acceptance-amendment --pr <n> --commit <head> --oracle-file <path> [--sanitized-oracle-file <path>] [--note <text>]`,
   `    node ${INVOCATION} --acceptance-amendment --pr <n> --commit <head> --source fable --prompt-only --oracle-file <path>`,
   `    node ${INVOCATION} --acceptance-amendment --pr <n> --commit <head> --source <astra|fable> --render`,
   "                  The locked diff and its sha256 are computed against origin/main with the review gate's",
   "                  own function and recorded; --render refuses if the head or the hash has changed since.",
+  "                  For a private-path plan, --sanitized-oracle-file gives the PR body's sanitized copy: the only",
+  "                  wording the public answer may use.",
   "",
   `  --tier          one of ${TIERS.join(", ")} — what is downstream, not a threshold`,
   "  --oracle-file   the outcome David agreed BEFORE this loop started. Required; there is no default.",
@@ -960,6 +962,7 @@ const FLAGS = {
   documentation: "documentation",
   "codex-clean": "codexClean",
   "acceptance-amendment": "acceptanceAmendment",
+  "sanitized-oracle-file": "sanitizedOracleFile",
 };
 
 const NUMERIC = new Set(["pr", "round", "followUp"]);
@@ -1383,6 +1386,20 @@ export const amendmentAssessmentPath = (root, pr, source) => {
   return path.join(root, REVIEWS_DIR, `pr-${pr}`, `amendment.${source}.md`);
 };
 
+/**
+ * The role brief's disclosure rule, read verbatim (Codex 4985446031, PR #372
+ * round 2; both assessors): the paragraph that keeps a private-path plan's
+ * restricted specifics out of a public assessment. An amendment brief does
+ * not carry the whole role brief, whose authority and format differ, but it
+ * must carry this, since its answer is posted on the same public PR.
+ */
+export function disclosureRule() {
+  const text = fs.readFileSync(briefPath(), "utf8");
+  const m = text.match(/^\*\*When the PR body carries a sanitized oracle\*\*[\s\S]*?(?=\n\s*\n)/m);
+  if (!m) throw new Error(`review-proxy: the disclosure paragraph is missing from ${briefPath()}; an amendment brief is never composed without it`);
+  return m[0].trim();
+}
+
 /** The locked diff as text the assessors read: each changed locked path, base against result. */
 function lockedDiffText(root, d, { gitText }) {
   const parts = [];
@@ -1397,7 +1414,7 @@ function lockedDiffText(root, d, { gitText }) {
  * The amendment brief. Both assessors receive the same words apart from the
  * identity block, as in a findings round.
  */
-export function amendmentBrief({ source, pr, d, diffText, oracle, note = "", assessmentFile }) {
+export function amendmentBrief({ source, pr, d, diffText, oracle, note = "", assessmentFile, sanitizedOracle = null }) {
   return [
     `# Acceptance amendment — PR #${pr}`,
     "",
@@ -1432,6 +1449,16 @@ export function amendmentBrief({ source, pr, d, diffText, oracle, note = "", ass
     "## The plan items (the oracle)",
     "",
     oracle.trim(),
+    "",
+    "## What you may publish",
+    "",
+    "Your answer is posted verbatim on a public pull request.",
+    "",
+    disclosureRule(),
+    "",
+    sanitizedOracle
+      ? `This plan took the private path. The oracle above is the full text, for you to read. The PR body's sanitized copy, below, is the only wording you may publish, and its labels are how you name each item:\n\n${sanitizedOracle.trim()}`
+      : "Where the plan took the private path and no sanitized copy is given here, name each item by its id alone (`PI-1`, `MNC-2`) and keep your public reasoning general: what the test checked and whether it still does, never what the item says.",
     "",
     "## The locked diff",
     "",
@@ -1532,6 +1559,7 @@ export function amendmentMain(flags, { root, run = spawnSyncDefault, git = defau
       oracle: fs.readFileSync(flags.oracleFile, "utf8"),
       note: flags.note ?? "",
       assessmentFile: file,
+      sanitizedOracle: flags.sanitizedOracleFile ? fs.readFileSync(flags.sanitizedOracleFile, "utf8") : null,
     });
     fs.mkdirSync(path.dirname(file), { recursive: true });
     ensureReviewsIgnored(root);
