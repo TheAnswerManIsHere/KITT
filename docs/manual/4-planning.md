@@ -237,13 +237,40 @@ At approval the plan gets a durable home. After a check that it discloses
 nothing sensitive, the plan file is committed on the feature branch and
 merges with the first increment's pull request; a plan that fails the check
 goes to the private tracking item instead, never staying in a working tree
-alone. The approved plan's intent sections are also quoted verbatim into the
+alone; under the acceptance lock (section 8 below) it merges with the
+acceptance pull request instead. The approved plan's intent sections are also quoted verbatim into the
 implementation pull request (for a plan that failed the check, a sanitized
 copy that says so and points at the private item), together with a line naming the plan file and a
 fingerprint of its exact text at the moment David approved it (chapter 5). The number of exchanges run goes into the
 [harvest-notes comment](./glossary.md#harvest-notes-comment) on the
 workstream issue. If the plan ships in phases, every phase is listed in the
 workstream issue at approval, so none can be forgotten later.
+
+### 8. The acceptance lock: the plan becomes tests before the build
+
+In a repository that has opted in (Overhype.me is the pilot), a
+production-phase plan does not stop at prose. Each "what it should do" and
+"what must not change" line is numbered and assigned to the increment that
+delivers it, and becomes at least one automated test that uses the product
+the way a user would. Those tests land in their own pull request, the
+**acceptance pull request**, which merges before any building starts. From
+then on they are **locked**: the required `Review gate` status (chapter 6)
+fails a build pull request until its increment's tests pass, and fails any
+pull request that weakens, deletes or skips a locked test unless Astra and the
+Fable assessor have both agreed to that exact change (David, 2026-12-18). The
+nickname is **the Shell**, after KITT's molecular bonded shell
+([the Shell](./glossary.md#the-shell)).
+
+The point is who judges "does it do what we agreed". Without the lock, the
+agent that built the feature also decides, after building it, whether it
+matches the plan. With it, that judgement is made before the build, as tests,
+in a pull request with a full review, and the builder cannot quietly move the
+pass mark afterwards. What stays with David is what cannot be observed by a
+test, such as whether a page feels right. That is his in UAT, as before.
+
+The rule is [`planning-contract.md`](../../core/docs/ai-context/planning-contract.md),
+section 9; the reasoning, including the override and Claude's dissent, is in
+[`docs/decisions.md`](../decisions.md).
 
 ### Underneath
 

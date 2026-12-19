@@ -532,6 +532,77 @@ automatic split: section 3 governs, and phases, breadth and universal wording do
 not by themselves require one. Definitions:
 [`working-modes.md`](./working-modes.md#directions-and-plans-are-different-artifacts-david-2026-08-11).
 
+## 9. Locked acceptance tests — the Shell (KITT #370)
+
+**In a repository whose overlay declares *Acceptance lock: enabled***
+(`overlay-declarations.md`), **every production-phase feature's agreed intent
+becomes executable before the build, and out of the builder's ordinary
+reach.** It does not apply to prototype-phase features, bug fixes, display
+fixes, or Trivial, Documentation, sync and registry PRs.
+
+- **The plan numbers its items and assigns each to an increment.** Every
+  Product Intent and Must Not Change line is `PI-n` or `MNC-n` with
+  `[increment k]`, and the plan carries `Acceptance lock: required`
+  (`PLANS.md`). Assess both as part of the plan: an item no test could
+  observe is a concern. Where an item is a matter of taste, the test locks
+  what can be observed, and the judgement stays David's, in UAT.
+- **The acceptance PR merges before any implementation.** It holds the
+  approved plan, one manifest (`.agents/acceptance/<feature>.json`), and at
+  least one test per item that drives the product the way a user would.
+  Each item starts `pending` or `required` according to what the product
+  does today, and the head's results prove it. It runs the full review loop:
+  whether the tests are faithful to the plan is judged there, before
+  anything is built.
+- **Each implementation PR delivers one increment.** It carries
+  `Acceptance: <feature> increment <k>`. It promotes that increment's items
+  to `required`, sets `builtThrough: k`, and merges only when those items'
+  tests, and every earlier increment's, pass.
+- **Once merged, the tests are locked.** Changing, deleting, skipping or
+  unmapping one, or weakening a listed helper or the acceptance fixture,
+  merges only with **both assessors' explicit agreement to that exact
+  change**, posted by `review-proxy.mjs --acceptance-amendment` (David's Q2,
+  2026-12-18, over Claude's recommendation that only he could unlock one;
+  `docs/decisions.md` in KITT). A change to **what an item means** is scope
+  and stays his; the assessors refuse it. No review class and no waiver
+  opens the lock.
+- **A plan revision is admitted before it is built on.** A revised plan
+  David approves gets a revised acceptance PR that maps and tests what
+  changed. Until it merges, a PR citing the new digest fails.
+- **A feature is not complete while any of its items is `pending`**, and its
+  plan-done line waits.
+
+The required `Review gate` status enforces all of this from the default
+branch (`scripts/review-gate.mjs`, using `scripts/acceptance-lock.mjs`). It
+reads the evidence from the head's Build results artifact, never from text
+the PR prints. Evidence must name the lock it tested, so when the lock
+changes on `main`, an open PR merges `main` in and runs Build again. A
+locked-test change that still lands without both agreements is found by the
+after-merge audit, which opens an issue labelled
+`acceptance-lock: unauthorised change`. Like the review gate, the lock
+catches mistakes and outsiders, not a builder set on getting round it.
+
+**The overlay declaration** that switches it on, in the consumer's
+`docs/ai-context/overlay-declarations.md`. The gate reads it from the base
+branch, and a section absent or saying anything but `enabled` leaves the
+lock off:
+
+```markdown
+## Acceptance lock
+
+- Acceptance lock: enabled
+- Product paths: `artifacts/**`, `lib/**`
+- Acceptance fixture: `artifacts/app/e2e/acceptance/fixture.ts`
+- Evidence workflow: `Build`
+- Evidence artifact: `acceptance-results`
+```
+
+The fixture implements the obligation-step rule: a `pending` test is marked
+expected to fail, and must fail inside `test.step("<item id> obligation")`
+and nowhere else. It annotates every test with the lock hash of the tree it
+ran (`acceptance-lock`, from `node scripts/acceptance-lock.mjs hash --ref
+HEAD`). The evidence workflow uploads the Playwright JSON report of every
+invocation under the artifact's name.
+
 ## What this file replaced
 
 This was `plan-review-contract.md`, a contract written in the second person at

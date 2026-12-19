@@ -349,7 +349,8 @@ not the memory.
    the ignored working tree; at approval **the canonical disclosure check runs
    on it** (`workstream-tracking.md`), and a plan that passes is committed
    under `docs/plans/` and pushed that turn, merging with the first
-   increment's PR; one that fails goes to the private path, **never to a
+   increment's PR (under the acceptance lock, with the acceptance PR that
+   precedes it: `planning-contract.md`, section 9); one that fails goes to the private path, **never to a
    working tree alone**. Mechanics: `plan-review-loop`, *Close-out*.
 4. **The scope-of-work gate opens the loop** (a production-phase feature, a
    prototype's first version): before the first push the scope — direction,
@@ -524,7 +525,11 @@ assessor** each read the same findings, agreed intent and revision separately.
   `review-gate: waived by David` and a comment starting `Review gate waived:`
   with the reason, applied by him alone — is a 🛑 ask, **only for assessors that genuinely cannot run**. An exempt
   PR says so on its `Review class:` line (*Two classes and a phase that leave
-  the loop*), which the gate reads to exempt it.
+  the loop*), which the gate reads to exempt it from the rounds.
+- **Where the overlay enables it, the same status carries the acceptance
+  lock** (`planning-contract.md`, section 9): a change to a locked acceptance
+  test fails it without both assessors' agreement to that exact change, and
+  neither the waiver nor an exempt class opens the lock.
 - **The dispatch refuses unless the tree is at the reviewed commit and
   clean.** No clock stops a loop; flip conditions **name an observable**.
 
@@ -639,7 +644,9 @@ security review left Running. A prototype-phase feature's work continues.
 **The sequence. I load the `close-out` skill before every merge**; each step
 binds whether or not it is loaded:
 
-1. **Re-verify live PR state immediately before merging.**
+1. **Re-verify live PR state immediately before merging** — under the
+   acceptance lock, including that the gate's success names `main`'s current
+   lock.
 2. **Squash-merge** — for a display fix, GitHub's auto-merge does it once CI
    is green (or I merge on the CI wake where the repository does not allow
    it), step 1 is read when the merge event arrives, and that event starts

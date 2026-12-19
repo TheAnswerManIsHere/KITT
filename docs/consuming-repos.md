@@ -219,7 +219,7 @@ to worry about strange links."*)
    **Write `docs/ai-context/overlay-declarations.md` as part of this step.** It
    is the one consumer document the payload *dereferences* rather than merely
    links to, and it is the easiest to skip because **nothing complains when it
-   is missing.** The shared rules ask this repo six questions — in
+   is missing.** The shared rules ask this repo seven questions — in
    `agents-core.md` as well as `claude-core.md`, so this binds Codex too — and
    each replaced a hardcoded answer naming one product's modules:
 
@@ -230,6 +230,7 @@ to worry about strange links."*)
    | Which panel is its **reference implementation** for async status | `async-ui-status.md` | An agent re-derives a solved UI instead of copying the working one |
    | Which **shared modules a reviewer should know** | `code-review.md` | Reuse stops being a review criterion, so reimplementation goes unflagged |
    | Which **features are in prototype phase**, each with its regime (`main`, or a `prototype/<feature>` branch once users are downstream), which branch the prototype environment tracks, and the path of its prototype directory holding the questions file and the ledger (*Feature phases*) | `working-modes.md` *The prototype phase, per feature*; the `prototype` skill | Every feature is treated as production phase, so a prototype gets the full loop — an answer that fails toward *more* ceremony |
+   | Whether the **acceptance lock** is enabled, with its product paths, acceptance fixture, evidence workflow and artifact (*Acceptance lock*; the format is in `planning-contract.md`, section 9) | `review-gate.mjs` through `acceptance-lock.mjs`, read from the base branch; `planning-contract.md` section 9; close-out step 1 | The lock is off: no feature's tests are locked, which is the state before a repository opts in. An enabled section missing a field fails every gate run until it is completed, rather than locking less |
    | Which **user tier is the tester tier**, the configuration setting that switches it on, and — declared with it — the CI workflow's `push` trigger on `prototype/**`, since a branch that opens no PR fires no pull-request run (*Tester tier*) | `working-modes.md` *The prototype phase, per feature*; the `prototype` skill | No branch-regime prototype may start: the tier is built through the normal pipeline before the product's first prototype in that regime, so a missing declaration holds it rather than running it with a feedback rail nobody can see; a product with no users needs no tier yet — the second answer that fails toward *more* ceremony |
 
    One payload route is deliberately **not** in that table: `/next` and the
@@ -239,16 +240,19 @@ to worry about strange links."*)
    has to declare. See *the path is a default, not a route*, above.
 
    **All but two of these fail silently** — the feature-phase and tester-tier
-   rows above are the ones that fail toward more ceremony. Every other one degrades into
+   rows above are the ones that fail toward more ceremony. (The acceptance
+   lock's absence is silent by design: it is how a repository that has not
+   opted in reads.) Every other one degrades into
    less ceremony or weaker review, silently, which is why the answers are written *before* the
    first sync rather than when something breaks. And **one document, routed
    from both overlays**, rather than a section in each: two copies are two
    hand-maintained lists of one thing, and this repository exists because that
    shape drifts.
 
-   **A seventh question later gets a new section here, not a new file.** The
+   **A further question later gets a new section here, not a new file.** The
    payload gained the first four one at a time across #62 (the fifth and
-   sixth, the feature-phase and tester-tier rows, arrived with #168), and each was installed
+   sixth, the feature-phase and tester-tier rows, arrived with #168, and the
+   seventh, the acceptance lock, with #370), and each was installed
    separately or not at all — three of the four were not installed until round
    5 caught them. One document with a growing list is the shape that cannot
    repeat that.

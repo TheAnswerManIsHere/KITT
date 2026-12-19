@@ -448,7 +448,10 @@ no link.
    take the digest (below), then `git add -f docs/plans/PLAN_<SLUG>.md` —
    `docs/plans/` ignores drafts, so the add is deliberate — commit, and push
    in the same turn, before any implementation commit. The file merges with
-   the first increment's PR; later increments cite the same file, and an
+   the first increment's PR — or, for a production-phase plan carrying
+   `Acceptance lock: required`, with **the acceptance PR, which opens next
+   and merges before any implementation PR** (`planning-contract.md`,
+   section 9); later increments cite the same file, and an
    amendment David approves is committed the same way, with its new digest
    cited from then on. A branch-regime prototype's plan is committed on its
    `prototype/<feature>` branch. **A plan that fails the check** goes into
@@ -513,7 +516,10 @@ is a different and still useful fact.
 
 **What the line does not establish: that the plan was approved, either way.** It records which
 text the PR claims was approved, so a plan-backed PR cannot silently claim an
-approval it never names; nothing checks it but a reviewer reading it. The real
+approval it never names. Where the acceptance lock is enabled, the review gate
+parses it to find the plan's manifest and checks the digest is one the
+manifest admitted, which still says nothing about approval; elsewhere nothing
+checks it but a reviewer reading it. The real
 boundary is item 3 above — an operating instruction, with nothing mechanical
 gating it.
 

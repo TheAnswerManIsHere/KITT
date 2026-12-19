@@ -41,6 +41,16 @@ skill is the mechanics of each step. The contract governs on any conflict.
 
 1. **Re-verify live PR state immediately before merging** — a fresh
    `pull_request_read`, not cached green. If anything moved, re-work the bar.
+   **Where the acceptance lock is enabled, compare the base lock too**
+   (`planning-contract.md`, section 9): a `Review gate` success ends
+   `lock <7 hex>`, the lock it was decided against. Run
+   `git fetch origin main && node scripts/acceptance-lock.mjs hash` (in
+   KITT, `core/scripts/`); its `lock <7 hex>` must equal the status's. A
+   mismatch, or a status still `pending` after a lock change, holds the
+   merge until the gate has posted against `main`'s current lock: merge
+   `main` in if the gate says the evidence is stale. This binds whoever
+   merges, a display fix's auto-merge excepted, which the after-merge audit
+   covers.
 2. **Squash-merge.** Every merge in this repo, whoever clicks it. A display
    fix's PR is auto-merged when CI is green, or merged on the CI wake where
    the repository does not allow auto-merge (`working-modes.md`, *The display

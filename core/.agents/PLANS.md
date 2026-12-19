@@ -23,7 +23,8 @@
 >
 > **Where an approved plan lives:** committed under `docs/plans/` on its
 > feature branch once the disclosure check passes, merging with the first
-> increment's PR; a draft stays in the working tree, ignored, until
+> increment's PR — or, under the acceptance lock, with the acceptance PR that
+> precedes it; a draft stays in the working tree, ignored, until
 > approval ([`core/claude-core.md`](core/claude-core.md) Planning rule 3).
 >
 > *(Path note: this lives under the repo's existing `.agents/` agent-facing
@@ -159,8 +160,22 @@ What outcome does David want? (If you're unsure of the intent, ask David before
 planning further — don't guess.) State it as what **this increment** makes
 true. The end state belongs in the Direction above, not here.
 
+**In a repository with the acceptance lock enabled, a production-phase plan
+numbers each item and assigns it to the implementation increment that
+delivers it**, and carries the line `Acceptance lock: required` under its
+title. Each item becomes at least one test that drives the product as a user
+would, merged before the build
+([`planning-contract.md`](../docs/ai-context/planning-contract.md), section 9):
+
+```markdown
+- PI-1 [increment 1]: a visitor can share a fact from its page.
+- PI-2 [increment 2]: the shared card shows the fact's text.
+```
+
 ## Must Not Change
 Invariants and out-of-scope behavior — what should explicitly stay the same.
+Numbered `MNC-n [increment k]` under the same rule; an invariant already true
+today is normally assigned increment 1.
 
 ## Settled Decisions
 Decisions already made during the pre-plan conversation, and why (design
@@ -214,7 +229,8 @@ list of assertions. Name the runner commands (see `docs/tests/TESTING.md`).
 
 ## Implementation Steps
 Break into small, ordered steps — the smallest coherent change that satisfies the
-intent.
+intent. Under the acceptance lock the steps start with the acceptance PR, and
+each numbered increment is one implementation PR.
 
 ## Risks and Mitigations
 Technical/product risks and how the implementation reduces them. A risk David

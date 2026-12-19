@@ -34,7 +34,11 @@ The full workflow for building or changing product functionality. In this mode:
    plan-before-implementation rule in
    [`agent-working-rules.md`](./agent-working-rules.md#plan-before-implementation-rule), the only statement of that test, and the template in
    [`../../.agents/PLANS.md`](../../.agents/PLANS.md). Do not start the build on an
-   unapproved non-trivial plan. **A feature David has declared in prototype
+   unapproved non-trivial plan. **Where the overlay enables the acceptance
+   lock, a production-phase plan's items become locked user-driving tests in
+   an acceptance PR that merges before the build**, and each implementation
+   PR delivers one increment of them
+   ([`planning-contract.md`](./planning-contract.md), section 9). **A feature David has declared in prototype
    phase** (*The prototype phase, per feature*, below) keeps this step for its
    **first version** — a short plan, Astra's review, approval the same two ways — and drops
    it for every later version unless he asks for the loop in words; of steps
