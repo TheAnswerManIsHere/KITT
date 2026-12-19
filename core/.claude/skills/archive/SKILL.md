@@ -54,7 +54,7 @@ means *not yet*.
 
 ## Step 1 — The checklist
 
-Each item is a read or an enumeration, each produces one line. Run all eight;
+Each item is a read or an enumeration, each produces one line. Run all nine;
 do not stop at the first hit, since David wants the whole list once.
 
 1. **Unpushed work.** `git status --porcelain` and, for every local branch with
@@ -119,6 +119,11 @@ do not stop at the first hit, since David wants the whole list once.
    to a cold repository-wide search. Either kind is carried into the `uat`
    skill by name, so its named-run and resume rules apply rather than its
    search.
+9. **An acceptance item still `pending`** in a feature this session built
+   under the acceptance lock (its `.agents/acceptance/<feature>.json` on
+   `main`): the feature is not finished (`planning-contract.md`, section 9),
+   so no plan-done line, and *archive* only with the item and its next
+   increment named.
 
 ## Step 2 — The verdict
 

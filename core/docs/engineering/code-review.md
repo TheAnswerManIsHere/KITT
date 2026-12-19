@@ -83,8 +83,9 @@ agreed there is the oracle. (Until 2026-09-25 this was a fenced
 
 **A plan's digest is checkable against the committed plan.** An approved
 plan is committed under `docs/plans/` on its feature branch and merges with
-the first increment's PR — under the acceptance lock, with the acceptance PR
-before it (`claude-core.md` Planning rule 3), so the file the
+the first increment's PR — or, under the acceptance lock, inside the
+acceptance PR, which merges before any increment (`claude-core.md` Planning
+rule 3; `planning-contract.md`, section 9), so the file the
 line names is in the reviewed tree or on `main`: confirm it is *present and
 specific* (a real filename, a full 64-character digest — not "n/a" or
 something vague), recompute `sha256sum` on that file, and flag a mismatch.

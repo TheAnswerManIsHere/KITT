@@ -199,7 +199,8 @@ report it from the issue's labels — never as unlinked or stalled for having
 no PR ([`working-modes.md`](../../../docs/ai-context/working-modes.md#the-prototype-phase-per-feature-david-2026-09-26)).
 
 **Once the implementation PR merges, both matches are closed.** Tell them
-apart by `merged_at` (non-null only for the real implementation PR): among
+apart by `merged_at` (non-null only for a PR that merged: the implementation
+PR, or, under the lock, the acceptance PR below): among
 multiple closed matches prefer the one with a non-null `merged_at`. Under the
 acceptance lock an acceptance PR also merges under the same marker, before
 any increment (`planning-contract.md`, section 9): it is the workstream's

@@ -77,8 +77,9 @@ workstream whose UAT run found it, or nothing when David asked in chat
   is *not* the test by itself — a Tier A fix can be product-visible and
   still ship no UAT section, which is what makes checking for the section
   the right test, not the behavior. **The straight-to-close-out case does not
-  stop at close-out**: with no UAT owed there is nothing left to verify, so
-  in the same pass I finish whatever close-out items remain, set
+  stop at close-out**: with no UAT owed, and no acceptance item of the
+  feature still `pending` (`planning-contract.md`, section 9), there is
+  nothing left to verify, so in the same pass I finish whatever close-out items remain, set
   `stage:done`, and close the issue as completed with a comment naming the
   PR, per
   [`workstream-tracking.md`](../../../docs/ai-context/workstream-tracking.md#closing-an-issue)'s
