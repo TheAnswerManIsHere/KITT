@@ -114,7 +114,7 @@ findings, before anything is written for them.
       answer's family, not by judgement.** Same family as the pin — the alias
       resolves to a different version — is a drift between the pin and the
       alias, which is David's one-line edit. A **different** family rules that
-      out entirely: `fable` cannot resolve to an Opus model, so the platform
+      out entirely: `opus` cannot resolve to a Fable model, so the platform
       served something else, which `model-routing` records as a content refusal.
       The FYI follows that line rather than second-guessing it. And `definition …` never
       means "what ran": definitions are cached, so the file on disk may not be
@@ -168,8 +168,9 @@ findings, before anything is written for them.
       their origin, never paraphrased into my own assertion, and my inference
       from them labelled as mine. There is no separate evidence input.
 
-      A purely technical disagreement that survives is the Fable assessor's to
-      settle, with its reasoning recorded. **Intended behaviour and any accepted
+      A purely technical disagreement that survives is settled Astra's way,
+      with its reasoning recorded (`claude-core.md`, *Shared judgement on a
+      review round*, item 4). **Intended behaviour and any accepted
       user-facing shortfall go to David** as a 🛑 with a push notification —
       where no settled decision already covers them and the question test makes
       them his (`agent-working-rules.md`, *Which question is his*; one it calls

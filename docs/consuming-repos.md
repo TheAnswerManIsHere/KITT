@@ -395,7 +395,7 @@ to worry about strange links."*)
    in on the key.
 
 5. **Fill in `.agents/machinery.json`**, which the sync seeds from a
-   self-documenting template. Three values, all facts about the consumer that
+   self-documenting template. Its values are facts about the consumer that
    KITT cannot know:
 
    ```json
@@ -432,7 +432,7 @@ to worry about strange links."*)
      it on its next sync: the sync adds a tier its `models` block lacks, with
      the template's value, and never touches a tier it already declares.
 
-   **How the Claude tier actually reaches this repository**, since the two
+   **How a Claude tier actually reaches this repository**, since the two
    halves of it arrive by different routes.
 
    The `fable-*` agent definitions are payload: the sync copies them here

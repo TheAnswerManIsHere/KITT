@@ -1238,7 +1238,8 @@ record and its shortfall rule, is in git history at this heading.
 **Who judges.** On a **code** loop (#96, David 2026-09-17) **Astra and a Fable
 assessor advise independently and the builder decides from both**, investigating
 disputed facts itself; a purely technical disagreement that survives is
-settled Astra's way (the Fable assessor's to settle until David moved it on
+settled Astra's way (`claude-core.md`, *Shared judgement on a review round*,
+item 4; the Fable assessor's to settle until David moved it on
 2026-12-21: *"I now want Astra to win in a tie between it and Opus"*), and
 intended behaviour or an accepted user-facing
 shortfall is David's where no settled decision already covers it and the

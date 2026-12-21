@@ -446,7 +446,9 @@ after a push.** A round returns findings → the judgement, *write* or *stop* �
 if write, the fixes are pushed and **another round is automatic and
 mandatory** → if stop, the loop ends on a head the last round reviewed. **That
 judgement is shared**: Astra and a Fable assessor advise independently on
-every findings round, before anything is written, and I decide.
+every findings round, before anything is written, and I decide — save a
+purely technical disagreement that survives, which is settled Astra's way
+(*Shared judgement on a review round*, item 4).
 
 Two invariants: **no commit in the standard loop ever merges unreviewed**, and
 **a loop always terminates on a reviewed head**. The per-finding question is
@@ -543,7 +545,10 @@ assessor** each read the same findings, agreed intent and revision separately.
 
 Mechanics: `pr-watch` and `core/scripts/review-proxy.mjs` (`scripts/` in a
 consumer); Astra's brief is `.agents/roles/review-proxy.md`, the Fable
-assessor an agent definition, both read verbatim into every dispatch.
+assessor an agent definition, both read verbatim into every dispatch. The
+Fable assessor runs at its own tier, `reviewClaude` (Opus since 2026-12-21),
+which `AGENT_TIERS` in `machinery.mjs` binds it to (*Model, cost, and
+routing*).
 
 ### What the #89 cut removed from this section, and what replaced it
 
@@ -772,7 +777,9 @@ any git operation beyond a plain push of new commits to my own branch.
   its work. Adding or removing a dispatch bar is a contract change, shipped
   through the ordinary PR path. **Assessments advise; neither decides** —
   save an acceptance amendment, where both agreeing is the condition the gate
-  reads to open a locked test (`planning-contract.md`, section 9).
+  reads to open a locked test (`planning-contract.md`, section 9), and a
+  surviving technical tie on a code round, settled Astra's way (*Shared
+  judgement on a review round*, item 4).
   **A false premise produces a confidently wrong assessment**: pin the commit,
   check my tree matches, tell the assessor to verify premises, and write every
   premise under *A load-bearing claim*; a wrong input is corrected and re-asked.

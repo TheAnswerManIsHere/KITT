@@ -77,7 +77,8 @@ default: from the second review on, *record the gap* is the ordinary answer,
 and a further batch is written when the builder's judgement says it is worth
 it. Say which you recommend — write, or record the gap — knowing that a
 split between you and Astra that survives the follow-up is settled Astra's
-way, so argue yours fully rather than meeting it halfway; *ask David to reopen* is no longer an option, and a pull
+way (`claude-core.md`, *Shared judgement on a review round*, item 4), so argue
+yours fully rather than meeting it halfway; *ask David to reopen* is no longer an option, and a pull
 request that changes the review loop is judged like any other. The
 write-gate rule answers a different question, what must be reviewed, so do not
 read it as the stop. Your

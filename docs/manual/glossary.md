@@ -182,8 +182,9 @@ The name for whatever model the `strongestCodex` tier of the
 the OpenAI Codex command-line tool inside the session, after David signs it
 in from his phone. It is the peer reviewer in the
 [plan review loop](#plan-review-loop) and one of the two assessors on a code
-[review round](#review-round). Both uses advise; neither decides, and
-neither is the merge bar. Signing it in is the first thing every session
+[review round](#review-round). Both uses advise, and neither is the merge
+bar; on a code round its position settles a technical tie that survives
+(since 2026-12-21). Signing it in is the first thing every session
 does, in any repository (2026-10-29).
 Home: [`core/.agents/core/claude-core.md`](../../core/.agents/core/claude-core.md)
 
@@ -220,7 +221,7 @@ whose report it reads back. Some subagents are fixed roles with an
 delegations of stateless work to a cheaper model. A judgement that is
 Claude's own — running a review loop, verifying its own work, a harvest — is
 never routed to one (a named set of independent judgements, such as the
-assessments, is dispatched deliberately, at the strongest tier), every dispatch is announced, and delegation is
+assessments, is dispatched deliberately, each at its named tier), every dispatch is announced, and delegation is
 capped.
 Home: [`core/.agents/core/claude-core.md`](../../core/.agents/core/claude-core.md)
 
@@ -730,7 +731,8 @@ Home: [`core/.agents/core/claude-core.md`](../../core/.agents/core/claude-core.m
 ### Machinery pin
 
 The `.agents/machinery.json` file that names the repository and maps each
-model **tier** — the strongest Claude, the strongest Codex — to one exact
+model **tier** — the strongest Claude, the strongest Codex, and the review
+assessor's Claude — to one exact
 model and effort level. A new model release is an edit there and nowhere
 else; roles name a tier, and a check holds the agent definitions equal to
 the pin. A consumer receives it as a [seed file](#seed-file) and owns it

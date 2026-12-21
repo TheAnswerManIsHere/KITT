@@ -30,8 +30,8 @@ So this part of KITT answers four questions:
 1. **Which model is the session itself on?** That depends on whether the work
    is thinking or building.
 2. **Which model runs a judgement that is handed off?** For the named ones,
-   the strongest available, from one pinned place; any other is sized to its
-   work.
+   the tier named for each — the strongest available, save the code-review
+   assessor on Opus — from one pinned place; any other is sized to its work.
 3. **What work may be handed down to a cheaper model, and what never may?**
    The dividing line is state, not difficulty.
 4. **What does a review loop cost, and who sees the bill?** Claude states it,
@@ -103,7 +103,7 @@ These are what it covers today:
   have enough intelligence."* Astra, on the strongest Codex model, now settles
   a technical tie on a code round.
 - **The [build report](./glossary.md#build-report)** that explains a finished
-  unit of work to David, on the same Claude tier.
+  unit of work to David, on the strongest Claude tier (Fable).
 - **`/next`'s judgement steps** — whether a severe bug preempts the queue,
   whether two lanes are truly independent, and what to build when the queue is
   empty (chapter 10).
@@ -277,12 +277,14 @@ undercount: this session's proxy total was ≈$18 while the harness reports $53
   the Fable roles existed they declared no model, and when the dispatch
   forgot its argument they ran as whatever session launched them — measured
   over seven consecutive rounds on one pull request. The second assessor
-  exists to be a *different* model from the one that wrote the code, so that
-  was the design failing while reporting success. A check now holds the
+  was meant to be a *different* model from the one that wrote the code, so that
+  was the design failing while reporting success. (Since 2026-12-21 it runs on
+  Opus by David's choice — a model somebody chose, which is what the check
+  protects.) A check now holds the
   declarations to the pin, because an instruction that has to be remembered
   is one the repository has watched fail.
-- **The pin is a tier, not a version,** so for the four roles that read it
-  the instruction "use the strongest possible model" survives the next model release as a
+- **The pin is a tier, not a version,** so for the roles that read it the
+  instruction "use this tier's model" survives the next model release as a
   one-line edit.
 - **Disclosed rather than observed, by David's choice.** Reading the serving
   model independently is possible; David ruled it not worth building, since

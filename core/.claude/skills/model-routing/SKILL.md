@@ -120,8 +120,10 @@ is **state**, not difficulty:
   conclusions, not the presence of a worker. The #89 cut removed that agent, and
   #96 did not rebuild it: what dispatches now is two assessments that advise,
   neither of which decides, so the dispatched thing is a reading rather than a
-  ruling (the one exception is an acceptance amendment, where both agreeing
-  opens a locked test: `planning-contract.md`, section 9). The reasoning is recorded here so the *watching* half isn't
+  ruling (the exceptions are an acceptance amendment, where both agreeing
+  opens a locked test: `planning-contract.md`, section 9; and, since
+  2026-12-21, a technical tie that survives a code round, which is settled
+  Astra's way: `claude-core.md`, *Shared judgement on a review round*, item 4). The reasoning is recorded here so the *watching* half isn't
   re-proposed as an obvious optimization meanwhile.
 - **Announce every dispatch, in both directions.** The announce-don't-sneak
   rule was written for expensive escalations; it applies just as much to a
@@ -257,8 +259,8 @@ Two facts that decide how we use it today:
   `modelUsage` keys. This replaces a note that it showed as a dimmed
   `Fable 5 (temporarily unavailable)` row pending a rollout. **Nothing here
   configures it**: the advisor is David's setting, like `/model`, and no rule
-  in this payload routes a judgement through it — the named strongest-tier
-  judgements below dispatch as subagents.
+  in this payload routes a judgement through it — the named judgements below
+  dispatch as subagents.
 - **`Sonnet main + Opus advisor` is retired — the configuration no longer
   exists (2026-08-15).** It used to be the live automation for the tier
   table's *Debugging new features* row: Sonnet handling routine work and
@@ -271,7 +273,7 @@ Two facts that decide how we use it today:
   A Fable advisor is a different question, and the bullet above is where it
   stands.
 
-### The named judgements run on the strongest available model (David, 2026-08-17, narrowed 2026-10-04; mechanism updated 2026-09-06)
+### The named judgements run at their named tier (David, 2026-08-17, narrowed 2026-10-04 and 2026-12-21; mechanism updated 2026-09-06)
 
 **The judgements named in `claude-core.md`, *Model, cost, and routing*,
 dispatch at their named tier, with no tier judgement at the dispatch site** —
@@ -286,7 +288,8 @@ one named judgement off the strongest tier on purpose**: the code-review
 assessor runs on Opus (*"Fable uses 2x tokens but I don't think gives us
 enough lift to justify it. We're using the strongest Astra model so I'm
 confident that we have enough intelligence"*, KITT #375), and Astra now
-settles a surviving technical tie on a code round. Every other named
+settles a surviving technical tie on a code round (`claude-core.md`, *Shared
+judgement on a review round*, item 4). Every other named
 judgement keeps the strongest tier.
 
 **The tier is named in one place: `.agents/machinery.json`'s `models` block** —
@@ -419,21 +422,25 @@ they looked, which is a self-assessment of exactly the kind the structural
 triggers exist to eliminate. A decline that resolves a thread nothing
 downstream catches is not obviously cheaper than a stop decision, and
 deciding which deserves the stronger model is one more judgement made by the
-context that is already suspect. Naming the judgements that go to the
-strongest tier, once and in the core, removes the question from the dispatch
-site (every judgement went there from 2026-08-17 until David narrowed it on
+context that is already suspect. Naming the judgements and the tier each goes
+to, once and in the core, removes the question from the dispatch site (every judgement went there from 2026-08-17 until David narrowed it on
 2026-10-04).
 
 The cost note that justified the split still holds and now argues the other
 way: judgement moments are perhaps 2% of a loop's tokens and carry all of its
 consequence, so paying the Fable premium (the ratio is in
 [`token-pricing.md`](../../../docs/ai-context/token-pricing.md)) on 2% is cheap
-for the thing the whole apparatus exists to get right.
+for the thing the whole apparatus exists to get right. **David weighed it
+differently for the code-review assessor on 2026-12-21** — the premium was not
+buying enough lift beside the strongest Astra — so that one judgement runs on
+Opus, and this argument now covers the rest of the named list.
 
 **Two properties, not one.** The triggers were always about an *independent
 challenge from a context that did not produce the conclusion*, and that is
-still the load-bearing property — a same-tier subagent supplies it. Fable now
-adds the second: the strongest available reader. Neither substitutes for the
+still the load-bearing property — a same-tier subagent supplies it. The
+strongest available reader is the second, and the named judgements other than
+the code-review assessor get it; on a code round Astra supplies it, and holds
+the tie-break. Neither substitutes for the
 other, so a dispatch that reuses my own reasoning is not rescued by being on
 Fable.
 
@@ -451,7 +458,7 @@ self-refereeing the #541 review deleted (Codex, #543 round 3) — a round is
 covered by the two assessments, not by more dispatches.
 
 What survives from those sections, because it is about dispatch hygiene rather
-than dispatch law: announce every dispatch out loud (the assessors' tier
+than dispatch law: announce every dispatch out loud (a Fable-tier role
 spends well above Opus); a dispatch that reuses my own reasoning is not rescued
 by the tier; and the assessments run on the round's findings before anything is
 written for them, so a decline can still prevent unnecessary fix work.
