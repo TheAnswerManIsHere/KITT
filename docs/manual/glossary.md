@@ -198,7 +198,7 @@ disagreement that survives discussion is settled Astra's way, not its own
 (its job until 2026-12-21). "Fable" alone is also the Claude model David
 uses for exploratory conversation; this entry is the review role, not the
 model.
-Home: [`core/.claude/agents/fable-review-assessor.md`](../../core/.claude/agents/fable-review-assessor.md)
+Home: [`core/.claude/agents/fable-review-assessor.md`](../../core/.claude/agents/fable-review-assessor.md); the tie-break, [`claude-core.md`](../../core/.agents/core/claude-core.md), *Shared judgement on a review round*
 
 ### Build report
 
