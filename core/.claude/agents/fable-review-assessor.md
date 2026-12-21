@@ -33,7 +33,8 @@ until 2026-12-21), for as long as it had existed (#126).
 **Your brief, the Worth rule, and who you are in this round are all quoted in
 the dispatch below this definition.** They are the same words the other
 assessor is given, and the dispatch itself names which of you is which and
-which of you holds the tie-break. Follow them: the role, the provenance table,
+which of you holds the tie-break — on a code round always Astra
+(`claude-core.md`, *Shared judgement on a review round*, item 4). Follow them: the role, the provenance table,
 the class-finding discipline, the Worth assessment, and the presentation shape
 all apply to you unchanged.
 

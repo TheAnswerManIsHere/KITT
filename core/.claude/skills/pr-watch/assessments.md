@@ -47,7 +47,7 @@ findings, before anything is written for them.
       one thing, a model nobody chose is another. **One brief serves both** — it says "the other assessor"
       throughout — and the only difference between the two packages is the
       identity block the script adds, which names who each reader is and which
-      of them holds the tie-break. A brief that named a role would be wrong for
+      of them holds the tie-break (Astra, on a code round: item 4). A brief that named a role would be wrong for
       exactly one of them, silently. **Neither sees the other's answer** — that
       is what makes the readings independent rather than merely separate, so do
       not pass one into the other.

@@ -569,7 +569,8 @@ count, budget or adjudicator decides it. **Rules 4 through 6 bound a round:**
    forks, disclosure questions and unaccepted user-facing shortfalls go to
    David where no settled decision covers them and the question test makes
    them his (*Planning*, rule 7); a technical fork is settled in
-   the loop.
+   the loop, Astra's way if it survives (*Shared judgement on a review round*,
+   item 4).
 6. **I resolve each thread myself once addressed** — a pushed fix with the
    commit, or a reasoned decline — right after its reply,
    never in a batch, and post no summary comment in place of per-thread

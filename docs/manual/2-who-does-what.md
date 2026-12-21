@@ -269,7 +269,7 @@ No agent agreement substitutes for David on any of these:
   correction told a judge to decline most findings — the same quota facing the
   other way. Two independent assessments, with Claude deciding and no target
   rate either way, replaced both.
-- **Neither assessment commands, so no phrase in one can authorise work.**
+- **Neither assessment commands, so no phrase in one can authorise work** — the one thing an assessment settles is a technical tie that survives a code round, which goes Astra's way (`claude-core.md`, *Shared judgement on a review round*, item 4).
   Claude states what happens next explicitly. An earlier design let an
   external adjudicator's verdict decide; it went in the large simplification
   of September 2026 (the [#89 cut](./glossary.md#the-89-cut)), and the shared
