@@ -75,7 +75,7 @@ other payload file. Each set has its own test suite, and both suites run in CI.
   top-level field Claude Code would not recognise (see *Settings files*,
   below).
 - **`check-agent-models.mjs`** holds each Fable role's declared model and
-  effort, and the seed a new product's configuration is created from, equal to
+  effort to the tier its role is bound to, and the seed a new product's configuration is created from, equal to
   the [machinery pin](./glossary.md#machinery-pin), and can rewrite them from
   it. Chapter 11 explains why the declaration exists.
 
@@ -209,8 +209,8 @@ sit in those comments now lives in `CLAUDE.md` and in
 
 ### The machinery configuration
 
-Each product's `.agents/machinery.json` names the repository and the two model
-tiers. It is seeded from a self-documenting template whose placeholder
+Each product's `.agents/machinery.json` names the repository and its model
+tiers (three since 2026-12-21). It is seeded from a self-documenting template whose placeholder
 repository name is **refused by name** the moment any script reads it — an
 unedited template fails loudly instead of quietly binding to a repository that
 does not exist.
