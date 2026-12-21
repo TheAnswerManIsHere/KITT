@@ -133,8 +133,9 @@ judgement alone, which is exactly what the two assessments replace.
 - **The assessments advise; Claude decides** from the two, after checking any
   disputed facts itself.
 - **A purely technical disagreement that survives investigation** is settled
-  by the Fable assessor, with its reasoning recorded. Unanimity is not
-  required.
+  Astra's way — against the Fable assessor or against Claude — with its
+  reasoning recorded (the Fable assessor's until David moved it on
+  2026-12-21). Unanimity is not required.
 - **Intended behaviour, and any shortfall David or a user would feel, are
   David's** — as are product forks and disclosure questions — **unless a
   decision he has already made covers the consequence.** Then it is not

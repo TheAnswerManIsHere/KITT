@@ -16,7 +16,7 @@ import path from "node:path";
 
 import { findings, fix, main, splitFrontmatter, agentDefinitions, SEED_FILE, REPO_ROOT } from "../check-agent-models.mjs";
 
-const PIN = { strongestClaude: { id: "claude-fable-5-1", effort: "xhigh" }, strongestCodex: { id: "gpt-6-astra", effort: "xhigh" } };
+const PIN = { strongestClaude: { id: "claude-fable-5-1", effort: "xhigh" }, strongestCodex: { id: "gpt-6-astra", effort: "xhigh" }, reviewClaude: { id: "claude-opus-5-1", effort: "high" } };
 
 let roots = 0;
 const io = (root, models = PIN) => ({ root: `${root}#${(roots += 1)}`, read: () => JSON.stringify({ repo: "Owner/Name", models }) });
@@ -24,7 +24,7 @@ const io = (root, models = PIN) => ({ root: `${root}#${(roots += 1)}`, read: () 
 const SEED = {
   _README: "Seeded once by the KITT sync, then owned by this repository.",
   repo: "OWNER/REPO",
-  models: { strongestClaude: { id: "claude-fable-5-1", effort: "xhigh" }, strongestCodex: { id: "gpt-6-astra", effort: "xhigh" } },
+  models: { strongestClaude: { id: "claude-fable-5-1", effort: "xhigh" }, strongestCodex: { id: "gpt-6-astra", effort: "xhigh" }, reviewClaude: { id: "claude-opus-5-1", effort: "high" } },
   _models: "Explanatory prose that must survive a rewrite.",
 };
 
@@ -46,7 +46,7 @@ const def = (name, extra = "", body = "\n<!-- a comment -->\n\n# Heading\n\nPros
   ["---", `name: ${name}`, 'description: "A role."', "tools: Read", ...(extra ? [extra] : []), "---", body].join("\n");
 
 test("an absent model declaration is a finding, and it says what the absence costs", () => {
-  const root = fixtureRoot({ "fable-x.md": def("fable-x", "effort: xhigh") });
+  const root = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "effort: xhigh") });
   const out = findings(root, io(root));
   assert.equal(out.length, 1);
   assert.match(out[0], /frontmatter `model:` is absent/);
@@ -61,7 +61,7 @@ test("an absent effort declaration names ITS consequence, which is not the model
   // dispatch argument and bites only when that is forgotten, while a missing
   // effort bites every time -- the Agent tool has no effort argument at all,
   // so frontmatter is the only route there is.
-  const root = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-fable-5-1") });
+  const root = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1") });
   const out = findings(root, io(root));
   assert.equal(out.length, 1);
   assert.match(out[0], /ONLY route for effort/);
@@ -69,7 +69,7 @@ test("an absent effort declaration names ITS consequence, which is not the model
 });
 
 test("a declaration that disagrees with the pin is a finding", () => {
-  const root = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-opus-5\neffort: low") });
+  const root = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-opus-5\neffort: low") });
   const out = findings(root, io(root));
   assert.equal(out.length, 2);
   assert.match(out.join("\n"), /is "claude-opus-5", but .agents\/machinery.json pins/);
@@ -80,7 +80,7 @@ test("a role that is not named for a model is left alone", () => {
   // adversarial-modeler and semgrep-scanner are workers, not judgements: they
   // are deliberately unpinned, and a check that demanded a tier from them
   // would be refusing correct files.
-  const root = fixtureRoot({ "semgrep-scanner.md": def("semgrep-scanner"), "fable-x.md": def("fable-x", "model: claude-fable-5-1\neffort: xhigh") });
+  const root = fixtureRoot({ "semgrep-scanner.md": def("semgrep-scanner"), "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh") });
   assert.deepEqual(findings(root, io(root)), []);
 });
 
@@ -88,38 +88,38 @@ test("a definition whose frontmatter cannot be read is refused, never passed", (
   // The worst available failure is a control reporting success having
   // evaluated nothing (#11, #16, #59). A file this cannot parse is a file
   // whose model it cannot check, so it says so instead of returning clean.
-  for (const bad of ["no frontmatter at all\n", "---\nname: fable-x\nnever closed\n"]) {
-    const root = fixtureRoot({ "fable-x.md": bad });
+  for (const bad of ["no frontmatter at all\n", "---\nname: fable-build-report\nnever closed\n"]) {
+    const root = fixtureRoot({ "fable-build-report.md": bad });
     assert.match(findings(root, io(root)).join("\n"), /no readable frontmatter block/);
   }
 });
 
 test("--fix rewrites the declarations from the pin and changes nothing else", () => {
-  const root = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-opus-5") });
-  const before = fs.readFileSync(path.join(root, "core", ".claude", "agents", "fable-x.md"), "utf8");
+  const root = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-opus-5") });
+  const before = fs.readFileSync(path.join(root, "core", ".claude", "agents", "fable-build-report.md"), "utf8");
   const changed = fix(root, io(root));
 
-  assert.deepEqual(changed, ["core/.claude/agents/fable-x.md"]);
+  assert.deepEqual(changed, ["core/.claude/agents/fable-build-report.md"]);
   assert.deepEqual(findings(root, io(root)), []);
 
-  const after = fs.readFileSync(path.join(root, "core", ".claude", "agents", "fable-x.md"), "utf8");
+  const after = fs.readFileSync(path.join(root, "core", ".claude", "agents", "fable-build-report.md"), "utf8");
   const parts = splitFrontmatter(after);
   assert.equal(parts.body.join("\n"), splitFrontmatter(before).body.join("\n"), "the body was touched");
   // An existing key is replaced where it sits; a missing one is appended. The
   // file keeps its own key order either way.
-  assert.deepEqual(parts.head, ["name: fable-x", 'description: "A role."', "tools: Read", "model: claude-fable-5-1", "effort: xhigh"]);
+  assert.deepEqual(parts.head, ["name: fable-build-report", 'description: "A role."', "tools: Read", "model: claude-fable-5-1", "effort: xhigh"]);
 });
 
 test("--fix is a no-op on a tree that already agrees", () => {
-  const root = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-fable-5-1\neffort: xhigh") });
-  const file = path.join(root, "core", ".claude", "agents", "fable-x.md");
+  const root = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh") });
+  const file = path.join(root, "core", ".claude", "agents", "fable-build-report.md");
   const before = fs.readFileSync(file, "utf8");
   assert.deepEqual(fix(root, io(root)), []);
   assert.equal(fs.readFileSync(file, "utf8"), before);
 });
 
 test("main exits 1 on drift, 0 once fixed, and 2 on a pin it cannot resolve", () => {
-  const root = fixtureRoot({ "fable-x.md": def("fable-x") });
+  const root = fixtureRoot({ "fable-build-report.md": def("fable-build-report") });
   let logged = "";
   const log = (m) => (logged += `${m}\n`);
 
@@ -158,9 +158,9 @@ test("a seed that disagrees with the pin is a finding, naming what it costs a fr
   // a bump gets the old value in its own pin, its dispatch argument outranks
   // the freshly synced frontmatter, and the header and the role's own line
   // then AGREE -- on the wrong model. Nothing fires.
-  const root = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-fable-5-1\neffort: xhigh") }, {
+  const root = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh") }, {
     ...SEED,
-    models: { strongestClaude: { id: "claude-fable-5-0", effort: "high" }, strongestCodex: SEED.models.strongestCodex },
+    models: { strongestClaude: { id: "claude-fable-5-0", effort: "high" }, strongestCodex: SEED.models.strongestCodex, reviewClaude: SEED.models.reviewClaude },
   });
   const out = findings(root, io(root));
   assert.equal(out.length, 2, out.join("\n"));
@@ -173,17 +173,17 @@ test("both tiers are held, not just the Claude one", () => {
   // The definitions only carry strongestClaude, so the definition loop checks
   // only that. The seed carries both and the drift mechanism is identical, so
   // checking one would leave half the seed silently stale.
-  const root = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-fable-5-1\neffort: xhigh") }, {
+  const root = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh") }, {
     ...SEED,
-    models: { strongestClaude: SEED.models.strongestClaude, strongestCodex: { id: "gpt-5.5", effort: "xhigh" } },
+    models: { strongestClaude: SEED.models.strongestClaude, strongestCodex: { id: "gpt-5.5", effort: "xhigh" }, reviewClaude: SEED.models.reviewClaude },
   });
   assert.match(findings(root, io(root)).join("\n"), /models\.strongestCodex\.id is "gpt-5\.5"/);
 });
 
 test("--fix rewrites the seed's pinned values and leaves every other key untouched", () => {
-  const root = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-fable-5-1\neffort: xhigh") }, {
+  const root = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh") }, {
     ...SEED,
-    models: { strongestClaude: { id: "claude-fable-5-0", effort: "high" }, strongestCodex: SEED.models.strongestCodex },
+    models: { strongestClaude: { id: "claude-fable-5-0", effort: "high" }, strongestCodex: SEED.models.strongestCodex, reviewClaude: SEED.models.reviewClaude },
   });
   const changed = fix(root, io(root));
 
@@ -202,14 +202,14 @@ test("--fix rewrites the seed's pinned values and leaves every other key untouch
 });
 
 test("a seed that cannot be read is a finding, never a silent pass", () => {
-  const missing = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-fable-5-1\neffort: xhigh") }, null);
+  const missing = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh") }, null);
   assert.match(findings(missing, io(missing)).join("\n"), /missing, so a fresh consumer has nothing to be seeded from/);
 
-  const broken = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-fable-5-1\neffort: xhigh") });
+  const broken = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh") });
   fs.writeFileSync(path.join(broken, SEED_FILE), "{ not json");
   assert.match(findings(broken, io(broken)).join("\n"), /could not be read as JSON/);
 
-  const noModels = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-fable-5-1\neffort: xhigh") }, { repo: "OWNER/REPO" });
+  const noModels = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh") }, { repo: "OWNER/REPO" });
   assert.match(findings(noModels, io(noModels)).join("\n"), /declares no "models" block/);
 });
 
@@ -222,7 +222,7 @@ test("--fix rebuilds missing structure, because it is advertised as the way out 
     { ...SEED, models: {} }, // both tiers deleted
     { _README: SEED._README, repo: "OWNER/REPO", _models: SEED._models }, // the block deleted
   ]) {
-    const root = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-fable-5-1\neffort: xhigh") }, seed);
+    const root = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh") }, seed);
     assert.notDeepEqual(findings(root, io(root)), [], "the check did not detect the missing structure");
 
     fix(root, io(root));
@@ -247,11 +247,11 @@ test("a seed file that is absent or unparseable is still not invented", () => {
   // The one shape --fix genuinely cannot repair, kept as a stated limit rather
   // than guessed at: there is no parse to rewrite through and no prose to
   // preserve, so reconstructing one would invent a file nobody wrote.
-  const missing = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-fable-5-1\neffort: xhigh") }, null);
+  const missing = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh") }, null);
   assert.deepEqual(fix(missing, io(missing)), []);
   assert.match(findings(missing, io(missing)).join("\n"), /missing, so a fresh consumer has nothing/);
 
-  const broken = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-fable-5-1\neffort: xhigh") });
+  const broken = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh") });
   fs.writeFileSync(path.join(broken, SEED_FILE), "{ not json");
   assert.deepEqual(fix(broken, io(broken)), []);
   assert.equal(fs.readFileSync(path.join(broken, SEED_FILE), "utf8"), "{ not json");
@@ -263,9 +263,9 @@ test("a CRLF definition reads identically to an LF one, so a pinned role is neve
   // the fields still carrying \r, `name` reads null — and findings() selects
   // roles by name.startsWith(PINNED_PREFIX), so the role would be SKIPPED and
   // the check would pass having checked nothing.
-  const lf = def("fable-x", "model: claude-opus-5\neffort: low");
-  const crlf = fixtureRoot({ "fable-x.md": lf.replace(/\n/g, "\r\n") });
-  const plain = fixtureRoot({ "fable-x.md": lf });
+  const lf = def("fable-build-report", "model: claude-opus-5\neffort: low");
+  const crlf = fixtureRoot({ "fable-build-report.md": lf.replace(/\n/g, "\r\n") });
+  const plain = fixtureRoot({ "fable-build-report.md": lf });
 
   const strip = (out) => out.map((line) => line.replace(/^core\/[^:]+:/, ""));
   assert.deepEqual(strip(findings(crlf, io(crlf))), strip(findings(plain, io(plain))));
@@ -286,7 +286,7 @@ test("--fix never claims a rewrite it did not perform", () => {
   // The verdict was never wrong — exit 1, finding printed — but a checker
   // whose purpose is holding declarations true is the last place to keep a
   // known false one.
-  const root = fixtureRoot({ "fable-x.md": def("fable-x", "model: claude-fable-5-1\neffort: xhigh") });
+  const root = fixtureRoot({ "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh") });
   const seedPath = path.join(root, SEED_FILE);
   fs.writeFileSync(seedPath, "[]\n");
 
@@ -298,4 +298,35 @@ test("--fix never claims a rewrite it did not perform", () => {
   assert.match(logged, /declares no "models" block/, "the finding must still print");
   assert.equal(fs.readFileSync(seedPath, "utf8"), "[]\n", "the file was touched after all");
   assert.deepEqual(fix(root, io(root)), []);
+});
+
+test("each role is held to ITS OWN tier, so the assessor and the build report can run on different models", () => {
+  // KITT #375: the code-review assessor moved to Opus while the build report
+  // stayed on Fable. One tier for every `fable-` role could not say that, and
+  // a check that held both to `strongestClaude` would have refused the move or,
+  // worse, `--fix` would have undone it.
+  const root = fixtureRoot({
+    "fable-build-report.md": def("fable-build-report", "model: claude-fable-5-1\neffort: xhigh"),
+    "fable-review-assessor.md": def("fable-review-assessor", "model: claude-fable-5-1\neffort: xhigh"),
+  });
+  const out = findings(root, io(root));
+  assert.equal(out.length, 2, out.join("\n"));
+  assert.match(out.join("\n"), /fable-review-assessor\.md: frontmatter `model:` is "claude-fable-5-1", but .agents\/machinery.json pins models\.reviewClaude\.id to "claude-opus-5-1"/);
+  assert.match(out.join("\n"), /models\.reviewClaude\.effort to "high"/);
+  assert.doesNotMatch(out.join("\n"), /fable-build-report/);
+
+  fix(root, io(root));
+  assert.deepEqual(findings(root, io(root)), []);
+  const head = (name) => splitFrontmatter(fs.readFileSync(path.join(root, "core", ".claude", "agents", name), "utf8")).head;
+  assert.ok(head("fable-review-assessor.md").includes("model: claude-opus-5-1"));
+  assert.ok(head("fable-build-report.md").includes("model: claude-fable-5-1"));
+});
+
+test("a model-named role bound to no tier is a finding, and --fix does not guess one", () => {
+  const root = fixtureRoot({ "fable-unbound.md": def("fable-unbound", "model: claude-fable-5-1\neffort: xhigh") });
+  const out = findings(root, io(root));
+  assert.equal(out.length, 1, out.join("\n"));
+  assert.match(out[0], /bound to no tier in AGENT_TIERS/);
+  assert.deepEqual(fix(root, io(root)), []);
+  assert.equal(findings(root, io(root)).length, 1);
 });

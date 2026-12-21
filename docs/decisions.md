@@ -732,3 +732,64 @@ gate's stale-evidence failure by merging `main` into a branch.
 **How to undo it.** Remove the *Acceptance lock* section from a consumer's
 overlay and the lock is off there at once; reverting this entry's PR removes
 it everywhere.
+
+## The code-review assessor runs on Opus, and Astra wins a technical tie (2026-12-21, KITT #375)
+
+**David's direction.** *"We should swap Fable for Opus on the code review
+rounds. I want to keep Fable on the planning round but the code review should
+go to Opus. Fable uses 2x tokens but I don't think gives us enough lift to
+justify it. We're using the strongest Astra model so I'm confident that we
+have enough intelligence."* Then, the same day: *"I want one more change to
+the rules. I now want Astra to win in a tie between it and Opus."*
+
+**What it is now.**
+- A third tier, `reviewClaude`, pinned to `claude-opus-5-5` at `high` in
+  `.agents/machinery.json` and the seed. `AGENT_TIERS` in
+  `core/scripts/machinery.mjs` binds each Claude role to its tier:
+  `fable-review-assessor` → `reviewClaude`, `fable-build-report` →
+  `strongestClaude` (Fable 5.2, unchanged). The dispatch
+  (`subagentModel`), the render header (`review-proxy.mjs --render`) and
+  `check-agent-models.mjs` all read the binding from there, and a `fable-`
+  role bound to no tier is a finding.
+- **On a code round, a purely technical disagreement that survives is settled
+  Astra's way** — against the assessor or against the builder (`claude-core.md`,
+  *Shared judgement on a review round*, item 4). It was the Fable assessor's.
+  The planning loop's tie-break is unchanged: the plan's holder settles it.
+- The sync adds a tier a consumer's `models` block lacks (`absentTiers` in
+  `scripts/sync.mjs`). Without that every existing consumer would refuse its
+  next assessor render at `modelTier()`. A tier the consumer already declares
+  is never touched.
+- Planning is untouched: it dispatches no Fable role, and the main loop's
+  model is David's `/model`.
+
+**Choices I made on my recommendation.**
+- **`high`, not the old `medium`.** The 2026-12-18 replay above measured Opus
+  at `medium` matching the original Fable on only 17 of 25 findings. `high`
+  is the cheapest step that does not repeat a setting measured short. Undo:
+  one value in each pin, then `check-agent-models.mjs --fix`.
+- **The role keeps its name.** `fable-review-assessor` now runs on Opus.
+  Renaming it is a sweep of every place the name appears, and would hide this
+  model move inside that sweep. It is left for its own change.
+
+**The caveat, recorded rather than reopened.** The builder runs on Opus, so
+the assessor is now the builder's own model judging the builder's choices.
+Independence across vendors survives (Astra is Codex), but independence from
+the builder's model does not. Two things bound it:
+- the assessor's fresh context, which its definition now names as its only
+  independence;
+- David's second direction, which moves the tie-break off the Opus assessor
+  to Astra, so the model that shares the builder's blind spots no longer
+  decides a dispute.
+
+What `/maintenance` can watch: Opus assessments that never disagree with the
+builder where Astra does.
+
+**The 2026-12-18 evidence, brought once.** That replay is why the earlier
+entry said *"the second assessor stays Fable"*: Opus at `medium` declined, on
+two product rounds, findings that every other assessment fixed. David's
+direction supersedes that conclusion. The measurement stands, and Astra
+winning a tie is the part of this change that answers it.
+
+**How to undo it.** Revert this entry's commit. A consumer keeps the
+`reviewClaude` tier the sync gave it. Pointing that tier at a Fable id moves
+its assessor back.

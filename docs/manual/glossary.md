@@ -182,21 +182,23 @@ The name for whatever model the `strongestCodex` tier of the
 the OpenAI Codex command-line tool inside the session, after David signs it
 in from his phone. It is the peer reviewer in the
 [plan review loop](#plan-review-loop) and one of the two assessors on a code
-[review round](#review-round). Both uses advise; neither decides, and
-neither is the merge bar. Signing it in is the first thing every session
+[review round](#review-round). Both uses advise, and neither is the merge
+bar; on a code round its position settles a technical tie that survives
+(since 2026-12-21). Signing it in is the first thing every session
 does, in any repository (2026-10-29).
 Home: [`core/.agents/core/claude-core.md`](../../core/.agents/core/claude-core.md)
 
 ### Fable assessor
 
 The second independent assessment of a code review round, beside Astra's: a
-Claude subagent running at the strongest Claude tier, reading the same
-findings, intent and revision without seeing Astra's view. It advises like
-Astra, with one extra job — a purely technical disagreement that survives
-discussion is its to settle. "Fable" alone is also the Claude model David
+Claude subagent running on Opus (the `reviewClaude` tier, since 2026-12-21;
+the name predates the move), reading the same findings, intent and revision
+without seeing Astra's view. It advises like Astra; a purely technical
+disagreement that survives discussion is settled Astra's way, not its own
+(its job until 2026-12-21). "Fable" alone is also the Claude model David
 uses for exploratory conversation; this entry is the review role, not the
 model.
-Home: [`core/.claude/agents/fable-review-assessor.md`](../../core/.claude/agents/fable-review-assessor.md)
+Home: [`core/.claude/agents/fable-review-assessor.md`](../../core/.claude/agents/fable-review-assessor.md); the tie-break, [`claude-core.md`](../../core/.agents/core/claude-core.md), *Shared judgement on a review round*
 
 ### Build report
 
@@ -219,7 +221,7 @@ whose report it reads back. Some subagents are fixed roles with an
 delegations of stateless work to a cheaper model. A judgement that is
 Claude's own — running a review loop, verifying its own work, a harvest — is
 never routed to one (a named set of independent judgements, such as the
-assessments, is dispatched deliberately, at the strongest tier), every dispatch is announced, and delegation is
+assessments, is dispatched deliberately, each at its named tier), every dispatch is announced, and delegation is
 capped.
 Home: [`core/.agents/core/claude-core.md`](../../core/.agents/core/claude-core.md)
 
@@ -438,8 +440,9 @@ Home: [`core/docs/ai-context/review-judgment.md`](../../core/docs/ai-context/rev
 How a review round with findings is weighed: Astra and the Fable assessor
 each assess the same findings independently, both assessments are posted on
 the PR verbatim, and Claude decides from the two — investigating disputed
-facts itself. Neither assessment commands; a surviving technical tie goes to
-the Fable assessor, and intended behaviour stays David's. It replaced an
+facts itself. Neither assessment commands; a surviving technical tie goes
+Astra's way (the Fable assessor's until 2026-12-21), and intended behaviour
+stays David's. It replaced an
 earlier design in which one adjudicator's verdict decided.
 Home: [`core/.agents/core/claude-core.md`](../../core/.agents/core/claude-core.md)
 
@@ -728,7 +731,8 @@ Home: [`core/.agents/core/claude-core.md`](../../core/.agents/core/claude-core.m
 ### Machinery pin
 
 The `.agents/machinery.json` file that names the repository and maps each
-model **tier** — the strongest Claude, the strongest Codex — to one exact
+model **tier** — the strongest Claude, the strongest Codex, and the review
+assessor's Claude — to one exact
 model and effort level. A new model release is an edit there and nowhere
 else; roles name a tier, and a check holds the agent definitions equal to
 the pin. A consumer receives it as a [seed file](#seed-file) and owns it

@@ -10,7 +10,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
-  routeOf, payloadFiles, sync, isInside, assertNoSymlinkOnPath, materializePayload, topUpKeys, topUpSeed, TOPPED_UP_SEEDS, withheldEntries, withheldRules,
+  routeOf, payloadFiles, sync, isInside, assertNoSymlinkOnPath, materializePayload, topUpKeys, topUpSeed, TOPPED_UP_SEEDS, withheldEntries, withheldRules, absentTiers, topUpTiers,
   carriesBanner, carriesCurrentBanner, staleFiles, uncommittedPaths,
 } from "../sync.mjs";
 import { missingBanners } from "../check-payload-banners.mjs";
@@ -834,6 +834,55 @@ test("a JSON seed gains keys the template added, and loses nothing it has", () =
 
   // Idempotent: a second sync adds nothing.
   assert.deepEqual(topUpKeys(template, target), []);
+});
+
+test("a model tier added to the template reaches a consumer whose models block predates it, and nothing else moves", () => {
+  // KITT #375 added `reviewClaude`. Every consumer already holds `models`, so
+  // the top-level top-up never delivers it, and review-proxy then refuses at
+  // modelTier() -- the #79 failure one level down.
+  const dir = mkdtempSync(join(tmpdir(), "topup-tier-"));
+  const template = join(dir, "machinery.template.json");
+  const target = join(dir, "machinery.json");
+  writeFileSync(
+    template,
+    JSON.stringify({ repo: "OWNER/REPO", models: { strongestClaude: { id: "seed-a", effort: "x" }, reviewClaude: { id: "seed-r", effort: "y" } } }),
+  );
+  writeFileSync(target, JSON.stringify({ repo: "Real/Consumer", models: { strongestClaude: { id: "their-own", effort: "z" } } }));
+
+  assert.deepEqual(absentTiers(template, target), ["models.reviewClaude"]);
+  assert.deepEqual(topUpTiers(template, target), ["models.reviewClaude"]);
+  const after = JSON.parse(readFileSync(target, "utf8"));
+  assert.equal(after.repo, "Real/Consumer");
+  assert.deepEqual(after.models.strongestClaude, { id: "their-own", effort: "z" }, "a tier the consumer tuned is untouched");
+  assert.deepEqual(after.models.reviewClaude, { id: "seed-r", effort: "y" });
+  assert.deepEqual(topUpTiers(template, target), [], "idempotent");
+
+  // No models block at all is the top-level top-up's case, not this one's.
+  writeFileSync(target, JSON.stringify({ repo: "Real/Consumer" }));
+  assert.deepEqual(absentTiers(template, target), []);
+});
+
+test("a re-sync delivers a tier missing from an existing consumer's models block", () => {
+  const dest = fresh();
+  try {
+    run(dest);
+    const owned = join(dest, ".agents/machinery.json");
+    const mine = JSON.parse(readFileSync(owned, "utf8"));
+    // Any tier will do; the last stands in for whichever was added latest.
+    const tiers = Object.keys(mine.models);
+    assert.ok(tiers.length >= 2, `expected several tiers, got ${tiers.join(", ")}`);
+    const kept = tiers[0];
+    delete mine.models[tiers[tiers.length - 1]];
+    mine.models[kept] = { id: "claude-fable-5-0", effort: "low" };
+    writeFileSync(owned, JSON.stringify(mine, null, 2));
+    commitAll(dest);
+    run(dest);
+    const after = JSON.parse(readFileSync(owned, "utf8"));
+    assert.deepEqual(Object.keys(after.models).sort(), [...tiers].sort());
+    assert.deepEqual(after.models[kept], { id: "claude-fable-5-0", effort: "low" });
+  } finally {
+    removeTree(dest);
+  }
 });
 
 test("a key the consumer already tuned is never overwritten", () => {

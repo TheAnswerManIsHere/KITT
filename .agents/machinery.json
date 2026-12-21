@@ -8,6 +8,10 @@
     "strongestCodex": {
       "id": "gpt-6.3-astra",
       "effort": "high"
+    },
+    "reviewClaude": {
+      "id": "claude-opus-5-5",
+      "effort": "high"
     }
   }
 }
