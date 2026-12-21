@@ -390,8 +390,9 @@ not the memory.
    consequence a settled decision covers is not asked, the plan names the
    decision. A purely technical fork is ours — a change to how an oracle
    requirement is verified, keeping the property it proves, is such a fork,
-   while a change to the requirement is his; a surviving purely technical disagreement is
-   mine to settle, recorded as `settled-over-dissent` and named in the ask.
+   while a change to the requirement is his; on a planning loop a surviving purely technical disagreement is
+   mine to settle, recorded as `settled-over-dissent` and named in the ask (on a
+   code round it goes Astra's way: *Shared judgement on a review round*, item 4).
 8. **Every exchange is relayed in plain English before the revision** — what
    Astra disagrees with, and per concern: act / leave it with the reason /
    bring to David. An assessment saying it could not do the job is not

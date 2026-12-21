@@ -1245,7 +1245,7 @@ intended behaviour or an accepted user-facing
 shortfall is David's where no settled decision already covers it and the
 question test makes it his
 (`agent-working-rules.md`, *Which question is his*). Neither assessment binds, and neither substitutes for his
-answer — save an acceptance amendment, where both assessors agreeing to the
+answer — save the surviving technical tie just named, and an acceptance amendment, where both assessors agreeing to the
 exact change is what opens a locked test, and no tie-break can stand in for
 either (`planning-contract.md`, section 9).
 

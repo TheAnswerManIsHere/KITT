@@ -22,8 +22,8 @@ This block used to say the opposite: NO `model:` FIELD HERE, DELIBERATELY, on
 the premise that a frontmatter model would silently override a consumer's own
 pin. That premise is false -- a per-invocation argument outranks frontmatter
 (measured 2026-09-18) -- and the cost of believing it was that this role ran as
-whatever session dispatched it, holding the tie-break under Fable's name, for as
-long as it has existed (#126).
+whatever session dispatched it, holding the tie-break under Fable's name (which it held
+until 2026-12-21), for as long as it had existed (#126).
 -->
 
 <!-- SYNCED FROM KITT — do not edit in a consumer repo. Local edits are overwritten by the next sync and their reasoning is lost; change KITT instead. -->

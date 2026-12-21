@@ -343,7 +343,8 @@ round starting or returning, the close-out bar met, the merge.**
 
 `claude-core.md` states each review-loop rule and points here; these are
 the passages it no longer carries, verbatim from `git show 76f3c99:core/.agents/core/claude-core.md`
-(section names in *italics* are that file's). Where this text and the
+(section names in *italics* are that file's) save where a later rule change
+was carried into them, as item 4 of *Shared judgement* was on 2026-12-21. Where this text and the
 core disagree, the core wins (and, for the exempt classes, `working-modes.md`,
 which the core defers to).
 

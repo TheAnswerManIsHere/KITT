@@ -110,10 +110,12 @@ findings, before anything is written for them.
       header says `requested`, because only Astra is handed a full id and an
       effort per call.
 
-      **Which of the two causes a model disagreement has is decided by the
-      answer's family, not by judgement.** Same family as the pin — the alias
+      **On a Fable pin, which of the two causes a model disagreement has is
+      decided by the answer's family, not by judgement; on the assessor's
+      Opus pin it is not, as below.** Same family as the pin — the alias
       resolves to a different version — is a drift between the pin and the
-      alias, which is David's one-line edit. A **different** family rules that
+      alias, which is David's one-line edit, on a Fable pin; on an Opus pin
+      it may equally be a refusal fallback, and the FYI names both. A **different** family rules that
       out entirely: the alias cannot resolve outside its own family, so the
       platform served something else. **What that something is depends on the
       pin's family.** The one recorded cause, a content refusal, falls back
