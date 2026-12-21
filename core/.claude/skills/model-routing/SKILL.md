@@ -409,8 +409,11 @@ measured**: what was asked for beside "running as Z", and never "ran on X".
 Two limits that remain, stated rather than solved. A **content refusal** can
 fall Claude back to Opus mid-task, and a self-report is the only thing that
 would show it — it is the one recorded cause of an answer from a *different*
-family, which is why `chatReport` names it there and names pin drift only when
-the families match. (A spent weekly allowance is not the same shape: measured
+family on a Fable pin, which is why `chatReport` (the build report's, on
+`strongestClaude`) names it there and names pin drift only when the families
+match. On an Opus pin — the code-review assessor's `reviewClaude`, since
+2026-12-21 — a refusal fallback is same-family, so family alone cannot tell it
+from drift (`pr-watch`, `assessments.md`). (A spent weekly allowance is not the same shape: measured
 2026-09-18, it returns HTTP 429 and terminates the agent rather than
 substituting anything, so it is loud already and never reaches that line.) And on the Codex side there is no such report at all: the CLI
 exposes the model only request-side, so Astra's header says what was asked for
@@ -474,7 +477,7 @@ rules govern on any conflict.
   sessions run Sonnet by local settings, and a session started under the old
   `opusplan` stays there until restart.
   **A Claude role is bound twice, and needs both**: its definition declares
-  `model:` and `effort:`, derived from the pin and held equal to it by
+  `model:` and `effort:`, derived from the pin of the tier its role is bound to and held equal to it by
   `scripts/check-agent-models.mjs`, and the dispatch also passes `model:` on
   the call; the frontmatter is the only route there is for effort. Measured order and evidence: the sections above.
   Three package limits: a dispatch that reuses my own reasoning isn't rescued

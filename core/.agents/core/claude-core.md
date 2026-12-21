@@ -493,7 +493,7 @@ counting recurring reversible disruption to David's ability to direct agents.
 
 ### Shared judgement on a review round
 
-**Two independent assessments, and neither commands me.** Astra and a **Fable
+**Two independent assessments, and neither commands me — save that a technical tie surviving the round goes Astra's way (item 4).** Astra and a **Fable
 assessor** each read the same findings, agreed intent and revision separately.
 
 1. Both are dispatched on the same package and posted on the PR verbatim, each

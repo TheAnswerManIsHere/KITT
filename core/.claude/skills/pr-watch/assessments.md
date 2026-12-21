@@ -114,8 +114,14 @@ findings, before anything is written for them.
       answer's family, not by judgement.** Same family as the pin — the alias
       resolves to a different version — is a drift between the pin and the
       alias, which is David's one-line edit. A **different** family rules that
-      out entirely: `opus` cannot resolve to a Fable model, so the platform
-      served something else, which `model-routing` records as a content refusal.
+      out entirely: the alias cannot resolve outside its own family, so the
+      platform served something else. **What that something is depends on the
+      pin's family.** The one recorded cause, a content refusal, falls back
+      *to Opus* (`model-routing`), so on a Fable pin a different-family answer
+      reads as that refusal. On the assessor's Opus pin (`reviewClaude`, since
+      2026-12-21) a refusal fallback lands in the same family and cannot be
+      told from drift by family alone, and a different-family answer has no
+      recorded cause: the FYI says so in those words rather than naming one.
       The FYI follows that line rather than second-guessing it. And `definition …` never
       means "what ran": definitions are cached, so the file on disk may not be
       the one that answered, and the assessor's own line is the only
