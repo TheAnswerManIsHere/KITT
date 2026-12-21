@@ -312,6 +312,56 @@ export function withheldRules(templatePath, targetPath) {
   return out;
 }
 
+/**
+ * The model tiers the template's `models` block declares and the consumer's
+ * own `models` block lacks, as `models.<tier>` paths.
+ *
+ * ONE LEVEL DEEPER THAN `topUpKeys`, FOR ONE KEY, AND THE ARGUMENT IS MADE
+ * AGAIN AS `TOPPED_UP_SEEDS` REQUIRES. `models` is held by every consumer
+ * seeded since Phase 1 of KITT #36, so a tier added later -- `reviewClaude`,
+ * KITT #375 -- never arrives through the top-level top-up, and the payload's
+ * scripts refuse at `modelTier()` the moment they ask for it: the same
+ * review machinery disabled fleet-wide by a sync that reported success that
+ * #79 round 1 named. A tier absent from a consumer's `models` means it was
+ * seeded before the tier existed; there is no other reading, because a
+ * consumer cannot opt out of a tier the payload's own scripts read. A tier
+ * the consumer already declares is never touched, whatever its value.
+ */
+export function absentTiers(templatePath, targetPath) {
+  let template;
+  let current;
+  try {
+    template = JSON.parse(readFileSync(templatePath, "utf8"));
+    current = JSON.parse(readFileSync(targetPath, "utf8"));
+  } catch {
+    return [];
+  }
+  const want = template?.models;
+  const have = current?.models;
+  if (!want || typeof want !== "object" || Array.isArray(want)) return [];
+  if (!have || typeof have !== "object" || Array.isArray(have)) return [];
+  return Object.keys(want)
+    .filter((tier) => !tier.startsWith("_") && !Object.hasOwn(have, tier))
+    .map((tier) => `models.${tier}`);
+}
+
+/** Apply `absentTiers`, adding each missing tier with the template's value. */
+export function topUpTiers(templatePath, targetPath) {
+  const added = absentTiers(templatePath, targetPath);
+  if (!added.length) return added;
+  const template = JSON.parse(readFileSync(templatePath, "utf8"));
+  const current = JSON.parse(readFileSync(targetPath, "utf8"));
+  for (const path of added) {
+    const tier = path.slice("models.".length);
+    current.models[tier] = template.models[tier];
+  }
+  writeFileSync(targetPath, `${JSON.stringify(current, null, 2)}\n`);
+  return added;
+}
+
+/** The seed whose `models` block is topped up tier by tier. */
+export const TIERED_SEED = ".agents/machinery.json";
+
 /** Apply `topUpKeys`, preserving every value the consumer already declared. */
 export function topUpSeed(templatePath, targetPath, only = null) {
   const added = topUpKeys(templatePath, targetPath, only);
@@ -627,6 +677,11 @@ export function sync(dest, { dryRun = false, log = console.log, payloadRoot = nu
       if (seed && present) {
         const only = TOPPED_UP_SEEDS.get(to) ?? null;
         const added = !topUp ? [] : dryRun ? topUpKeys(join(root, rel), target, only) : topUpSeed(join(root, rel), target, only);
+        // After the top-level top-up, so a `models` block it just added is not
+        // then reported as missing tiers (it carries all of them).
+        if (topUp && to === TIERED_SEED) {
+          added.push(...(dryRun ? absentTiers(join(root, rel), target) : topUpTiers(join(root, rel), target)));
+        }
         if (added.length) {
           counts.toppedUp += 1;
           log(`  top up ${to}  (seed, consumer owns it -- added absent key(s): ${added.join(", ")})`);

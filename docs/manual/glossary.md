@@ -190,10 +190,11 @@ Home: [`core/.agents/core/claude-core.md`](../../core/.agents/core/claude-core.m
 ### Fable assessor
 
 The second independent assessment of a code review round, beside Astra's: a
-Claude subagent running at the strongest Claude tier, reading the same
-findings, intent and revision without seeing Astra's view. It advises like
-Astra, with one extra job — a purely technical disagreement that survives
-discussion is its to settle. "Fable" alone is also the Claude model David
+Claude subagent running on Opus (the `reviewClaude` tier, since 2026-12-21;
+the name predates the move), reading the same findings, intent and revision
+without seeing Astra's view. It advises like Astra; a purely technical
+disagreement that survives discussion is settled Astra's way, not its own
+(its job until 2026-12-21). "Fable" alone is also the Claude model David
 uses for exploratory conversation; this entry is the review role, not the
 model.
 Home: [`core/.claude/agents/fable-review-assessor.md`](../../core/.claude/agents/fable-review-assessor.md)
@@ -438,8 +439,9 @@ Home: [`core/docs/ai-context/review-judgment.md`](../../core/docs/ai-context/rev
 How a review round with findings is weighed: Astra and the Fable assessor
 each assess the same findings independently, both assessments are posted on
 the PR verbatim, and Claude decides from the two — investigating disputed
-facts itself. Neither assessment commands; a surviving technical tie goes to
-the Fable assessor, and intended behaviour stays David's. It replaced an
+facts itself. Neither assessment commands; a surviving technical tie goes
+Astra's way (the Fable assessor's until 2026-12-21), and intended behaviour
+stays David's. It replaced an
 earlier design in which one adjudicator's verdict decided.
 Home: [`core/.agents/core/claude-core.md`](../../core/.agents/core/claude-core.md)
 

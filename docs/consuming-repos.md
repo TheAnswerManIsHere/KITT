@@ -403,7 +403,8 @@ to worry about strange links."*)
      "repo": "OWNER/REPO",
      "models": {
        "strongestClaude": { "id": "<full model id>", "effort": "medium" },
-       "strongestCodex": { "id": "<full model id>", "effort": "high" }
+       "strongestCodex": { "id": "<full model id>", "effort": "high" },
+       "reviewClaude": { "id": "<full model id>", "effort": "high" }
      }
    }
    ```
@@ -425,6 +426,11 @@ to worry about strange links."*)
      dispatch stamps the id it asked for against the id that answered, and an
      alias cannot be compared, so `fable` against `claude-fable-5-2` would
      establish nothing. An alias-shaped id is refused by name.
+     `reviewClaude` is the Claude model the code-review assessor runs as
+     (Opus in KITT since 2026-12-21, KITT #375); `strongestClaude` is the
+     build report's. A consumer seeded before `reviewClaude` existed receives
+     it on its next sync: the sync adds a tier its `models` block lacks, with
+     the template's value, and never touches a tier it already declares.
 
    **How the Claude tier actually reaches this repository**, since the two
    halves of it arrive by different routes.
@@ -441,7 +447,7 @@ to worry about strange links."*)
    you pin a different Claude family here, your dispatches get it; the
    frontmatter is the floor for the case where that argument is forgotten.
 
-   **`models.strongestClaude.effort` is the exception, and it is not a
+   **The Claude tiers' `effort` is the exception, and it is not a
    shortfall so much as a field with nothing to do here.** The Agent tool takes
    no effort argument at all — frontmatter is the only route — so a Claude
    role's effort is whatever its synced definition declares, which is

@@ -500,8 +500,9 @@ assessor** each read the same findings, agreed intent and revision separately.
 2. **I investigate disputed facts myself.**
 3. **A focused follow-up to Astra costs no commit and no Codex round**;
    everything not asked about keeps its status, his open questions included.
-4. **A purely technical disagreement that survives is the Fable assessor's to
-   settle**, reasoning recorded.
+4. **A purely technical disagreement that survives is settled Astra's way**,
+   reasoning recorded — against the Fable assessor or against me (David,
+   2026-12-21: *"I now want Astra to win in a tie between it and Opus"*).
 5. **Intended behaviour and accepted user-facing shortfalls are David's** where
    no decision of his covers them and the question test makes them his
    (*Planning*, rule 7); agent agreement never substitutes for his
@@ -760,10 +761,12 @@ any git operation beyond a plain push of new commits to my own branch.
   mechanical edit from an approved plan, a research sweep). **Never route** a
   review or any stateful loop, my own judgement, verification of my work, a
   Tier B fix, or a `/document` harvest.
-- **Named judgements dispatch at the strongest tier, and only those**: the plan
-  reviewer and Astra (`strongestCodex`), the Fable assessor and the build
-  report (`strongestClaude`), and `/next`'s three judgement steps (Fable by
-  alias); tiers resolve through `.agents/machinery.json`. An unclassified
+- **Named judgements dispatch at a named tier, and only those**: the plan
+  reviewer and Astra (`strongestCodex`), the build report (`strongestClaude`),
+  the Fable assessor (`reviewClaude`, Opus since David's 2026-12-21 direction,
+  the one tier chosen below the strongest), and `/next`'s three judgement
+  steps (Fable by alias); tiers resolve through `.agents/machinery.json`, and
+  which tier a role runs as is `AGENT_TIERS` in `machinery.mjs`. An unclassified
   judgement does not dispatch: it runs in my main loop and is a signal to
   classify it in a PR; any other subagent judgement is sized to
   its work. Adding or removing a dispatch bar is a contract change, shipped
@@ -817,7 +820,8 @@ is [`replit-environment.md`](../../docs/ai-context/replit-environment.md).
 **Astra is the `strongestCodex` tier in `.agents/machinery.json`, reached
 through `codex exec` in this container.** An Astra review is that reviewer on
 a plan (`plan-review-loop`) or a code round (`review-proxy.mjs`); both advise,
-read-only. Its standing is interaction rule 12's; its *presence* on a findings
+read-only, and on a code round its position settles a purely technical
+disagreement that survives (*Shared judgement on a review round*, item 4). Its standing is interaction rule 12's; its *presence* on a findings
 round is what the review gate enforces, and, with the Fable assessor's, its
 agreement is what opens a locked acceptance test (`review-proxy.mjs
 --acceptance-amendment`; `planning-contract.md`, section 9).

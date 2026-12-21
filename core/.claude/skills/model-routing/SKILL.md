@@ -274,19 +274,28 @@ Two facts that decide how we use it today:
 ### The named judgements run on the strongest available model (David, 2026-08-17, narrowed 2026-10-04; mechanism updated 2026-09-06)
 
 **The judgements named in `claude-core.md`, *Model, cost, and routing*,
-dispatch at the strongest tier available, with no tier judgement at the
-dispatch site** — that list is the rule's only statement, and a dispatch not on
+dispatch at their named tier, with no tier judgement at the dispatch site** —
+that list is the rule's only statement, and a dispatch not on
 it is sized like any other subagent. David's instruction of 2026-08-17 was
 *for judgements, I want the strongest possible model*, with no exceptions; on
 2026-10-04 he narrowed it to the named ones, keeping the per-task reviews in
 `subagent-driven-development` sized by their diff. The 2026-08-17 rule superseded the Opus/Fable
 split that used to run through the two sections below, where triggers 1–3 went
-to Opus and the stopping-rule trigger went to Fable.
+to Opus and the stopping-rule trigger went to Fable. **On 2026-12-21 he moved
+one named judgement off the strongest tier on purpose**: the code-review
+assessor runs on Opus (*"Fable uses 2x tokens but I don't think gives us
+enough lift to justify it. We're using the strongest Astra model so I'm
+confident that we have enough intelligence"*, KITT #375), and Astra now
+settles a surviving technical tie on a code round. Every other named
+judgement keeps the strongest tier.
 
 **The tier is named in one place: `.agents/machinery.json`'s `models` block** —
-`strongestClaude` and `strongestCodex`, each mapping to a full model id and an
-effort. So the instruction survives a change of which model is strongest as a
-one-value edit. A tier must resolve to a FULL model id, never an alias — a
+`strongestClaude`, `strongestCodex` and `reviewClaude` (the code-review
+assessor's, the one tier named for a use rather than for strength), each
+mapping to a full model id and an effort; which tier each Claude role runs as
+is `AGENT_TIERS` in `machinery.mjs`, read by the dispatch, the render header
+and the drift check alike. So the instruction survives a change of which model
+is strongest as a one-value edit. A tier must resolve to a FULL model id, never an alias — a
 dispatch stamps the id it asked for against the id that answered, and an alias
 cannot be compared.
 
@@ -326,7 +335,9 @@ covers the other's failure:
 
 **The declarations are derived from the pin, never typed.**
 `node scripts/check-agent-models.mjs` fails when a `fable-*` definition
-disagrees with `models.strongestClaude`, and `--fix` rewrites it from there, so
+disagrees with the tier its role is bound to (`reviewClaude` for the assessor,
+`strongestClaude` for the build report), or is bound to none, and `--fix`
+rewrites it from there, so
 David's one-line edit propagates. It runs in KITT's CI and not in a
 consumer's: a consumer receives the definitions carrying THIS repository's pin
 and must not edit a synced file, so a check shipped to them would be

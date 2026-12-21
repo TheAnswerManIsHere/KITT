@@ -10,8 +10,12 @@
     "strongestCodex": {
       "id": "gpt-6.3-astra",
       "effort": "high"
+    },
+    "reviewClaude": {
+      "id": "claude-opus-5-5",
+      "effort": "high"
     }
   },
   "_reviewer": "The GitHub login of the code reviewer whose rounds a dispatched role reads. Supplied rather than inferred: a role told to find \"the reviewer's comments\" with no login has only the comments it is classifying as evidence, and any participant can post one carrying the same marker line (Codex, KITT #109 round 5). Seeded with the Codex connector's login as of 2026-09-16; change it if this repository's reviewer is a different account.",
-  "_models": "The strongest model available from each family, by TIER rather than by version (David, 2026-09-11). Every role definition and every reviewer pin names a tier -- `strongestClaude`, `strongestCodex` -- and this is the one place a tier becomes a version. A new model release is an edit here and nowhere else. `id` must be a full model id, never an alias: a dispatch stamps the id it asked for against the id that answered, and an alias cannot be compared. `effort` is the reasoning depth that tier runs at. The values below are a derived copy of KITT's own pin, held equal to it by `scripts/check-agent-models.mjs` there, so a repository enrolled today is seeded with what was current when the sync ran rather than with whatever this file last remembered. Once seeded, this file is yours: the sync never overwrites it, so a later KITT bump does not reach you and changing tier is an edit here."
+  "_models": "The strongest model available from each family, by TIER rather than by version (David, 2026-09-11). Every role definition and every reviewer pin names a tier -- `strongestClaude`, `strongestCodex`, and `reviewClaude`, the one tier named for a use rather than for strength: the Claude model the code-review assessor runs as (Opus since 2026-12-21, KITT #375; the build report stays on `strongestClaude`) -- and this is the one place a tier becomes a version. A new model release is an edit here and nowhere else. `id` must be a full model id, never an alias: a dispatch stamps the id it asked for against the id that answered, and an alias cannot be compared. `effort` is the reasoning depth that tier runs at. The values below are a derived copy of KITT's own pin, held equal to it by `scripts/check-agent-models.mjs` there, so a repository enrolled today is seeded with what was current when the sync ran rather than with whatever this file last remembered. Once seeded, this file is yours: the sync never overwrites it, so a later KITT bump does not reach you and changing tier is an edit here."
 }

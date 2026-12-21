@@ -10,13 +10,17 @@
  * a forgotten argument, a "Fable" role runs on whatever the parent session is.
  * That is not a wrong label: the review loop's second assessment exists to be a
  * DIFFERENT model from the one that wrote the code, and an Opus assessor
- * dispatched from an Opus session holding the tie-break is the design failing
- * silently while reporting success. Measured on #124: seven consecutive rounds
+ * dispatched from an Opus session holding the tie-break was the design failing
+ * silently while reporting success. (Since 2026-12-21 the assessor runs on Opus
+ * by choice and Astra holds the tie-break, KITT #375: what this still refuses is
+ * a role running as something nobody chose, whichever model was chosen.) Measured on #124: seven consecutive rounds
  * dispatched the translator with no argument and every one ran as the session.
  *
- * SO THE MODEL LIVES IN THE DEFINITION, AND THE PIN STAYS THE ONE SOURCE. The
- * tier is `.agents/machinery.json`'s `models.strongestClaude` -- one file David
- * edits by hand when the state of the art moves. The frontmatter is a derived
+ * SO THE MODEL LIVES IN THE DEFINITION, AND THE PIN STAYS THE ONE SOURCE. Each
+ * role's tier is named in `AGENT_TIERS` (`core/scripts/machinery.mjs`) --
+ * `reviewClaude` for the assessor, `strongestClaude` for the build report,
+ * since KITT #375 -- and resolved through `.agents/machinery.json`'s `models`
+ * block, one file David edits by hand when the state of the art moves. The frontmatter is a derived
  * copy of it, and this check is what makes the two identical rather than
  * merely intended to be. `--fix` rewrites the definitions from the pin, so his
  * one-line edit propagates instead of being remembered by whoever dispatches
@@ -72,7 +76,10 @@
  * misreport rather than a preference. The limit worth naming: if the pin ever
  * moves to a different family, these names go stale and this check still
  * passes, because it compares the declaration to the pin and not the name to
- * either. Renaming the roles is that change's own work.
+ * either. Renaming the roles is that change's own work. It has now happened
+ * once: since 2026-12-21 `fable-review-assessor` runs as Opus (KITT #375), and
+ * the rename was left out of that change so a model move would not ride on a
+ * sweep of every place the name appears.
  *
  * WHY IT RUNS HERE AND NOT IN A CONSUMER. The definitions are payload, so a
  * consumer receives them carrying THIS repository's pin, and a consumer must
@@ -90,7 +97,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // fact is the drift this file exists to prevent. Payload code cannot import
 // this KITT-only checker, so the shared copy lives in the payload and the
 // checker imports it. (Both assessors, #131 round 1.)
-import { modelTier, nodeIo, splitFrontmatter, frontmatterValue, MODEL_TIERS } from "../core/scripts/machinery.mjs";
+import { modelTier, nodeIo, splitFrontmatter, frontmatterValue, MODEL_TIERS, AGENT_TIERS } from "../core/scripts/machinery.mjs";
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = resolve(SCRIPT_DIR, "..");
@@ -189,9 +196,25 @@ export const WHY = {
  * backwards: absent is the shape that inherits the session silently, and wrong
  * is the shape a stamp can contradict.
  */
+/**
+ * What one pinned role's frontmatter must say: its tier, from `AGENT_TIERS`,
+ * resolved through the pin. Null when the role is bound to no tier.
+ *
+ * ONE TIER PER ROLE, NOT ONE FOR ALL (KITT #375). Until 2026-12-21 every
+ * `fable-` role was held to `strongestClaude`; the code-review assessor now
+ * runs as `reviewClaude`, and the build report stays where it was. The
+ * binding is read from the payload's own map, which the dispatch and the
+ * render header read too, so the three cannot disagree about which tier a
+ * role is.
+ */
+export function expectedFor(name, io) {
+  const tier = Object.hasOwn(AGENT_TIERS, name) ? AGENT_TIERS[name] : null;
+  if (!tier) return null;
+  const pin = modelTier(tier, io);
+  return { tier, model: pin.id, effort: pin.effort };
+}
+
 export function findings(root = REPO_ROOT, io = nodeIo(root)) {
-  const pin = modelTier("strongestClaude", io);
-  const expected = { model: pin.id, effort: pin.effort };
   const out = [];
   for (const def of agentDefinitions(root)) {
     if (!def.parts) {
@@ -202,12 +225,23 @@ export function findings(root = REPO_ROOT, io = nodeIo(root)) {
       continue;
     }
     if (!def.name?.startsWith(PINNED_PREFIX)) continue;
+    const expected = expectedFor(def.name, io);
+    // AN UNBOUND ROLE IS A FINDING, NOT A SKIP. A `fable-` role with no tier
+    // would otherwise pass here having been checked against nothing.
+    if (!expected) {
+      out.push(
+        `${def.rel}: the role ${JSON.stringify(def.name)} is bound to no tier in AGENT_TIERS ` +
+          `(core/scripts/machinery.mjs), so nothing says which model it runs as. Bind it to one of ` +
+          `${MODEL_TIERS.join(", ")}.`,
+      );
+      continue;
+    }
     for (const key of PINNED_KEYS) {
       const found = frontmatterValue(def.parts.head, key);
       if (found === expected[key]) continue;
       out.push(
         `${def.rel}: frontmatter \`${key}:\` is ${found === null ? "absent" : JSON.stringify(found)}, but ` +
-          `.agents/machinery.json pins models.strongestClaude.${key === "model" ? "id" : "effort"} to ` +
+          `.agents/machinery.json pins models.${expected.tier}.${key === "model" ? "id" : "effort"} to ` +
           `${JSON.stringify(expected[key])}. ${WHY[key](def.name)}`,
       );
     }
@@ -231,8 +265,9 @@ function readSeed(root) {
 /**
  * BOTH TIERS, not just the Claude one.
  *
- * The definitions only carry `strongestClaude`, so the loop above checks only
- * that. The seed carries both, and the drift mechanism is identical for each:
+ * The definitions carry only the Claude tiers their roles are bound to, so
+ * the loop above checks only those. The seed carries every tier, and the
+ * drift mechanism is identical for each:
  * a consumer enrolled after a bump starts on the superseded value. Checking
  * one and not the other would leave half the seed silently stale, which is the
  * same defect with a different tier's name on it.
@@ -269,11 +304,13 @@ function seedFindings(root, io) {
  * one is appended at the end of the block rather than guessed into a position.
  */
 export function fix(root = REPO_ROOT, io = nodeIo(root)) {
-  const pin = modelTier("strongestClaude", io);
-  const expected = { model: pin.id, effort: pin.effort };
   const changed = [];
   for (const def of agentDefinitions(root)) {
     if (!def.parts || !def.name?.startsWith(PINNED_PREFIX)) continue;
+    // An unbound role is left for `findings` to report: there is no tier to
+    // rewrite it from, and guessing one is the defect the finding names.
+    const expected = expectedFor(def.name, io);
+    if (!expected) continue;
     const head = [...def.parts.head];
     let touched = false;
     for (const key of PINNED_KEYS) {

@@ -138,19 +138,22 @@ Without a sign-in,
 the Astra review is reported as not run — never replaced by Claude reading its
 own work.
 
-### The Fable assessor — the second assessment, and the tie-break
+### The Fable assessor — the second assessment
 
 The Fable assessor is a Claude [subagent](./glossary.md#subagent),
-running on the strongest Claude model, that reads the same findings, the same
+running on Opus since David's direction of 2026-12-21 (it keeps the old name;
+the build report stays on Fable), that reads the same findings, the same
 agreed intent and the same version of the code as Astra, and writes its own
 assessment without seeing Astra's. Together they form the **[shared
 judgement](./glossary.md#shared-judgement)** on a review round: both advise, and
 Claude decides from the two.
 
-Where Astra and the Fable assessor still disagree on a purely technical point
-after Claude has investigated the facts, **the Fable assessor settles it**,
-with its reasoning recorded; Astra is not obliged to agree. That tie-break
-covers technical questions only. It cannot settle anything reserved for
+Where a purely technical point is still disputed after Claude has
+investigated the facts — Astra against the Fable assessor, or Astra against
+Claude — **Astra's position wins**, with its reasoning recorded; the other side
+is not obliged to agree. (The Fable assessor held this tie-break until
+2026-12-21, when David moved it: *"I now want Astra to win in a tie between it
+and Opus."*) That tie-break covers technical questions only. It cannot settle anything reserved for
 David.
 
 Both assessors work from one brief,

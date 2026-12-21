@@ -30,19 +30,21 @@ findings, before anything is written for them.
    3. **Dispatch both, on the same package.** Astra through the script; the
       Fable assessor as the **`fable-review-assessor`** subagent, given the
       package `--prompt-only` emits with `--source fable`, and **dispatched
-      with `model: dispatchModel().agentModel`** the way the build report
-      (the `buildreport` skill) is.
+      with `model: subagentModel("fable-review-assessor").agentModel`**
+      (`machinery.mjs`), which resolves the role's own tier, `reviewClaude` —
+      not the build report's `dispatchModel()`, which resolves
+      `strongestClaude` (KITT #375).
 
       **Pass the argument even though the definition now declares the tier.**
       `fable-review-assessor` carries `model:` and `effort:` in its frontmatter,
-      held equal to `strongestClaude` by `scripts/check-agent-models.mjs` — but
+      held equal to `reviewClaude` by `scripts/check-agent-models.mjs` — but
       an argument outranks frontmatter, an edited definition can be served
       stale, and a consumer's own pin reaches the dispatch only this way. The
       two together are the belt and the braces; `model-routing` has the measured
       resolution order and why neither alone is enough. What is at stake if both
-      are missed: on an ordinary Opus session the second assessment is Opus
-      wearing the Fable label while holding the tie-break, and the post does not
-      say so. **One brief serves both** — it says "the other assessor"
+      are missed: the second assessment runs as whatever the session is, at
+      the session's effort, and the post does not say so — Opus by choice is
+      one thing, a model nobody chose is another. **One brief serves both** — it says "the other assessor"
       throughout — and the only difference between the two packages is the
       identity block the script adds, which names who each reader is and which
       of them holds the tie-break. A brief that named a role would be wrong for

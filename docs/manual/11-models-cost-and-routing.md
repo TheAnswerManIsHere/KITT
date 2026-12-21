@@ -3,8 +3,9 @@
 > Which model does which piece of work, how hard it thinks, and what that
 > costs. Three ideas carry the whole chapter: **the session's model follows
 > the kind of work** (a thinking model to explore, a building model to build);
-> **a named set of handed-off judgements runs at the strongest tier
-> available**, pinned in one file; and **bounded, stateless chores go down to a cheaper model while
+> **a named set of handed-off judgements runs at a named tier** — the
+> strongest available, save the one David moved down on purpose — pinned in
+> one file; and **bounded, stateless chores go down to a cheaper model while
 > anything stateful or judgement-dense stays in the main loop.** Over all of
 > it sits one cost rule: a review round has a price, and it is stated before
 > the round runs.
@@ -84,17 +85,23 @@ Effort can also be set per
 session-level dial Claude asks David to move is the model, at the build
 boundary; effort is not something Claude asks him to type.
 
-### The named judgements run at the strongest tier
+### The named judgements run at a named tier
 
 Some judgements are deliberately given to a reader that did not produce the
-work being judged. A short, named list of them runs at the strongest tier
-available — the list lives in the core, and these are what it covers today:
+work being judged. A short, named list of them runs at a tier named for it —
+the strongest available for all but one — and the list lives in the core.
+These are what it covers today:
 
 - **The plan reviewer** — Astra, in the [plan review
   loop](./glossary.md#plan-review-loop) (chapter 4).
 - **The two assessors of a [review round](./glossary.md#review-round)** —
   Astra and the [Fable assessor](./glossary.md#fable-assessor), who advise on
-  Codex's findings (chapter 6).
+  Codex's findings (chapter 6). The Fable assessor is the exception: it runs
+  on Opus, not the strongest Claude model, since David's direction of
+  2026-12-21 — *"Fable uses 2x tokens but I don't think gives us enough lift to
+  justify it. We're using the strongest Astra model so I'm confident that we
+  have enough intelligence."* Astra, on the strongest Codex model, now settles
+  a technical tie on a code round.
 - **The [build report](./glossary.md#build-report)** that explains a finished
   unit of work to David, on the same Claude tier.
 - **`/next`'s judgement steps** — whether a severe bug preempts the queue,
@@ -107,8 +114,9 @@ loop, for instance — are sized to the diff like any other subagent (David,
 
 **"Strongest" is named in exactly one place**: the [machinery
 pin](./glossary.md#machinery-pin), a small configuration file
-(`.agents/machinery.json`) with two entries — the strongest Claude model and
-the strongest Codex model, each as a full model id and an effort level. Every
+(`.agents/machinery.json`) with three entries — the strongest Claude model,
+the strongest Codex model, and the review assessor's Claude model — each as a
+full model id and an effort level. Every
 role and every reviewer refers to a *tier*, never a version, so when a better
 model ships, adopting it is a one-value edit. The ids must be full ids rather
 than short aliases, because the dispatch compares the model it asked for
