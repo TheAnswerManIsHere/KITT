@@ -263,7 +263,8 @@ undercount: this session's proxy total was ≈$18 while the harness reports $53
   consequential they looked — a self-assessment by the context whose
   conclusions were being checked. The fix was to take the question away from
   the dispatch site: first by sending every judgement to the strongest tier,
-  and since 2026-10-04 by naming which ones go there. A name is still decided
+  since 2026-10-04 by naming which ones go there, and since 2026-12-21 by
+  naming the tier each goes to. A name is still decided
   once, in the core, rather than in the moment. The named ones are cheap: they
   are a small fraction of a loop's tokens and carry nearly all of its
   consequence. A per-task review inside a build is sized like the code it

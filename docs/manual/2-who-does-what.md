@@ -151,7 +151,8 @@ Claude decides from the two.
 Where a purely technical point is still disputed after Claude has
 investigated the facts — Astra against the Fable assessor, or Astra against
 Claude — **Astra's position wins**, with its reasoning recorded; the other side
-is not obliged to agree. (The Fable assessor held this tie-break until
+is not obliged to agree (`claude-core.md`, *Shared judgement on a review
+round*, item 4). (The Fable assessor held this tie-break until
 2026-12-21, when David moved it: *"I now want Astra to win in a tie between it
 and Opus."*) That tie-break covers technical questions only. It cannot settle anything reserved for
 David.
