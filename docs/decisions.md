@@ -219,6 +219,12 @@ re-measure before re-tuning it.
 
 ## Model and routing
 
+The Opus version is 5.6 since 2026-12-22 (David: *"Opus 5.6 is now available.
+Please update KITT and sync to use 5.6 instead of 5.5."*): the `reviewClaude`
+pin, the `/model` ask at the build boundary, and each consumer's own pin. Effort
+stays `high`; the 2026-12-18 replay measured 5.5, and nothing here has measured
+5.6.
+
 Fable to explore, Opus to build: 2026-08-28, superseding 2026-08-15's
 constant tier. Opus for all building: 2026-10-03 (*"Now that Opus 5.5 is out,
 it's strong enough for any development work"*); Opus the ceiling: 2026-10-04.
