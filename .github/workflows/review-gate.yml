@@ -138,6 +138,12 @@ jobs:
     # Also not "Review gate". Runs only when Build completes for a push to `main`.
     name: Reconcile main with the lock
     if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == github.event.repository.default_branch
+    # One at a time, none dropped: each reads the one shared issue and then
+    # writes it. The default queue keeps a single waiting job and discards the
+    # rest, which would lose a verdict.
+    concurrency:
+      group: review-gate-reconcile-main
+      queue: max
     runs-on: ubuntu-latest
     permissions:
       contents: read

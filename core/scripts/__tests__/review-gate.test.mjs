@@ -1516,5 +1516,8 @@ test("wiring: only the default branch's Build completion reaches the job that ma
   for (const c of ["github.event_name == 'workflow_run'", "github.event.workflow_run.event == 'push'", "github.event.workflow_run.head_branch == github.event.repository.default_branch"]) assert.ok(cond(main).includes(c), c);
   for (const p of ["contents: read", "pull-requests: read", "actions: read", "issues: write"]) assert.ok(main.includes(`      ${p}\n`), p);
   assert.ok(!/statuses:|contents: write/.test(main));
+  // Its runs share one issue, so they take turns, and no waiting verdict is dropped (PR #381 round 1).
+  assert.match(main, /^    concurrency:\n      group: review-gate-reconcile-main\n      queue: max\n/m);
+  assert.ok(!/cancel-in-progress/.test(main));
   assert.match(job("gate"), /issues: read/);
 });
