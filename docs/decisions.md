@@ -11,6 +11,35 @@ stood before the 2026-11-25 diet:**
 terse, that text and the PRs it cites are the evidence. A rule here that
 disagrees with the live contract is history; the contract wins.
 
+## 2026-12-23 — an unrelated locked-test change no longer restarts every pull request
+
+**What David decided.** Q5, in chat: *"q5 1"*, to "May an unrelated new or
+changed locked test first run against the combined code after the merge, not
+before?" That also approved
+[`PLAN_LOCK_DRIFT.md`](plans/PLAN_LOCK_DRIFT.md).
+
+**Why.** Every change to any feature's locked tests made every open PR that
+owes evidence merge `main`, be reviewed again and rerun. On Overhype.me on
+2026-12-23 that was 20 times in 50 merges. Replayed there, about half of those
+restarts go away when the run is an hour old, and a third at three hours.
+
+**What he accepted.** Two unrelated changes that clash through shared code can
+sit on `main` until its own run finishes. Publishing stays separate. What
+makes that defensible is the other half of the change: where the rule is on,
+every default-branch run is judged against its commit's lock as strictly as a
+PR's, and an unmet one opens an issue that only a later good run closes.
+
+**Rejected on the way.**
+- *Finding the tested base by time*: the lock hash cannot prove it. The
+  reports name the merge commit they tested, and its parents are exact.
+- *Dropping the tests that changed from the old evidence*: it would excuse a
+  bad result the PR owed. The run is judged whole first.
+- *Using a consumer's own `main is red` issue*: it closes on green jobs, and
+  a green run can still hold a missing or wrongly failing locked test.
+
+**How to undo it.** Remove `Lock drift: disjoint` from a repository's overlay:
+the gate reads it from the base and re-decides every open PR at once.
+
 ## 2026-12-23 — every test proves it works and deserves to exist
 
 David, on Overhype.me's CI taking too long: *"Before you waste too much time
