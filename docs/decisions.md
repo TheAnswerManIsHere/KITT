@@ -11,6 +11,29 @@ stood before the 2026-11-25 diet:**
 terse, that text and the PRs it cites are the evidence. A rule here that
 disagrees with the live contract is history; the contract wins.
 
+## 2026-12-24 — three refusals over one requirement make it David's question
+
+**What David decided.** Q7, in chat: *"q7 1"*, to "Shall I add the
+three-refusals rule to KITT? When a locked-test change is refused three times
+for the same underlying reason, I stop and ask you whether the requirement is
+worth keeping."
+
+**Why.** Overhype.me PR #2261 went through 24 versions in about nine and a
+half hours. The fix that merged changes one number. Every refusal was sound,
+and most came back to one requirement: that tests which only need
+a purchase celebration out of the way must also notice a broken Close button.
+The celebration's own tests already did. The builder treated each refusal as a
+bug to fix. Another session put the requirement to David, who dropped it at
+once (Overhype.me Issue #2259), and both assessors agreed to the next version.
+
+**What it does not do.** It puts no limit on a review loop: "no count bounds
+the loop" stands for findings. It counts refusals of a locked-test change that
+rest on one requirement, because there the assessors cannot give way and only
+David can change the requirement.
+
+**How to undo it.** Remove the bullet in `planning-contract.md`, section 9,
+and the sentence in `claude-core.md`, *Shared judgement on a review round*.
+
 ## 2026-12-23 — an unrelated locked-test change no longer restarts every pull request
 
 **What David decided.** Q5, in chat: *"q5 1"*, to "May an unrelated new or
