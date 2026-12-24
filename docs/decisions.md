@@ -32,7 +32,7 @@ runner time in a replay of a week.
 works; it does not prove the break would matter to anyone.
 
 **The section on continuous integration** is the general half of faults fixed
-in Overhype.me #2204. David, the same day: *"All of the CI changes need to be
+in Overhype.me #2204, with where such work is built. David, the same day: *"All of the CI changes need to be
 implemented in KITT and synced to the rest of the repos."*
 
 ## 2026-11-25 — the contract diet

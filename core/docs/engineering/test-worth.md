@@ -39,20 +39,40 @@ another, or remove it**.
   in the visit that page already gets; the same check at another screen size
   needs a reason that size can fail alone.
 
-A locked acceptance test answers the same three questions. Its `pending` state
-is the first proof where the behaviour does not exist yet. Changing or
-removing one still needs both assessors' agreement
-([`planning-contract.md`](../ai-context/planning-contract.md), section 9).
+**A locked acceptance test** answers the same three questions, with a floor:
+every plan item keeps at least one test that drives the product as a user
+would, however cheap another test is, so question 2 weighs one such test only
+against another. Its `pending` state is the first proof where the behaviour
+does not exist yet. Changing or removing one still needs both assessors'
+agreement ([`planning-contract.md`](../ai-context/planning-contract.md), section 9).
+
+## Removing a test
+
+A wrong removal is silent: nothing fails until a real break gets through. So the
+pull request names each test or group it removes and the question it failed. For
+a duplicate, it names the test that stays and was seen to fail on every fault
+the removed one caught. A bug's regression test goes only when a remaining test
+fails on that same bug.
 
 ## Judging tests that are already there
 
 Dearest first, by measured time. For each test file, run a set of faults across
 the behaviour it covers against the whole file and the related cheaper tests;
-the grid shows which tests are the only ones to notice something. Unit suites
-too large to do by hand are sampled with an automatic fault tool. Results stay
-in the repository whose tests they are.
+the grid shows which tests are the only ones to notice something. A suite too
+large to do by hand is put through an automatic fault tool, whole.
+
+**Every test kept is accounted for**: a fault it noticed, and why that matters.
+Related tests may share evidence that shows what each adds. A sample says where
+to look first; it proves only the tests in it, and the rest are listed as
+unproven until they are done. Results stay in the repository whose tests they
+are.
 
 ## What continuous integration owes
+
+**A change to tests or continuous integration that any product could use is
+built in KITT and reaches the others by sync.** Only what is about one product,
+its pages, suites, runners or business rules, is built there (David,
+2026-12-23).
 
 - **Only an explicit "not needed" skips a suite.** A missing or unreadable
   answer runs it: a skipped required job reports success.
