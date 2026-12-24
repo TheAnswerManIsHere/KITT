@@ -11,6 +11,30 @@ stood before the 2026-11-25 diet:**
 terse, that text and the PRs it cites are the evidence. A rule here that
 disagrees with the live contract is history; the contract wins.
 
+## 2026-12-23 — every test proves it works and deserves to exist
+
+David, on Overhype.me's CI taking too long: *"Before you waste too much time
+optimizing something that shouldn't exist, can you please prove to me that all
+the testing we're doing is correct and necessary?"*, and then, choosing to
+check every test over cleaning up what was already found: *"I want proof that
+every test works and deserves to exist. If it doesn't work or doesn't provide
+real value, remove it."* The rule is
+[`test-worth.md`](../core/docs/engineering/test-worth.md).
+
+**What it rests on** (Overhype.me #1971). In a random sample of 25 browser
+tests, 3 did not notice a fault in what they protect; the unit tests noticed 6
+of the 25. Three suites that each opened every page became one visit, 184 tests
+to 80, and in the doing found two faults in the product the old ones could not
+see. Choosing *when* tests run, the plan it replaced, was worth about 4% of
+runner time in a replay of a week.
+
+**Claude's addition:** the third question. Breaking the product proves a test
+works; it does not prove the break would matter to anyone.
+
+**The section on continuous integration** is the general half of faults fixed
+in Overhype.me #2204. David, the same day: *"All of the CI changes need to be
+implemented in KITT and synced to the rest of the repos."*
+
 ## 2026-11-25 — the contract diet
 
 David: *"We're burning through tokens like crazy… The only thing I

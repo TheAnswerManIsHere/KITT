@@ -339,6 +339,9 @@ instead. The full reasoning is in
 - Do tests prove the **general invariant**, not just the reported example, with
   negative cases? Run via the repo runners (never raw `node --test`)?
 - Regression fixtures added for the bug class?
+- Was each new test **seen to fail** with its behaviour broken, is it the cheapest
+  that shows it, and would the break matter? Say so when a test only passes, or
+  repeats a cheaper one ([`test-worth.md`](test-worth.md)).
 - Does the diff change, skip, unmap or weaken a **locked acceptance test**,
   helper or fixture? That needs both assessors' amendment, whatever else the
   round decides ([`planning-contract.md`](../ai-context/planning-contract.md), section 9).
