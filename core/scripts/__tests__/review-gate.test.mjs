@@ -1511,13 +1511,52 @@ test("wiring: only the default branch's Build completion reaches the job that ma
   const yml = readFileSync(candidates.find((p) => existsSync(p) && /review-gate\.mjs/.test(readFileSync(p, "utf8"))), "utf8");
   const job = (name) => yml.split(new RegExp(`^  ${name}:$`, "m"))[1].split(/^  [\w-]+:$/m)[0];
   const cond = (j) => j.match(/^    if: (.+)$/m)[1];
-  assert.match(cond(job("gate")), /github\.event\.workflow_run\.event != 'push'/);
+  const events = `contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event.workflow_run.event)`;
+  assert.ok(cond(job("gate")).includes(`!${events}`));
   const main = job("reconcile-main");
-  for (const c of ["github.event_name == 'workflow_run'", "github.event.workflow_run.event == 'push'", "github.event.workflow_run.head_branch == github.event.repository.default_branch"]) assert.ok(cond(main).includes(c), c);
+  for (const c of ["github.event_name == 'workflow_run'", events, "github.event.workflow_run.head_branch == github.event.repository.default_branch"]) assert.ok(cond(main).includes(c), c);
   for (const p of ["contents: read", "pull-requests: read", "actions: read", "issues: write"]) assert.ok(main.includes(`      ${p}\n`), p);
   assert.ok(!/statuses:|contents: write/.test(main));
   // Its runs share one issue, so they take turns, and no waiting verdict is dropped (PR #381 round 1).
   assert.match(main, /^    concurrency:\n      group: review-gate-reconcile-main\n      queue: max\n/m);
   assert.ok(!/cancel-in-progress/.test(main));
   assert.match(job("gate"), /issues: read/);
+});
+
+// ── `Evidence due: release`: a PR owes no results; the full run answers ──────
+// (David, 2026-12-25.) The locked tests run whole on the default branch.
+
+const RELEASE_MD = OVERLAY_MD.replace("- Evidence artifact: `acceptance-results`", "- Evidence artifact: `acceptance-results`\n- Evidence due: release");
+const releaseBase = (over = {}) => driftBase({ [OVERLAY_FILE]: RELEASE_MD, ...over });
+const releasePr = async (changes) => {
+  const base = releaseBase();
+  const s = stubRepo({
+    refs: { b0: base, [HEAD]: prFiles(base, changes) }, branch: "b0",
+    pr: { head: HEAD, body: deliveryBody(1), files: Object.keys(changes), comments: [] }, runs: [],
+  });
+  return (await evaluate({ gh: s.gh, repo: "o/r", pr: 1 })).out;
+};
+
+test("release: a PR with no Build results passes, and says its tests did not run here", async () => {
+  const r = await releasePr(increment1());
+  passes(r);
+  assert.match(r.lines.join("\n"), /not run on this PR/);
+});
+
+test("release: a changed locked test still needs both assessors, and delivery is still judged", async () => {
+  fails(await releasePr({ ...increment1(), [DRAW_SPEC]: "draw weakened" }), /without both assessors' agreement/);
+  const { [Object.keys(increment1()).find((p) => p.endsWith(".json"))]: _, ...undelivered } = increment1();
+  fails(await releasePr(undelivered), /must set builtThrough/);
+});
+
+test("release: the scheduled and requested runs answer for the lock on the default branch, a push does not", async () => {
+  const files = releaseBase();
+  const full = (id, event, over) => ({ ...mainRun(id, over), event });
+  const on = (wr) => onMain(wr, { files });
+  for (const event of ["schedule", "workflow_dispatch"]) {
+    assert.equal((await on(full(20, event, { zip: evidenceZip(files) }))).state, "success", event);
+    assert.equal((await on(full(20, event, { conclusion: "failure" }))).state, "failure", event);
+  }
+  assert.equal((await on(full(20, "push", { conclusion: "failure" }))).state, null);
+  assert.equal((await onMain(full(20, "schedule", { conclusion: "failure" }))).state, null, "without the declaration a scheduled run answers for nothing");
 });
