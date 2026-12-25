@@ -11,6 +11,28 @@ stood before the 2026-11-25 diet:**
 terse, that text and the PRs it cites are the evidence. A rule here that
 disagrees with the live contract is history; the contract wins.
 
+## 2026-12-24 — no question about a test is David's
+
+**What David decided.** In an Overhype.me session, after seven questions in one
+day about whether to repair, keep or drop a test: *"Please stop asking me about
+tests. I really have no idea what the right answer is to any of your questions.
+These are all technical issues. You should be figuring this out. If you need a
+second opinion, feel free to ask Astra."*
+
+**What it replaces.** The entry below, made earlier the same day: a third refusal
+over one requirement went to him. It now goes to Astra as one focused question,
+and the builder decides.
+
+**Why it is safe.** Both assessors still have to agree before a locked test
+changes, and what a plan item means is still his. In that session the answer was
+within reach each time: the versions that kept being refused had edited the old
+test, and adding a new one beside it was agreed to. The $10 figure one of them
+chased belonged in a server test.
+
+**How to undo it.** Restore the bullet in `planning-contract.md`, section 9, the
+sentence in `claude-core.md`, *Shared judgement on a review round*, and take the
+paragraph out of `agent-working-rules.md`, *Which question is his*.
+
 ## 2026-12-24 — three refusals over one requirement make it David's question
 
 **What David decided.** Q7, in chat: *"q7 1"*, to "Shall I add the
