@@ -7,7 +7,7 @@ import { deflateRawSync } from "node:zlib";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  decide, evaluate, client, prNumber, sameCommit, exemptClass, parseAssessment, findingsRounds, WAIVER_LABEL, CONTEXT, unzip, watchMain, reconcileMain, readTested,
+  decide, evaluate, client, prNumber, sameCommit, exemptClass, parseAssessment, findingsRounds, WAIVER_LABEL, CONTEXT, unzip, watchMain, reconcileMain, route, readTested,
 } from "../review-gate.mjs";
 import { parseOverlay, lockHash, lockedChanges, lockedDiffHash, treeOf, AUDIT_LABEL, MAIN_LABEL } from "../acceptance-lock.mjs";
 
@@ -1559,4 +1559,30 @@ test("release: the scheduled and requested runs answer for the lock on the defau
   }
   assert.equal((await on(full(20, "push", { conclusion: "failure" }))).state, null);
   assert.equal((await onMain(full(20, "schedule", { conclusion: "failure" }))).state, null, "without the declaration a scheduled run answers for nothing");
+});
+
+test("release: a complete run's completion is routed to the lock, and a manual gate run stays a pull request's", () => {
+  for (const event of ["push", "schedule", "workflow_dispatch"]) assert.equal(route("workflow_run", { workflow_run: { event } }), "reconcile", event);
+  assert.equal(route("workflow_run", { workflow_run: { event: "pull_request" } }), "pull-request");
+  assert.equal(route("workflow_dispatch", { inputs: { pr: "5" } }), "pull-request");
+  assert.equal(route("push", {}), "watch");
+});
+
+test("release: a complete run with no reports fails, even beside a pull request's on the identical tree", async () => {
+  const files = releaseBase();
+  const reports = evidenceFor(files).reports.map((x) => ({ ...x, config: { metadata: { ci: { commitHash: MERGE } } } }));
+  const prRun = run(9, HEAD, { zip: zipOf(reports.map((x, i) => [`r${i}.json`, JSON.stringify(x)])) });
+  const merged = { [SHA_M]: { number: 3, merge_commit_sha: SHA_M, head: { sha: HEAD } } };
+  const r = await onMain({ ...mainRun(20), event: "schedule" }, { files, more: [prRun], merged, gitCommits: { [SHA_M]: { tree: { sha: "t1" } }, [MERGE]: { tree: { sha: "t1" } } } });
+  assert.equal(r.state, "failure");
+  assert.match(r.problems.join("\n"), /no acceptance results artifact/);
+});
+
+test("release: withdrawing the declaration re-decides every open PR, for either policy it returns to", async () => {
+  for (const md of [OVERLAY_MD, DRIFT_MD]) {
+    const p = releaseBase();
+    const s = stubRepo({ refs: { p0: p, c1: prFiles(p, { [OVERLAY_FILE]: md }) }, branch: "c1", commits: { c1: "p0" }, open: [{ number: 5, head: { sha: "h5" } }] });
+    assert.deepEqual((await watchMain({ gh: s.gh, repo: "o/r", event: pushEvent("c1") })).fanned, [5]);
+    assert.equal(s.posted[0].state, "pending");
+  }
 });

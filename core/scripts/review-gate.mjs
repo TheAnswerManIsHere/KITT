@@ -663,7 +663,7 @@ export async function evaluate({ gh, repo, pr, targetUrl = undefined, log = () =
 
 /**
  * On every push to the default branch: if the lock changed, or the overlay
- * stopped keeping results across a disjoint change, set every open PR's
+ * withdrew `Lock drift: disjoint` or `Evidence due: release`, set every open PR's
  * status pending and re-run the gate for each in its own concurrency
  * group (a workflow dispatch); then audit the merged commit's changes to its
  * parent's locked set, opening one issue for a change that is neither a
@@ -686,14 +686,16 @@ export async function watchMain({ gh, repo, event, targetUrl = undefined, log = 
   const [p, c] = await loadLockFiles(gh, [{ repo, ref: parent }, { repo, ref: sha }], overlay);
   const audit = auditMerge(treeOf(p, { complete: false }), treeOf(c, { complete: false }), overlay);
   const fanned = [];
-  // A success may rest on kept results, so withdrawing the rule re-decides it.
-  const driftOff = !overlay.drift && Boolean(parseOverlay(await gh.text(contentsPath(repo, OVERLAY_PATH, parent))).drift);
-  if (audit.lockBefore !== audit.lockAfter || driftOff) {
+  // A success may rest on kept results, or on owing none, so withdrawing
+  // either rule re-decides it.
+  const was = parseOverlay(await gh.text(contentsPath(repo, OVERLAY_PATH, parent)));
+  const ruleOff = (!overlay.drift && Boolean(was.drift)) || (!overlay.release && Boolean(was.release));
+  if (audit.lockBefore !== audit.lockAfter || ruleOff) {
     const open = await gh.all(`repos/${repo}/pulls?state=open&base=${enc(branch)}&per_page=100`);
     // Pending first, for every PR, before any re-evaluation: a success
     // decided against the old lock stops standing at once.
     for (const pr of open) {
-      await gh.post(`repos/${repo}/statuses/${pr.head.sha}`, { state: "pending", context: CONTEXT, description: `${driftOff ? "lock rule" : "lock"} changed on ${branch} (${short(audit.lockAfter)}); re-evaluating`, target_url: targetUrl });
+      await gh.post(`repos/${repo}/statuses/${pr.head.sha}`, { state: "pending", context: CONTEXT, description: `${ruleOff ? "lock rule" : "lock"} changed on ${branch} (${short(audit.lockAfter)}); re-evaluating`, target_url: targetUrl });
     }
     for (const pr of open) {
       await gh.post(`repos/${repo}/actions/workflows/review-gate.yml/dispatches`, { ref: branch, inputs: { pr: String(pr.number) } });
@@ -802,7 +804,9 @@ export async function reconcileMain({ gh, repo, event, log = () => {} }) {
   try {
     const [files] = await loadLockFiles(gh, [{ repo, ref: sha }], overlay);
     let evidence = await readRun(gh, repo, { ...run, status: "completed" }, overlay);
-    if (evidence.conclusion === "success" && !evidence.reports.length) {
+    // A complete run answers with its own reports or fails: only a push, which
+    // may have skipped the suites, can stand on a pull request's.
+    if (!overlay.release && evidence.conclusion === "success" && !evidence.reports.length) {
       const reused = await reusedEvidence(gh, repo, sha, overlay);
       if (reused) {
         evidence = reused;
@@ -870,6 +874,17 @@ export function prNumber(eventName, event) {
   return null;
 }
 
+/**
+ * What an event asks for: `watch` the default branch, `reconcile` a completed
+ * run on it with the lock, or evaluate a pull request. A manual run of the gate
+ * itself is a pull request's; a manual run of Build arrives as `workflow_run`.
+ */
+export function route(name, event) {
+  if (name === "push") return "watch";
+  const ran = name === "workflow_run" ? event.workflow_run?.event : null;
+  return ran === "push" || FULL_RUN_EVENTS.has(ran) ? "reconcile" : "pull-request";
+}
+
 async function main() {
   const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
   const repo = process.env.GITHUB_REPOSITORY;
@@ -879,12 +894,13 @@ async function main() {
     console.log(text);
     if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n`);
   };
-  if (process.env.GITHUB_EVENT_NAME === "push") {
+  const todo = route(process.env.GITHUB_EVENT_NAME, event);
+  if (todo === "watch") {
     const w = await watchMain({ gh, repo, event, targetUrl, log: console.log });
     summarise([`## Review gate — push to \`${short(event.after ?? "")}\``, "", `Re-evaluating: ${w.fanned.length ? w.fanned.map((n) => `#${n}`).join(", ") : "none"}.`, w.issue ? `Opened issue #${w.issue.number}.` : "No audit issue."].join("\n"));
     return;
   }
-  if (process.env.GITHUB_EVENT_NAME === "workflow_run" && event.workflow_run?.event === "push") {
+  if (todo === "reconcile") {
     const m = await reconcileMain({ gh, repo, event, log: console.log });
     summarise([`## Acceptance lock — \`${short(event.workflow_run.head_sha ?? "")}\` on the default branch`, "", m.state === null ? "Nothing to reconcile." : m.state === "success" ? `Every locked test is accounted for (${m.from}).` : `Issue #${m.issue.number}:\n${m.problems.map((p) => `- ${p}`).join("\n")}`].join("\n"));
     return;

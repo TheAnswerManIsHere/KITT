@@ -135,7 +135,8 @@ jobs:
           node "$script"
 
   reconcile-main:
-    # Also not "Review gate". Runs only when Build completes for a push to `main`.
+    # Also not "Review gate". Runs only when Build completes on `main`: for a push,
+    # or for the scheduled and requested runs (`Evidence due: release`).
     name: Reconcile main with the lock
     if: github.event_name == 'workflow_run' && contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event.workflow_run.event) && github.event.workflow_run.head_branch == github.event.repository.default_branch
     # One at a time, none dropped: each reads the one shared issue and then
