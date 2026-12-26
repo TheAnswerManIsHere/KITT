@@ -11,6 +11,33 @@ stood before the 2026-11-25 diet:**
 terse, that text and the PRs it cites are the evidence. A rule here that
 disagrees with the live contract is history; the contract wins.
 
+## 2026-12-25 — locked tests can be due before a release instead of before a merge
+
+**What David decided.** In an Overhype.me session on slow builds: *"Wait a
+second, are you telling me that there's no point in running checks in
+development that we can run prior to pushing to production ONCE?! We should
+make it such that development only gets the absolute bare minimum checks. It
+doesn't matter if we KILL development entirely with a PR. We'll fix it."* Then:
+*"Know what the real risks are and mitigate them. Don't spend ANY TIME on
+ANYTHING that DOESN'T MATTER!!!!"*
+
+**What was measured there**, 2026-12-21 to 12-25: 208 merged pull requests, 73
+of the 129 product ones under 100 changed lines, every one of them run through
+the whole suite; a median 20 minutes, ending about 15 minutes after the code
+review on all 86 compared.
+
+**What changed.** The overlay may declare `Evidence due: release`
+(`planning-contract.md`, section 9). The gate then asks a pull request for no
+locked-test results, and judges the scheduled and requested runs on the
+default branch instead. Who may change a locked test is unchanged. Off unless
+declared, so no other consumer changes.
+
+**What it costs.** A break reaches the default branch and is found by the next
+full run, up to a day later, among that day's merges.
+
+**How to undo it.** Remove the line from the consumer's overlay, and restore
+its workflow's per-pull-request run.
+
 ## 2026-12-24 — no question about a test is David's
 
 **What David decided.** In an Overhype.me session, after seven questions in one
